@@ -158,6 +158,8 @@ Mit einer UniFi-Konsole mit **UniFi Protect** im selben Netz zeigt das Display a
 2. Am PC im Browser `https://<Adresse der Konsole>/protect/integrations` öffnen (das Display zeigt den Link an), **Create New API Key** anklicken, einen Namen eingeben (z. B. Display) und den Schlüssel kopieren. Er wird nur einmal angezeigt.
 3. Am Display die Konsole antippen, den Schlüssel eingeben und **Verbinden**.
 
+**Bildqualität, ehrlich gesagt:** Der Prozessor im Display kann keine hochauflösenden Videos entschlüsseln. Das Display nimmt deshalb den kleinen Videostrom der Kamera mit **640 × 360 Bildpunkten** und bis zu etwa 20 Bildern pro Sekunde, das Bild kann kurz stocken. Aufnahmen kommen ebenfalls in 640 × 360 (Clips bis 2 Minuten). Für den schnellen Blick zur Tür reicht das gut, für Details nehmen Sie die UniFi-App. Die Kamera muss H.264 senden, „Erweiterte Kodierung“ (H.265) in Protect also aus.
+
 **Bedienen:** Kamera antippen zeigt das Live-Bild, darunter die Lautstärke. **Aufnahmen** zeigt die letzten Ereignisse mit Art (Person, Paket, Fahrzeug, Bewegung, Tier, Klingel), Antippen spielt sie ab.
 
 **Aufnahmen einmalig freischalten:** UniFi Protect gibt Aufnahmen nur an einen angemeldeten Benutzer heraus. Legen Sie dafür in der Konsole unter `https://<Adresse der Konsole>/network/default/admins` mit **Add New Person** einen Benutzer nur für das Display an: nur lokaler Zugriff, eigener Benutzername und eigenes Passwort, für Protect „View Only“. Diesen Benutzer geben Sie am Display unter Aufnahmen › **Konto eingeben** ein.
@@ -179,10 +181,18 @@ Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Disp
 
 ![Zigbee-Netzwerkübersicht](docs/img/zigbee-karte.png)
 
-**Einmalig einrichten**
-1. Ab Werk läuft auf dem Modul Thread statt Zigbee. Vorher die Werksfirmware des Moduls über seinen eigenen USB-C-Anschluss auslesen und aufheben.
-2. Die Funk-Firmware `ot_rcp` (ESP-IDF 5.5.6, 460800 Baud) über den USB-C-Anschluss des Moduls aufspielen.
-3. Modul in den Steckplatz stecken und das Display starten. Unter **Menü › Zigbee** steht dann „ESP32-H2 gefunden“ und „Netz: Bereit“.
+**Einmalig: Zigbee-Modul einrichten (aus dem Browser)**
+
+Ab Werk läuft auf dem Modul Thread statt Zigbee. Es braucht einmalig die Funk-Firmware `ot_rcp` (Espressif, ESP-IDF 5.5.6). Das geht wie beim Display direkt aus dem Browser auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#zigbee-modul).
+
+> **Wichtig:** Das Modul wird **allein** am PC eingerichtet, nicht im Display. Display ausschalten und das Modul herausziehen, bevor Sie das USB-C-Kabel an das Modul stecken. Niemals das Modul per USB anschließen, solange es im Display steckt.
+
+1. Display ausschalten (POWER aus) und das Funkmodul aus dem Modul-Steckplatz ziehen.
+2. USB-C-Datenkabel in den USB-C-Anschluss **am Modul** stecken und mit dem PC verbinden.
+3. Auf der Webseite unter „Zigbee-Modul einrichten“ auf **Modul einrichten** klicken, den Eintrag „USB JTAG/serial debug unit“ wählen und das Löschen bestätigen. Nach etwa einer Minute ist es fertig.
+4. Kabel abziehen, Modul in den Steckplatz des ausgeschalteten Displays stecken, Display einschalten. Unter **Menü › Zigbee** steht dann „ESP32-H2 gefunden“ und „Netz: Bereit, Kanal 15“.
+
+Die Thread-Werksfirmware wird dabei ersetzt, das Display braucht sie nicht. Das Zigbee-Netz und die angelernten Geräte liegen im Display, nicht im Modul. Die Funk-Firmware ist das unveränderte Beispiel `ot_rcp` aus ESP-IDF 5.5.6 von Espressif (Beispielcode gemeinfrei bzw. CC0, ESP-IDF unter Apache-2.0). Von Hand geht es auch: `esptool --chip esp32h2 write-flash 0x0 Zigbee-Modul-ot_rcp.bin` (Datei unter [docs/zigbee-modul](docs/zigbee-modul)).
 
 **Gerät anlernen:** Menü › Zigbee › **Geräte suchen**, dann das Gerät in den Anlernmodus bringen (meist Taste 5 bis 10 Sekunden halten, bis das Licht schnell blinkt).
 

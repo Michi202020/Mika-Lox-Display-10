@@ -1,0 +1,13 @@
+{
+  "name": "Zigbee-Funk-Firmware für das Elecrow ESP32-H2-Modul (ot_rcp, ESP-IDF 5.5.6)",
+  "version": "5.5.6",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-H2",
+      "parts": [
+        { "path": "./Zigbee-Modul-ot_rcp.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

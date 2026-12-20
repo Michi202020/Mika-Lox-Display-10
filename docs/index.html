@@ -155,6 +155,13 @@ esp-web-install-button button:hover{box-shadow:0 0 0 5px var(--glow)}
 .note{color:var(--muted);font-size:15px;margin-top:16px}
 .warn{background:#2a2210;border:1px solid #5c4a12;color:#ecd27a;border-radius:14px;padding:14px 18px;font-size:15.5px;margin:22px 0 0}
 
+
+.honest{margin-top:20px;background:#121a22;border:1px solid #27425c;border-radius:14px;padding:14px 18px;color:#b9cde0;font-size:15.5px}
+.honest b{color:#e3eef8}
+.part2{margin-top:70px;padding-top:50px;border-top:1px solid var(--line)}
+.h3big{font-size:clamp(26px,3vw,34px)}
+.steps.four{grid-template-columns:repeat(4,1fr);margin-top:22px}
+
 /* Preis */
 .price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .price .card{padding:28px}
@@ -176,12 +183,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .hero-grid,.feature,.price{grid-template-columns:1fr;gap:34px}
   .feature.rev .txt{order:0}
   .cards{grid-template-columns:1fr 1fr}
-  .gal,.steps,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr 1fr}
+  .gal,.steps,.steps.four,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr 1fr}
   .device.tilt{transform:none}
   .top .btn{display:none}
 }
 @media (max-width:600px){
-  .cards,.gal,.steps,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr}
+  .cards,.gal,.steps,.steps.four,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr}
   .howto{padding:20px}
   section{padding:60px 0}
   .feature{margin-bottom:64px}
@@ -363,7 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section id="unifi" class="alt">
   <div class="wrap">
     <div class="chead"><span class="no">02</span><div><p class="kicker">UniFi Protect</p><h2>Ihre Kameras an der Wand.</h2></div></div>
-    <p class="sub">Haben Sie eine UniFi-Anlage mit Protect, zeigt das Display alle Kameras: Übersicht mit Standbildern, Antippen für das Live-Bild mit Ton, dazu die Aufnahmen mit Person, Paket, Fahrzeug oder Klingel. Ohne Zusatzserver, direkt von der Konsole.</p>
+    <p class="sub">Haben Sie eine UniFi-Anlage mit Protect, zeigt das Display alle Kameras: Übersicht mit Standbildern, Antippen für das Live-Bild mit Ton, dazu die Aufnahmen mit Person, Paket, Fahrzeug oder Klingel. Ohne Zusatzserver, direkt von der Konsole. Gedacht ist das für den schnellen Blick: Wer klingelt, wer steht in der Einfahrt.</p>
 
     <div class="howto">
       <h3>In vier Schritten verbunden</h3>
@@ -379,12 +386,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div class="feature">
       <div class="txt">
         <h3>Live-Bild mit einem Fingertipp</h3>
-        <p>Kamera antippen, schon läuft das Live-Bild in voller Größe. Die Lautstärke regeln Sie direkt darunter. Zurück geht es mit einem Tipp oben links.</p>
+        <p>Kamera antippen, schon läuft das Live-Bild. Die Lautstärke regeln Sie direkt darunter. Zurück geht es mit einem Tipp oben links.</p>
         <ul>
           <li>Übersicht mit Standbildern aller Kameras</li>
           <li>Live-Bild mit Ton und Lautstärkeregler</li>
           <li>Konsole wird automatisch gesucht, Adresse auch von Hand möglich</li>
         </ul>
+        <div class="honest"><b>Ehrlich gesagt: kein 4K.</b> Der Prozessor im Display kann keine hochauflösenden Videos entschlüsseln. Das Display holt deshalb den kleinen Videostrom der Kamera: <b>640 × 360 Bildpunkte</b> mit bis zu etwa 20 Bildern pro Sekunde, dabei kann das Bild kurz stocken. Für den Blick zur Tür reicht das gut, für Details nehmen Sie die UniFi-App. Die Kamera muss H.264 senden („Erweiterte Kodierung“ in Protect aus).</div>
       </div>
       <div class="device"><img loading="lazy" src="img/unifi-live.jpg" alt="Live-Bild einer Kamera"></div>
     </div>
@@ -397,6 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
           <li>Vorschaubilder je Ereignis</li>
           <li>Abspielen, Pause, Springen</li>
           <li>Einmalig ein lokales Protect-Konto „Nur ansehen“ anlegen, das Display erklärt wie</li>
+          <li>Auch Aufnahmen in der kleinen Auflösung 640 × 360, Clips bis 2 Minuten</li>
         </ul>
       </div>
       <div class="stack">
@@ -417,7 +426,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <h3>Gerät anlernen und mit Loxone verbinden</h3>
       <p class="sub sm">Modul einstecken, Gerät suchen, Wert antippen, Loxone-Baustein wählen. Mehr ist es nicht.</p>
       <div class="shots s3">
-        <figure><img loading="lazy" src="img/zigbee-1-modul.png" alt=""><figcaption><b>1</b>Modul einstecken: „ESP32-H2 gefunden“, Netz bereit</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-1-modul.png" alt=""><figcaption><b>1</b>Modul <a href="#zigbee-modul">einrichten</a> und einstecken: „ESP32-H2 gefunden“</figcaption></figure>
         <figure><img loading="lazy" src="img/zigbee-2-suchen.png" alt=""><figcaption><b>2</b>„Geräte suchen“ und am Gerät die Taste halten</figcaption></figure>
         <figure><img loading="lazy" src="img/zigbee.png" alt=""><figcaption><b>3</b>Das Gerät steht mit allen Werten in der Liste</figcaption></figure>
         <figure><img loading="lazy" src="img/zigbee-3-geraet.png" alt=""><figcaption><b>4</b>Gerät antippen: Art, Modell, Signal, Werte</figcaption></figure>
@@ -455,7 +464,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <div class="device"><img loading="lazy" src="img/zigbee-werte.png" alt="Werte einer Steckdose"></div>
       </div>
     </div>
-    <p class="note">Benötigt das Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Das Modul bekommt einmalig eine andere Funk-Firmware, die Anleitung zeigt jeden Schritt.</p>
+    <p class="note">Benötigt das Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Das Modul bekommt vorher einmalig die Zigbee-Funk-Firmware, ebenfalls mit einem Klick aus dem Browser: <a href="#zigbee-modul">Zigbee-Modul einrichten</a>.</p>
   </div>
 </section>
 
@@ -598,6 +607,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     </div>
     <div class="warn"><b>Wichtig:</b> Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN, Miniserver-Anmeldung und eine schon eingegebene Lizenz verloren. Spätere Versionen installieren Sie bequem am Display unter <b>Menü › Updates</b>, dort bleibt alles erhalten.</div>
     <p class="note">Wird das Display nicht gefunden: anderes USB-Kabel (Datenkabel) oder anderen USB-Anschluss probieren, Programme schließen, die den Anschluss belegen, und gegebenenfalls den <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH341-Treiber</a> installieren. Klappt es dann immer noch nicht: BOOT-Taste gedrückt halten, kurz RST drücken, BOOT loslassen und erneut installieren. Ausführlich in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>.</p>
+
+    <div class="part2" id="zigbee-modul">
+      <p class="kicker">Nur für Zigbee</p>
+      <h3 class="h3big">Zigbee-Modul einrichten</h3>
+      <p class="sub sm">Das Elecrow-Funkmodul ESP32-H2 kommt ab Werk mit einer Thread-Firmware. Für Zigbee braucht es einmalig die Funk-Firmware „ot_rcp“. Das geht genauso einfach aus dem Browser, dauert etwa eine Minute und ist nur einmal nötig.</p>
+      <div class="warn"><b>Wichtig:</b> Das Modul wird <b>allein</b> am PC eingerichtet, <b>nicht im Display</b>. Display ausschalten und das Modul herausziehen, bevor Sie das USB-C-Kabel an das Modul stecken. Niemals das Modul per USB anschließen, solange es im Display steckt.</div>
+      <div class="steps four">
+        <div class="step"><h3>Herausnehmen</h3><p>Display ausschalten (Schalter POWER aus) und das Funkmodul aus dem Modul-Steckplatz ziehen.</p></div>
+        <div class="step"><h3>Anschließen</h3><p>USB-C-Datenkabel in den USB-C-Anschluss <b>am Modul</b> stecken und mit dem PC verbinden.</p></div>
+        <div class="step"><h3>Installieren</h3><p>Unten auf „Modul einrichten“ klicken und den Eintrag „USB JTAG/serial debug unit“ wählen. Löschen bestätigen.</p></div>
+        <div class="step"><h3>Einstecken</h3><p>Kabel abziehen, Modul in den Steckplatz des ausgeschalteten Displays stecken, Display einschalten. Unter <b>Menü › Zigbee</b> steht „Netz: Bereit“.</p></div>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Zigbee-Funk-Firmware für das Modul</h3>
+          <p>Für Elecrow „Wireless Module (ESP32-H2)“ · Espressif ot_rcp, ESP-IDF 5.5.6 · Chrome oder Edge</p>
+        </div>
+        <esp-web-install-button manifest="./zigbee-modul/manifest.json">
+          <button slot="activate">Modul einrichten</button>
+          <span slot="unsupported">Ihr Browser kann das leider nicht. Bitte Chrome oder Edge am PC oder Mac verwenden.</span>
+          <span slot="not-allowed">Diese Seite muss über HTTPS geöffnet werden.</span>
+        </esp-web-install-button>
+      </div>
+      <p class="note">Die Thread-Werksfirmware des Moduls wird dabei ersetzt. Das Display braucht sie nicht. Das Zigbee-Netz und Ihre Geräte liegen im Display, nicht im Modul. Wird das Modul nicht gefunden: ein anderes USB-C-Kabel probieren (manche Kabel laden nur und übertragen keine Daten) oder einen anderen USB-Anschluss am PC.</p>
+    </div>
   </div>
 </section>
 
@@ -629,8 +663,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <h2>Häufige Fragen</h2>
     <details><summary>Brauche ich Internet oder eine Cloud?</summary><p>Nein. Das Display spricht direkt mit Ihrem Miniserver im eigenen Netz. Internet braucht es nur für die Suche nach Updates. Die Uhrzeit kommt vom Miniserver.</p></details>
     <details><summary>Brauche ich technische Vorkenntnisse?</summary><p>Nein. Sie spielen die Firmware mit einem Klick im Browser auf, danach führt das Display Schritt für Schritt durch die Einrichtung. Miniserver, UniFi-Konsole und Zigbee-Geräte findet es selbst. Sie brauchen nur einen Loxone-Benutzer für das Display und, für die Kameras, einen API-Schlüssel aus UniFi Protect.</p></details>
-    <details><summary>Was brauche ich für die UniFi-Kameras?</summary><p>Eine UniFi-Konsole mit UniFi Protect im selben Netz. In Protect legen Sie unter „Integrations“ einen API-Schlüssel an und geben ihn am Display ein. Für die Aufnahmen zusätzlich ein lokales Protect-Konto mit „View Only“. Das Display zeigt beides mit dem passenden Link zu Ihrer Konsole an.</p></details>
-    <details><summary>Welche Zigbee-Geräte funktionieren?</summary><p>Das Display kennt rund 4800 Zigbee-Geräte vieler Hersteller und zeigt nach dem Anlernen von selbst, was das Gerät kann. Geräte, die es nicht kennt, lassen sich trotzdem anlernen und zeigen ihre Rohwerte. Dafür brauchen Sie das Elecrow-Funkmodul ESP32-H2 im Modul-Steckplatz.</p></details>
+    <details><summary>Was brauche ich für die UniFi-Kameras?</summary><p>Eine UniFi-Konsole mit UniFi Protect im selben Netz. In Protect legen Sie unter „Integrations“ einen API-Schlüssel an und geben ihn am Display ein. Für die Aufnahmen zusätzlich ein lokales Protect-Konto mit „View Only“. Das Display zeigt beides mit dem passenden Link zu Ihrer Konsole an. Das Bild kommt in 640 × 360 Bildpunkten, nicht in voller Kameraauflösung.</p></details>
+    <details><summary>Welche Zigbee-Geräte funktionieren?</summary><p>Das Display kennt rund 4800 Zigbee-Geräte vieler Hersteller und zeigt nach dem Anlernen von selbst, was das Gerät kann. Geräte, die es nicht kennt, lassen sich trotzdem anlernen und zeigen ihre Rohwerte. Dafür brauchen Sie das Elecrow-Funkmodul ESP32-H2 im Modul-Steckplatz. Es bekommt einmalig die Funk-Firmware, mit dem Knopf „Modul einrichten“ hier auf der Seite.</p></details>
     <details><summary>Kann ich meinen eigenen Grundriss verwenden?</summary><p>Ja. Im Editor laden Sie je Etage ein eigenes Bild hoch, zum Beispiel ein Foto vom Bauplan oder eine Zeichnung, und setzen die Bausteine darauf. Die Pläne auf dieser Seite sind nur Beispiele.</p></details>
     <details><summary>Welche Loxone-Bausteine werden unterstützt?</summary><p>Unter anderem Lichtsteuerung (alt und neu), Zentrale Lichtsteuerung, Schalter, Taster, Dimmer, Farbwähler, Jalousie, Tor, Intelligente Raumregelung, Raumregler, Klimaanlage, Klima-Zentrale, Schaltzeiten, Treppenlicht, Schaltuhr, Impuls um, Alarmanlage, Tracker, Energiefluss-Monitor, Energiemanager, Wallbox, Zähler, Statistiken, Audiozone, Intercom, Slider, Info- und Textbausteine. Was das Display nicht kennt, erscheint mit seinem Statustext.</p></details>
     <details><summary>Bleiben meine Einstellungen bei einem Update erhalten?</summary><p>Ja. Updates über Menü › Updates behalten Einstellungen, Lizenz und Grundriss. Geht beim Update etwas schief, läuft die alte Version einfach weiter.</p></details>
