@@ -23,13 +23,14 @@
 3. [Firmware aufspielen](#firmware-aufspielen)
 4. [Einrichtung am Display](#einrichtung-am-display)
 5. [Bedienung](#bedienung)
-6. [Grundriss](#grundriss)
+6. [UniFi Kameras](#unifi-kameras)
 7. [Zigbee (mit Zusatzmodul)](#zigbee-mit-zusatzmodul)
-8. [Lizenz und 10 Tage Demo](#lizenz-und-10-tage-demo)
-9. [Updates](#updates)
-10. [Crash-Report](#crash-report)
-11. [Hilfe bei Problemen](#hilfe-bei-problemen)
-12. [Privates Projekt](#privates-projekt)
+8. [Grundriss](#grundriss)
+9. [Lizenz und 10 Tage Demo](#lizenz-und-10-tage-demo)
+10. [Updates](#updates)
+11. [Crash-Report](#crash-report)
+12. [Hilfe bei Problemen](#hilfe-bei-problemen)
+13. [Privates Projekt](#privates-projekt)
 
 ---
 
@@ -49,7 +50,8 @@
 | | | |
 |---|---|---|
 | ![Räume](docs/img/raeume.png) | ![Licht](docs/img/licht.png) | ![Raumklima](docs/img/raumklima.png) |
-| ![Energiefluss](docs/img/energiefluss.png) | ![Musik](docs/img/musik.png) | ![Grundriss](docs/img/grundriss.png) |
+| ![Energiefluss](docs/img/energiefluss.png) | ![Musik](docs/img/musik.png) | ![Grundriss](docs/img/grundriss-eg.jpg) |
+| ![UniFi Kameras](docs/img/unifi-4-uebersicht.jpg) | ![Zigbee-Netz](docs/img/zigbee-karte.png) | ![Heizungsschema](docs/img/grundriss-heizung.jpg) |
 
 Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. Mehr Bilder auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#galerie).
 
@@ -143,29 +145,26 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 
 ---
 
-## Grundriss
+## UniFi Kameras
 
-Der Grundriss ist eine zweite Ansicht neben der Loxone-Oberfläche: je Etage ein eigenes Bild mit den Loxone-Bausteinen darauf.
+Mit einer UniFi-Konsole mit **UniFi Protect** im selben Netz zeigt das Display alle Kameras: Übersicht mit Standbildern, Live-Bild mit Ton und die Aufnahmen.
 
-![Grundriss](docs/img/grundriss.png)
+| | | | |
+|---|---|---|---|
+| ![Menü](docs/img/unifi-1-menue.png) | ![Konsole](docs/img/unifi-2-konsole.png) | ![API-Schlüssel](docs/img/unifi-3-schluessel.png) | ![Übersicht](docs/img/unifi-4-uebersicht.jpg) |
 
-**Am Display**
-- **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
-- **Details** (oben rechts) oder **lange drücken** öffnet die Detailseite als Fenster über dem Grundriss.
-- **Alles aus** schaltet alle Lichter der gezeigten Etage aus.
-- Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
+**Einrichten**
+1. **Menü › UniFi Kameras** antippen. Das Display sucht die Konsole im Netz. Findet es sie nicht, geben Sie die Adresse unter „Adresse selbst eingeben“ ein.
+2. Am PC im Browser `https://<Adresse der Konsole>/protect/integrations` öffnen (das Display zeigt den Link an), **Create New API Key** anklicken, einen Namen eingeben (z. B. Display) und den Schlüssel kopieren. Er wird nur einmal angezeigt.
+3. Am Display die Konsole antippen, den Schlüssel eingeben und **Verbinden**.
 
-**Editor im Browser**
-1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › WLAN** und auf der leeren Grundriss-Seite.
-2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern).
-3. Bausteine von links auf den Plan ziehen. Rechts stellen Sie Symbol, Beschriftung, Wert, Regeln und Verhalten beim Tippen ein.
-4. **Auf Display speichern**. Erst dann sieht das Display die Änderung.
+**Bedienen:** Kamera antippen zeigt das Live-Bild, darunter die Lautstärke. **Aufnahmen** zeigt die letzten Ereignisse mit Art (Person, Paket, Fahrzeug, Bewegung, Tier, Klingel), Antippen spielt sie ab.
 
-![Grundriss-Editor](docs/img/grundriss-editor.png)
+**Aufnahmen einmalig freischalten:** UniFi Protect gibt Aufnahmen nur an einen angemeldeten Benutzer heraus. Legen Sie dafür in der Konsole unter `https://<Adresse der Konsole>/network/default/admins` mit **Add New Person** einen Benutzer nur für das Display an: nur lokaler Zugriff, eigener Benutzername und eigenes Passwort, für Protect „View Only“. Diesen Benutzer geben Sie am Display unter Aufnahmen › **Konto eingeben** ein.
 
-Elementarten: Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an ist), Leitung (Fluss in Pumpenrichtung), Text oder Wert, Balken. Mit **Regeln** färben Sie Elemente nach Wert ein oder lassen sie blinken, zum Beispiel „Temperatur unter 18° blau“. Die **Simulation** zeigt alles mit ausgedachten Werten, ohne Loxone zu schalten. **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter.
-
-Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder etwa 0,7 MB, ein Etagenbild braucht meist 60 bis 120 KB. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
+| | |
+|---|---|
+| ![Live-Bild](docs/img/unifi-live.jpg) | ![Aufnahmen](docs/img/unifi-aufnahmen.jpg) |
 
 ---
 
@@ -173,9 +172,12 @@ Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder et
 
 Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Display selbst zur Zigbee-Zentrale. Es erkennt rund 4800 Geräte vieler Hersteller und verbindet jeden Wert mit einem Loxone-Baustein.
 
-| | |
-|---|---|
-| ![Zigbee](docs/img/zigbee.png) | ![Zigbee-Netz](docs/img/zigbee-karte.png) |
+| | | |
+|---|---|---|
+| ![Modul gefunden](docs/img/zigbee-1-modul.png) | ![Geräte suchen](docs/img/zigbee-2-suchen.png) | ![Geräteliste](docs/img/zigbee.png) |
+| ![Gerät](docs/img/zigbee-3-geraet.png) | ![Baustein wählen](docs/img/zigbee-4-baustein.png) | ![Verbunden](docs/img/zigbee-5-verbunden.png) |
+
+![Zigbee-Netzwerkübersicht](docs/img/zigbee-karte.png)
 
 **Einmalig einrichten**
 1. Ab Werk läuft auf dem Modul Thread statt Zigbee. Vorher die Werksfirmware des Moduls über seinen eigenen USB-C-Anschluss auslesen und aufheben.
@@ -197,6 +199,39 @@ Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Disp
 | Lampenfarbe | Farbwähler | Loxone → Gerät |
 
 Gut zu wissen: Werte außerhalb von min/max des Loxone-Eingangs werden nicht gesendet (Voreinstellung 0 bis 100, für 230 V oder Minusgrade anpassen). Batteriegeräte schlafen meist, Änderungen kommen dort erst beim Aufwachen an. Verbindungen und Namen bleiben bei Updates erhalten.
+
+---
+
+## Grundriss
+
+Der Grundriss ist eine zweite Ansicht neben der Loxone-Oberfläche: je Etage ein eigenes Bild mit den Loxone-Bausteinen darauf.
+
+| | |
+|---|---|
+| ![Erdgeschoss](docs/img/grundriss-eg.jpg) | ![Obergeschoss](docs/img/grundriss-og.jpg) |
+| ![Heizung](docs/img/grundriss-heizung.jpg) | ![Bedienung im Plan](docs/img/grundriss-details.jpg) |
+
+Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten, wenn das Licht an ist, Rohre zeigen mit wandernden Punkten, wo Wasser fließt.
+
+**Am Display**
+- **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
+- **Details** (oben rechts) oder **lange drücken** öffnet die Detailseite als Fenster über dem Grundriss.
+- **Alles aus** schaltet alle Lichter der gezeigten Etage aus.
+- Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
+
+**Editor im Browser**
+1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › WLAN** und auf der leeren Grundriss-Seite.
+2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern).
+3. Bausteine von links auf den Plan ziehen. Rechts stellen Sie Symbol, Beschriftung, Wert, Regeln und Verhalten beim Tippen ein.
+4. **Auf Display speichern**. Erst dann sieht das Display die Änderung.
+
+![Grundriss-Editor](docs/img/grundriss-editor.jpg)
+
+Für Heizung und Technik gibt es fertige Symbole (Pumpe, Mischer, Ventile, Speicher, Wärmepumpe, Heizkörper, Fußbodenheizung und mehr).
+
+Elementarten: Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an ist), Leitung (Fluss in Pumpenrichtung), Text oder Wert, Balken. Mit **Regeln** färben Sie Elemente nach Wert ein oder lassen sie blinken, zum Beispiel „Temperatur unter 18° blau“. Die **Simulation** zeigt alles mit ausgedachten Werten, ohne Loxone zu schalten. **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter.
+
+Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder etwa 0,7 MB, ein Etagenbild braucht meist 60 bis 120 KB. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
 
 ---
 

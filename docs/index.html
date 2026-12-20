@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mika-Lox Display 10 – das 10,1"-Wanddisplay für Loxone</title>
 <meta name="claude:search" content="Produktseite für eine Loxone-Wanddisplay-Firmware auf einem 10,1-Zoll-Touchdisplay. Dunkle Landingpage mit grünen Akzenten, Funktionsabschnitten mit Bildschirmfotos, Galerie, Browser-Installer, Lizenz und häufigen Fragen. Ähnlich einer GitHub-Pages-Produktseite.">
-<meta name="description" content="Mika-Lox Display 10: Firmware für das Elecrow CrowPanel 10,1&quot; (ESP32-P4). Bedienung wie die Loxone-App, Grundriss, Musik, Energie, Zigbee. Direkt aus dem Browser installieren.">
+<meta name="description" content="Mika-Lox Display 10: Firmware für das Elecrow CrowPanel 10,1&quot; (ESP32-P4). Bedienung wie die Loxone-App, UniFi-Kameras, Zigbee-Zentrale, Grundriss, Musik und Energie. Direkt aus dem Browser installieren.">
 <meta property="og:title" content="Mika-Lox Display 10 – das 10,1&quot;-Wanddisplay für Loxone">
-<meta property="og:description" content="Bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. Installation aus dem Browser, 10 Tage kostenlos testen.">
+<meta property="og:description" content="Loxone, UniFi-Kameras, Zigbee und Grundriss auf einem 10,1-Zoll-Wanddisplay. Installation aus dem Browser, 10 Tage kostenlos testen.">
 <meta property="og:image" content="https://michi202020.github.io/Mika-Lox-Display-10/img/favoriten.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#101211">
@@ -88,6 +88,46 @@ h3{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
 .stack .device:nth-child(2){position:absolute;width:62%;right:-4%;bottom:0;padding:10px;border-radius:18px}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--orange);background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.3);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
 
+
+/* Einfach */
+.easy{padding:34px 0;border-top:1px solid var(--line)}
+.easy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.easy-i{display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:15.5px;line-height:1.5}
+.easy-i span{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(140,255,115,.1);color:var(--green);font-weight:800;display:grid;place-items:center}
+.easy-i b{display:block;color:var(--text);font-size:17px;margin-bottom:2px}
+/* Rubriken */
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chap{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.18s}
+.chap:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(140,255,115,.35)}
+.chap img{aspect-ratio:1024/600;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.chap div{padding:16px 18px 20px}
+.chap p{margin:0;color:var(--muted);font-size:15px}
+.chap h3{margin:4px 0 6px;font-size:20px}
+.no{font-weight:800;color:var(--green);font-size:14px;letter-spacing:.08em}
+.chead{display:flex;gap:22px;align-items:flex-end;margin-bottom:6px}
+.chead .no{font-size:clamp(54px,7vw,88px);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(140,255,115,.55)}
+.chead h2{margin-bottom:0}
+.chead + .sub{margin-top:18px}
+/* So einfach */
+.howto{background:linear-gradient(160deg,rgba(140,255,115,.07),rgba(140,255,115,.01));border:1px solid rgba(140,255,115,.22);border-radius:22px;padding:30px;margin:0 0 90px}
+.howto:last-child{margin-bottom:0}
+.sub.sm{font-size:16.5px;margin-bottom:24px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shots.s3{grid-template-columns:repeat(3,1fr)}
+.shots figure{margin:0;cursor:zoom-in}
+.shots img{border-radius:12px;border:1px solid var(--line);aspect-ratio:1024/600;object-fit:cover;width:100%}
+.shots figcaption{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;color:#cfd6d1;line-height:1.45}
+.shots figcaption b,.numbox b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#0b1408;display:grid;place-items:center;font-size:14px}
+.numbox{cursor:default;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;height:100%}
+.numbox b{width:34px;height:34px;font-size:16px;margin-bottom:12px}
+.numbox p{margin:0;color:var(--muted);font-size:15.5px}
+.shots figure:has(.numbox){cursor:default}
+/* Grundriss-Ansicht */
+.planview{margin:0 0 90px}
+.device.big{max-width:1000px;margin:0 auto}
+.pcap{text-align:center;color:var(--muted);max-width:760px;margin:18px auto 0;min-height:52px}
+#ptabs{justify-content:center}
+
 /* Galerie */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .tabs button{font:600 15px var(--font);color:var(--muted);background:#151916;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
@@ -136,12 +176,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .hero-grid,.feature,.price{grid-template-columns:1fr;gap:34px}
   .feature.rev .txt{order:0}
   .cards{grid-template-columns:1fr 1fr}
-  .gal,.steps{grid-template-columns:1fr 1fr}
+  .gal,.steps,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr 1fr}
   .device.tilt{transform:none}
   .top .btn{display:none}
 }
 @media (max-width:600px){
-  .cards,.gal,.steps{grid-template-columns:1fr}
+  .cards,.gal,.steps,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr}
+  .howto{padding:20px}
   section{padding:60px 0}
   .feature{margin-bottom:64px}
 }
@@ -153,7 +194,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1408" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Mika-Lox <b>Display 10</b></a>
     <nav class="nav">
-      <a href="#funktionen">Funktionen</a>
+      <a href="#loxone">Loxone</a>
+      <a href="#unifi">UniFi</a>
+      <a href="#zigbee">Zigbee</a>
+      <a href="#grundriss">Grundriss</a>
       <a href="#galerie">Galerie</a>
       <a href="#hardware">Hardware</a>
       <a href="#installieren">Installieren</a>
@@ -172,47 +216,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div>
       <span class="pill"><i></i>Version 1.0.0 · 10 Tage kostenlos testen</span>
       <h1>Ihr Loxone-Haus auf <em>10,1 Zoll</em> an der Wand.</h1>
-      <p class="lead">Mika-Lox Display 10 macht aus dem Elecrow CrowPanel 10,1" ein Wanddisplay, das sich wie die Loxone-App bedienen lässt. Es spricht direkt mit Ihrem Miniserver, ganz ohne Cloud und ohne Zusatzserver.</p>
+      <p class="lead">Mika-Lox Display 10 macht aus dem Elecrow CrowPanel 10,1" ein Wanddisplay, das sich wie die Loxone-App bedienen lässt. Dazu zeigt es Ihre UniFi-Kameras, steuert Zigbee-Geräte und Ihren Grundriss. Alles direkt, ohne Cloud und ohne Zusatzserver.</p>
       <div class="cta">
         <a class="btn btn-g" href="#installieren">Jetzt aus dem Browser installieren</a>
         <a class="btn btn-o" href="#galerie">Bilder ansehen</a>
       </div>
       <div class="facts">
-        <div><b>1024 × 600</b>IPS-Touch, 10,1"</div>
-        <div><b>Direkt</b>zum Miniserver</div>
-        <div><b>Deutsch</b>und Englisch</div>
+        <div><b>Loxone</b>wie in der App</div>
+        <div><b>UniFi</b>Kameras live</div>
+        <div><b>Zigbee</b>eingebaut</div>
+        <div><b>Grundriss</b>mit Live-Werten</div>
       </div>
     </div>
     <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik"></div>
   </div>
 </div>
 
-<!-- Überblick -->
-<section id="funktionen" class="alt">
+<!-- Einfach -->
+<section class="easy">
   <div class="wrap">
-    <p class="kicker">Funktionen</p>
-    <h2>Alles, was Sie aus der Loxone-App kennen.</h2>
-    <p class="sub">Das Display lädt die Struktur und die Icons von Ihrem Miniserver. Räume, Kategorien und Favoriten stehen danach genau so da, wie Sie sie in Loxone Config angelegt haben, mit Live-Werten in Echtzeit.</p>
-    <div class="cards">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg></div><h3>Licht wie in Loxone</h3><p>Stimmungen, Lichtkreise, Dimmer und Farbwähler, Stimmungen bearbeiten.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Raumklima</h3><p>Raumregelung mit Zeitplan, Schaltzeiten als Wochenkalender, Klimaanlage.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Energie</h3><p>Energiefluss, Energiemanager, Wallbox, Zähler und Statistiken.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Musik</h3><p>Audiozonen mit Favoriten, Radio, Spotify, Bibliothek, Gruppen und Durchsagen.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 12h8V3M11 21v-5h10"/></svg></div><h3>Grundriss</h3><p>Eigenes Bild je Etage, Bausteine darauf setzen, Editor im Browser.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5M12 12.5l-5.5 4.5M12 12.5l5.5 4.5"/></svg></div><h3>Zigbee-Zentrale</h3><p>Mit Zusatzmodul: Zigbee-Geräte am Display anlernen und mit Loxone verbinden.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Intercom &amp; Kameras</h3><p>Loxone Intercom mit Bild und Ton, Kameras von UniFi Protect.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Updates über WLAN</h3><p>Das Display meldet neue Versionen selbst, ein Tipp genügt.</p></div>
+    <div class="easy-grid">
+      <div class="easy-i"><span>1</span><div><b>Kein Programm nötig</b>Aufspielen direkt im Browser, mit einem Klick.</div></div>
+      <div class="easy-i"><span>2</span><div><b>Findet alles selbst</b>Miniserver, UniFi-Konsole und Zigbee-Geräte sucht das Display im Netz.</div></div>
+      <div class="easy-i"><span>3</span><div><b>Alles am Display</b>Kein Server, keine Cloud, keine Bridge. Einstellen per Fingertipp.</div></div>
+      <div class="easy-i"><span>4</span><div><b>Ohne Vorkenntnisse</b>Jeder Schritt erklärt sich auf dem Bildschirm selbst.</div></div>
     </div>
   </div>
 </section>
 
-<!-- Funktionen im Detail -->
-<section>
+<!-- Rubriken -->
+<section id="funktionen" class="alt">
   <div class="wrap">
+    <p class="kicker">Was das Display kann</p>
+    <h2>Vier Welten. Ein Display.</h2>
+    <p class="sub">Loxone, UniFi-Kameras, Zigbee-Geräte und Ihr Grundriss laufen zusammen auf einem Bildschirm an der Wand. Tippen Sie auf eine Rubrik.</p>
+    <div class="chapters">
+      <a class="chap" href="#loxone"><img src="img/favoriten.png" alt=""><div><span class="no">01</span><h3>Loxone</h3><p>Licht, Klima, Beschattung, Energie und Musik, wie in der Loxone-App.</p></div></a>
+      <a class="chap" href="#unifi"><img src="img/unifi-4-uebersicht.jpg" alt=""><div><span class="no">02</span><h3>UniFi Kameras</h3><p>Live-Bilder und Aufnahmen aus UniFi Protect, direkt am Display.</p></div></a>
+      <a class="chap" href="#zigbee"><img src="img/zigbee-karte.png" alt=""><div><span class="no">03</span><h3>Zigbee</h3><p>Das Display wird zur Zigbee-Zentrale und verbindet jedes Gerät mit Loxone.</p></div></a>
+      <a class="chap" href="#grundriss"><img src="img/grundriss-eg.jpg" alt=""><div><span class="no">04</span><h3>Grundriss</h3><p>Ihr Haus als lebendiger Plan, mit Licht, Werten und Heizungsschema.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 Loxone -->
+<section id="loxone">
+  <div class="wrap">
+    <div class="chead"><span class="no">01</span><div><p class="kicker">Loxone</p><h2>Alles, was Sie aus der Loxone-App kennen.</h2></div></div>
+    <p class="sub">Das Display lädt die Struktur und die Icons von Ihrem Miniserver. Räume, Kategorien und Favoriten stehen danach genau so da, wie Sie sie in Loxone Config angelegt haben, mit Live-Werten in Echtzeit. Sie müssen am Display nichts nachbauen.</p>
 
     <div class="feature">
       <div class="txt">
-        <p class="kicker">Bedienung</p>
         <h3>Favoriten, Räume und Kategorien, wie gewohnt</h3>
         <p>Die Leiste links führt wie in der Loxone-App zu Favoriten, Räumen, Kategorien und dem Menü. Jede Kachel zeigt denselben Kurztext wie das Loxone-Webinterface, zum Beispiel „Geschlossen“, „Abend“ oder „P 6,5 kW • V 14,4 kW“.</p>
         <ul>
@@ -229,7 +283,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="feature rev">
       <div class="txt">
-        <p class="kicker">Licht</p>
         <h3>Stimmungen, Lichtkreise und Farben</h3>
         <p>Die Lichtsteuerung ist der Loxone-App nachgebaut: Stimmung antippen, einzelne Lichtkreise schalten und dimmen oder die Farbe wählen.</p>
         <ul>
@@ -246,7 +299,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="feature">
       <div class="txt">
-        <p class="kicker">Raumklima &amp; Beschattung</p>
         <h3>Temperatur, Zeitpläne und Rollläden</h3>
         <p>Die intelligente Raumregelung zeigt Ist- und Solltemperatur, den heutigen Zeitplan und den aktuellen Modus. Die Schaltzeiten bearbeiten Sie als Wochenkalender direkt am Display.</p>
         <ul>
@@ -263,7 +315,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="feature rev">
       <div class="txt">
-        <p class="kicker">Energie</p>
         <h3>Sehen, wohin der Strom fließt</h3>
         <p>Energiefluss mit Netz, Photovoltaik, Speicher, Wallbox und Verbrauchern, dazu Statistiken je Tag, Woche, Monat und Jahr.</p>
         <ul>
@@ -280,116 +331,236 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="feature">
       <div class="txt">
-        <p class="kicker">Musik</p>
-        <h3>Ihre Audiozonen am Display</h3>
-        <p>Für Loxone Audioserver: Was läuft, Lautstärke, Favoriten, Playlists, Radio, Spotify, Bibliothek und Eingänge. Zonen lassen sich gruppieren, Durchsagen schreiben Sie direkt am Display.</p>
+        <h3>Ihre Audiozonen und die Alarmanlage</h3>
+        <p>Für Loxone Audioserver: Was läuft, Lautstärke, Favoriten, Playlists, Radio, Spotify, Bibliothek und Eingänge. Zonen lassen sich gruppieren, Durchsagen schreiben Sie direkt am Display. Auch Alarmanlage, Intercom und Tracker sind dabei.</p>
         <ul>
           <li>Player mit Cover, Warteschlange und Suche</li>
-          <li>Zonen gruppieren, Einschaltlautstärken einstellen</li>
-        </ul>
-      </div>
-      <div class="device"><img src="img/musik.png" alt="Audiozone mit Favoriten"></div>
-    </div>
-
-    <div class="feature rev">
-      <div class="txt">
-        <p class="kicker">Grundriss</p>
-        <h3>Ihr Haus als Plan, mit Live-Werten</h3>
-        <p>Je Etage ein eigenes Bild, darauf die Loxone-Bausteine. Antippen schaltet, langes Drücken öffnet die Details. Räume leuchten, wenn das Licht an ist, Leitungen zeigen den Fluss der Pumpen.</p>
-        <ul>
-          <li>Editor als Webseite im Display: <code>http://&lt;IP des Displays&gt;/plan</code></li>
-          <li>Symbole, Raumflächen, Leitungen, Werte, Balken, Regeln</li>
-          <li>Simulation im Editor, Sicherung als Datei</li>
+          <li>Alarmanlage scharf und unscharf schalten</li>
+          <li>Loxone Intercom mit Bild und Ton</li>
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/grundriss.png" alt="Grundriss am Display"></div>
-        <div class="device"><img src="img/grundriss-editor.png" alt="Grundriss-Editor im Browser" style="aspect-ratio:auto"></div>
+        <div class="device"><img src="img/musik.png" alt="Audiozone mit Favoriten"></div>
+        <div class="device"><img src="img/alarm.png" alt="Alarmanlage"></div>
+      </div>
+    </div>
+
+    <div class="howto">
+      <h3>So einfach ist die Einrichtung</h3>
+      <p class="sub sm">Nach dem Aufspielen startet ein Assistent. Er fragt nur, was er wirklich braucht. Den Miniserver findet das Display von selbst.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="img/setup-1-sprache.png" alt=""><figcaption><b>1</b>Sprache wählen</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption><b>2</b>WLAN antippen, Passwort eingeben</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption><b>3</b>Miniserver wird gefunden</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption><b>4</b>Mit einem Loxone-Benutzer anmelden</figcaption></figure>
+      </div>
+      <p class="note">Danach holt sich das Display Uhrzeit, Struktur und Icons selbst vom Miniserver. Fertig, die Favoriten erscheinen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 UniFi -->
+<section id="unifi" class="alt">
+  <div class="wrap">
+    <div class="chead"><span class="no">02</span><div><p class="kicker">UniFi Protect</p><h2>Ihre Kameras an der Wand.</h2></div></div>
+    <p class="sub">Haben Sie eine UniFi-Anlage mit Protect, zeigt das Display alle Kameras: Übersicht mit Standbildern, Antippen für das Live-Bild mit Ton, dazu die Aufnahmen mit Person, Paket, Fahrzeug oder Klingel. Ohne Zusatzserver, direkt von der Konsole.</p>
+
+    <div class="howto">
+      <h3>In vier Schritten verbunden</h3>
+      <p class="sub sm">Sie brauchen nur einen API-Schlüssel aus UniFi Protect. Wo es ihn gibt, steht direkt am Display, mit dem passenden Link zu Ihrer Konsole.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="img/unifi-1-menue.png" alt=""><figcaption><b>1</b>Menü › UniFi Kameras antippen</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-2-konsole.png" alt=""><figcaption><b>2</b>Die Konsole wird im Netz gefunden</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-3-schluessel.png" alt=""><figcaption><b>3</b>API-Schlüssel einfügen, „Verbinden“</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt=""><figcaption><b>4</b>Fertig: alle Kameras auf einen Blick</figcaption></figure>
       </div>
     </div>
 
     <div class="feature">
       <div class="txt">
-        <p class="kicker">Zigbee <span class="tag">Zusatzmodul</span></p>
-        <h3>Das Display als Zigbee-Zentrale</h3>
-        <p>Mit dem Elecrow-Funkmodul ESP32-H2 im Modul-Steckplatz lernen Sie Zigbee-Geräte direkt am Display an, ohne eigene Bridge. Rund 4800 Geräte werden erkannt. Jeden Wert verbinden Sie mit einem Loxone-Baustein.</p>
+        <h3>Live-Bild mit einem Fingertipp</h3>
+        <p>Kamera antippen, schon läuft das Live-Bild in voller Größe. Die Lautstärke regeln Sie direkt darunter. Zurück geht es mit einem Tipp oben links.</p>
         <ul>
-          <li>Steckdosen, Thermostate, Taster, Sensoren, Lampen, Rollläden</li>
-          <li>Netzkarte mit Empfangsstärke</li>
-          <li>Das Modul braucht einmalig eine andere Funk-Firmware (siehe Anleitung)</li>
+          <li>Übersicht mit Standbildern aller Kameras</li>
+          <li>Live-Bild mit Ton und Lautstärkeregler</li>
+          <li>Konsole wird automatisch gesucht, Adresse auch von Hand möglich</li>
         </ul>
       </div>
-      <div class="stack">
-        <div class="device"><img src="img/zigbee.png" alt="Zigbee-Geräteliste"></div>
-        <div class="device"><img src="img/zigbee-karte.png" alt="Zigbee-Netzkarte"></div>
-      </div>
+      <div class="device"><img loading="lazy" src="img/unifi-live.jpg" alt="Live-Bild einer Kamera"></div>
     </div>
 
     <div class="feature rev">
       <div class="txt">
-        <p class="kicker">Einrichtung</p>
-        <h3>In wenigen Minuten eingerichtet</h3>
-        <p>Ein Assistent führt Schritt für Schritt durch Sprache, WLAN, Miniserver, Anmeldung, Uhrzeit, Lizenz, Strukturdatei und Icons. Den Miniserver findet das Display im Netz von selbst.</p>
+        <h3>Aufnahmen ansehen, wie in Protect</h3>
+        <p>Unter „Aufnahmen“ sehen Sie, was zuletzt passiert ist, mit Uhrzeit, Länge und Art: Person, Paket, Fahrzeug, Bewegung, Tier oder Klingel. Antippen spielt die Aufnahme ab, mit Vorspulen und Ton.</p>
         <ul>
-          <li>Englisch ist Standard, Deutsch wechselt sofort</li>
-          <li>Anmeldung mit einem eigenen Loxone-Benutzer für das Display</li>
-          <li>Ändert sich Ihr Projekt, lädt das Display die Struktur selbst neu</li>
+          <li>Vorschaubilder je Ereignis</li>
+          <li>Abspielen, Pause, Springen</li>
+          <li>Einmalig ein lokales Protect-Konto „Nur ansehen“ anlegen, das Display erklärt wie</li>
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/setup-1-sprache.png" alt="Einrichtung: Sprache"></div>
-        <div class="device"><img src="img/setup-3-miniserver.png" alt="Einrichtung: Miniserver gefunden"></div>
+        <div class="device"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt="Aufnahmen einer Kamera"></div>
+        <div class="device"><img loading="lazy" src="img/unifi-abspielen.jpg" alt="Aufnahme abspielen"></div>
       </div>
     </div>
+  </div>
+</section>
 
+<!-- 03 Zigbee -->
+<section id="zigbee">
+  <div class="wrap">
+    <div class="chead"><span class="no">03</span><div><p class="kicker">Zigbee <span class="tag">Zusatzmodul</span></p><h2>Das Display ist Ihre Zigbee-Zentrale.</h2></div></div>
+    <p class="sub">Günstige Zigbee-Steckdosen, Thermostate, Sensoren, Taster, Lampen und Rollladen-Aktoren arbeiten jetzt mit Loxone zusammen. Ohne Hub, ohne Bridge, ohne PC: Das Display ist die Zentrale. Es kennt rund 4800 Geräte und zeigt nach dem Anlernen von selbst, was das Gerät kann.</p>
+
+    <div class="howto">
+      <h3>Gerät anlernen und mit Loxone verbinden</h3>
+      <p class="sub sm">Modul einstecken, Gerät suchen, Wert antippen, Loxone-Baustein wählen. Mehr ist es nicht.</p>
+      <div class="shots s3">
+        <figure><img loading="lazy" src="img/zigbee-1-modul.png" alt=""><figcaption><b>1</b>Modul einstecken: „ESP32-H2 gefunden“, Netz bereit</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-2-suchen.png" alt=""><figcaption><b>2</b>„Geräte suchen“ und am Gerät die Taste halten</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee.png" alt=""><figcaption><b>3</b>Das Gerät steht mit allen Werten in der Liste</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-3-geraet.png" alt=""><figcaption><b>4</b>Gerät antippen: Art, Modell, Signal, Werte</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-4-baustein.png" alt=""><figcaption><b>5</b>Wert antippen und Loxone-Baustein wählen</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-5-verbunden.png" alt=""><figcaption><b>6</b>Verbunden, in beide Richtungen</figcaption></figure>
+      </div>
+      <p class="note">In Loxone Config legen Sie dafür nur einen Schalter oder einen virtuellen Eingang an. Welcher Baustein zu welchem Wert passt, steht in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#zigbee-mit-zusatzmodul">Anleitung</a>.</p>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Das ganze Funknetz auf einen Blick</h3>
+        <p>Die Übersicht zeigt das Display in der Mitte und alle Geräte drumherum. Die Zahlen an den Linien sind die Signalstärke: grün gut, orange mittel, rot schwach. So sehen Sie sofort, ob ein Gerät zu weit weg ist.</p>
+        <ul>
+          <li>Steckdosen leiten den Funk weiter und vergrößern das Netz</li>
+          <li>Grüner Haken an jedem Gerät, das mit Loxone verbunden ist</li>
+          <li>Eigene Namen mit Umlauten</li>
+        </ul>
+      </div>
+      <div class="device"><img loading="lazy" src="img/zigbee-karte.png" alt="Zigbee-Netzwerkübersicht"></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Jeder Wert, jede Einstellung</h3>
+        <p>Verbrauch in Watt, Spannung, Strom und Zählerstand einer Steckdose, Solltemperatur und Batterie eines Thermostats, Fenster-offen-Erkennung, Kindersicherung: Das Display zeigt, was das Gerät liefert, und lässt Sie die Einstellungen des Geräts ändern.</p>
+        <ul>
+          <li>Steckdosen, Heizkörperthermostate, Tür- und Fensterkontakte</li>
+          <li>Bewegungsmelder, Temperatur- und Feuchtesensoren, Taster</li>
+          <li>Lampen mit Helligkeit und Farbe, Rollladen-Aktoren</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img loading="lazy" src="img/zigbee-thermostat.png" alt="Heizkörperthermostat"></div>
+        <div class="device"><img loading="lazy" src="img/zigbee-werte.png" alt="Werte einer Steckdose"></div>
+      </div>
+    </div>
+    <p class="note">Benötigt das Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Das Modul bekommt einmalig eine andere Funk-Firmware, die Anleitung zeigt jeden Schritt.</p>
+  </div>
+</section>
+
+<!-- 04 Grundriss -->
+<section id="grundriss" class="alt">
+  <div class="wrap">
+    <div class="chead"><span class="no">04</span><div><p class="kicker">Grundriss</p><h2>Ihr Haus als lebendiger Plan.</h2></div></div>
+    <p class="sub">Jede Etage bekommt ihren eigenen Plan. Darauf liegen Ihre Loxone-Bausteine: Räume leuchten, wenn das Licht brennt, Temperaturen stehen im Raum, Rohre zeigen mit wandernden Punkten, wo das Wasser gerade fließt. Antippen schaltet, im Detail-Modus öffnet sich die Bedienung.</p>
+
+    <div class="planview">
+      <div class="tabs" id="ptabs">
+        <button class="on" data-i="0">Erdgeschoss</button>
+        <button data-i="1">Obergeschoss</button>
+        <button data-i="2">Heizung</button>
+        <button data-i="3">Bedienung im Plan</button>
+      </div>
+      <div class="device big"><img id="pimg" src="img/grundriss-eg.jpg" alt="Grundriss am Display"></div>
+      <p class="pcap" id="pcap">Erdgeschoss: Im Wohnzimmer brennt Licht, der Raum leuchtet. Symbole für Licht, Rollläden, Terrassentür, Steckdose, Bewegungsmelder und Lüftung, dazu die Raumtemperaturen.</p>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Gestaltet im Browser, ohne Programm</h3>
+        <p>Der Editor ist eine Webseite im Display. Öffnen Sie am PC <code>http://&lt;IP des Displays&gt;/plan</code>, laden Sie ein Bild Ihres Grundrisses hoch und ziehen Sie die Loxone-Bausteine aus der Liste links an die richtige Stelle. Ein Klick auf „Auf Display speichern“, fertig.</p>
+        <ul>
+          <li>Raumflächen, Symbole, Texte und Werte, Balken</li>
+          <li>Rohrleitungen mit Fließrichtung, Pumpen, die sich drehen</li>
+          <li>Fertige Symbole für Heizung und Technik: Speicher, Pumpe, Mischer, Wärmepumpe und mehr</li>
+          <li>Regeln: Farbe oder Bild je nach Wert, Simulation zum Ausprobieren</li>
+        </ul>
+      </div>
+      <div class="device"><img loading="lazy" src="img/grundriss-editor.jpg" alt="Grundriss-Editor im Browser" style="aspect-ratio:auto"></div>
+    </div>
+
+    <div class="howto">
+      <h3>Drei Schritte zum eigenen Plan</h3>
+      <div class="shots s3">
+        <figure><div class="numbox"><b>1</b><p>Bild hochladen: ein Foto vom Bauplan, eine Zeichnung oder ein Schema. Das Bild wird automatisch passend zugeschnitten.</p></div></figure>
+        <figure><div class="numbox"><b>2</b><p>Bausteine aus der Liste auf den Plan ziehen. Die Vorschau zeigt sofort echte Werte aus Ihrem Haus.</p></div></figure>
+        <figure><div class="numbox"><b>3</b><p>„Auf Display speichern“ klicken. Das Display zeigt den Plan sofort, eine Sicherung laden Sie als Datei herunter.</p></div></figure>
+      </div>
+      <p class="note">Die Pläne auf dieser Seite sind Beispiele eines ausgedachten Musterhauses. Sie können den Grundriss auch als Startseite des Displays einstellen.</p>
+    </div>
   </div>
 </section>
 
 <!-- Galerie -->
-<section id="galerie" class="alt">
+<section id="galerie">
   <div class="wrap">
     <p class="kicker">Galerie</p>
     <h2>So sieht es auf dem Display aus.</h2>
     <p class="sub">Alle Bilder stammen aus der Firmware selbst (Version 1.0.0), mit einem ausgedachten Musterhaus. Die Icons kommen am echten Display von Ihrem Miniserver und sehen dort aus wie in der Loxone-App. Bild antippen zum Vergrößern.</p>
     <div class="tabs" id="tabs">
       <button class="on" data-f="alle">Alle</button>
-      <button data-f="bedienung">Bedienung</button>
-      <button data-f="baustein">Bausteine</button>
-      <button data-f="einrichtung">Einrichtung</button>
-      <button data-f="system">Menü &amp; System</button>
+      <button data-f="loxone">Loxone</button>
+      <button data-f="unifi">UniFi</button>
+      <button data-f="zigbee">Zigbee</button>
+      <button data-f="grundriss">Grundriss</button>
+      <button data-f="system">Einrichtung &amp; Menü</button>
     </div>
     <div class="gal" id="gal">
-      <figure data-k="bedienung"><img loading="lazy" src="img/favoriten.png" alt=""><figcaption>Favoriten</figcaption></figure>
-      <figure data-k="bedienung"><img loading="lazy" src="img/raeume.png" alt=""><figcaption>Räume</figcaption></figure>
-      <figure data-k="bedienung"><img loading="lazy" src="img/kategorien.png" alt=""><figcaption>Kategorien</figcaption></figure>
-      <figure data-k="bedienung"><img loading="lazy" src="img/raum.png" alt=""><figcaption>Ein Raum mit seinen Bausteinen</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/licht.png" alt=""><figcaption>Lichtsteuerung mit Stimmungen</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/lichtkreise.png" alt=""><figcaption>Lichtkreise und Helligkeit</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/raumklima.png" alt=""><figcaption>Intelligente Raumregelung</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/rollladen.png" alt=""><figcaption>Rollladen mit Automatik</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/energiefluss.png" alt=""><figcaption>Energiefluss</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/wallbox.png" alt=""><figcaption>Wallbox</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/musik.png" alt=""><figcaption>Audiozone</figcaption></figure>
-      <figure data-k="baustein"><img loading="lazy" src="img/alarm.png" alt=""><figcaption>Alarmanlage</figcaption></figure>
-      <figure data-k="bedienung"><img loading="lazy" src="img/grundriss.png" alt=""><figcaption>Grundriss am Display</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/grundriss-editor.png" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/zigbee.png" alt=""><figcaption>Zigbee-Geräte</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/zigbee-karte.png" alt=""><figcaption>Zigbee-Netzkarte</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption>Einrichtung: Anmelden</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-6-lizenz.png" alt=""><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
-      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-9-fertig.png" alt=""><figcaption>Einrichtung: Fertig</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/favoriten.png" alt=""><figcaption>Favoriten</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raeume.png" alt=""><figcaption>Räume</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/kategorien.png" alt=""><figcaption>Kategorien</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raum.png" alt=""><figcaption>Ein Raum mit seinen Bausteinen</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/licht.png" alt=""><figcaption>Lichtsteuerung mit Stimmungen</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/lichtkreise.png" alt=""><figcaption>Lichtkreise und Helligkeit</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raumklima.png" alt=""><figcaption>Intelligente Raumregelung</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/rollladen.png" alt=""><figcaption>Rollladen mit Automatik</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/energiefluss.png" alt=""><figcaption>Energiefluss</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/wallbox.png" alt=""><figcaption>Wallbox</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/musik.png" alt=""><figcaption>Audiozone</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/alarm.png" alt=""><figcaption>Alarmanlage</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt=""><figcaption>UniFi: alle Kameras</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-live.jpg" alt=""><figcaption>UniFi: Live-Bild</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt=""><figcaption>UniFi: Aufnahmen</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-abspielen.jpg" alt=""><figcaption>UniFi: Aufnahme abspielen</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-2-konsole.png" alt=""><figcaption>UniFi: Konsole gefunden</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-konto.png" alt=""><figcaption>UniFi: Konto für Aufnahmen</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee.png" alt=""><figcaption>Zigbee: Geräteliste</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-karte.png" alt=""><figcaption>Zigbee: Netzwerkübersicht</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-3-geraet.png" alt=""><figcaption>Zigbee: Steckdose</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-thermostat.png" alt=""><figcaption>Zigbee: Heizkörperthermostat</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-4-baustein.png" alt=""><figcaption>Zigbee: Loxone-Baustein wählen</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-5-verbunden.png" alt=""><figcaption>Zigbee: mit Loxone verbunden</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-eg.jpg" alt=""><figcaption>Grundriss: Erdgeschoss</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-og.jpg" alt=""><figcaption>Grundriss: Obergeschoss</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-heizung.jpg" alt=""><figcaption>Grundriss: Heizung mit Wärmepumpe</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-details.jpg" alt=""><figcaption>Grundriss: Licht direkt im Plan bedienen</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor.jpg" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor-heizung.jpg" alt=""><figcaption>Editor: Heizungsschema</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption>Einrichtung: Anmelden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-6-lizenz.png" alt=""><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-9-fertig.png" alt=""><figcaption>Einrichtung: Fertig</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/menue.png" alt=""><figcaption>Menü</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/updates.png" alt=""><figcaption>Updates über WLAN</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/lizenz.png" alt=""><figcaption>Lizenz während der Demo</figcaption></figure>
     </div>
   </div>
 </section>
-
 <!-- Hardware -->
-<section id="hardware">
+<section id="hardware" class="alt">
   <div class="wrap">
     <p class="kicker">Hardware</p>
     <h2>Was Sie brauchen</h2>
@@ -404,7 +575,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </section>
 
 <!-- Installieren -->
-<section id="installieren" class="alt">
+<section id="installieren">
   <div class="wrap">
     <p class="kicker">Installieren</p>
     <h2>Direkt aus dem Browser aufspielen.</h2>
@@ -431,7 +602,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </section>
 
 <!-- Lizenz -->
-<section id="lizenz">
+<section id="lizenz" class="alt">
   <div class="wrap">
     <p class="kicker">Lizenz</p>
     <h2>Erst testen, dann entscheiden.</h2>
@@ -452,11 +623,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </section>
 
 <!-- Fragen -->
-<section id="fragen" class="alt">
+<section id="fragen">
   <div class="wrap">
     <p class="kicker">Fragen</p>
     <h2>Häufige Fragen</h2>
     <details><summary>Brauche ich Internet oder eine Cloud?</summary><p>Nein. Das Display spricht direkt mit Ihrem Miniserver im eigenen Netz. Internet braucht es nur für die Suche nach Updates. Die Uhrzeit kommt vom Miniserver.</p></details>
+    <details><summary>Brauche ich technische Vorkenntnisse?</summary><p>Nein. Sie spielen die Firmware mit einem Klick im Browser auf, danach führt das Display Schritt für Schritt durch die Einrichtung. Miniserver, UniFi-Konsole und Zigbee-Geräte findet es selbst. Sie brauchen nur einen Loxone-Benutzer für das Display und, für die Kameras, einen API-Schlüssel aus UniFi Protect.</p></details>
+    <details><summary>Was brauche ich für die UniFi-Kameras?</summary><p>Eine UniFi-Konsole mit UniFi Protect im selben Netz. In Protect legen Sie unter „Integrations“ einen API-Schlüssel an und geben ihn am Display ein. Für die Aufnahmen zusätzlich ein lokales Protect-Konto mit „View Only“. Das Display zeigt beides mit dem passenden Link zu Ihrer Konsole an.</p></details>
+    <details><summary>Welche Zigbee-Geräte funktionieren?</summary><p>Das Display kennt rund 4800 Zigbee-Geräte vieler Hersteller und zeigt nach dem Anlernen von selbst, was das Gerät kann. Geräte, die es nicht kennt, lassen sich trotzdem anlernen und zeigen ihre Rohwerte. Dafür brauchen Sie das Elecrow-Funkmodul ESP32-H2 im Modul-Steckplatz.</p></details>
+    <details><summary>Kann ich meinen eigenen Grundriss verwenden?</summary><p>Ja. Im Editor laden Sie je Etage ein eigenes Bild hoch, zum Beispiel ein Foto vom Bauplan oder eine Zeichnung, und setzen die Bausteine darauf. Die Pläne auf dieser Seite sind nur Beispiele.</p></details>
     <details><summary>Welche Loxone-Bausteine werden unterstützt?</summary><p>Unter anderem Lichtsteuerung (alt und neu), Zentrale Lichtsteuerung, Schalter, Taster, Dimmer, Farbwähler, Jalousie, Tor, Intelligente Raumregelung, Raumregler, Klimaanlage, Klima-Zentrale, Schaltzeiten, Treppenlicht, Schaltuhr, Impuls um, Alarmanlage, Tracker, Energiefluss-Monitor, Energiemanager, Wallbox, Zähler, Statistiken, Audiozone, Intercom, Slider, Info- und Textbausteine. Was das Display nicht kennt, erscheint mit seinem Statustext.</p></details>
     <details><summary>Bleiben meine Einstellungen bei einem Update erhalten?</summary><p>Ja. Updates über Menü › Updates behalten Einstellungen, Lizenz und Grundriss. Geht beim Update etwas schief, läuft die alte Version einfach weiter.</p></details>
     <details><summary>Was passiert nach den 10 Tagen?</summary><p>Das Display zeigt dann nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Nach der Freischaltung geht es mit allen Einstellungen weiter. Den Speicher zu löschen startet keine neue Demo.</p></details>
@@ -468,7 +643,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <div>Mika-Lox Display 10 · privates Projekt · nicht verbunden mit Loxone Electronics GmbH oder Elecrow.<br>Loxone ist eine Marke der Loxone Electronics GmbH.</div>
+    <div>Mika-Lox Display 10 · privates Projekt · nicht verbunden mit Loxone Electronics GmbH oder Elecrow.<br>Loxone ist eine Marke der Loxone Electronics GmbH. Kamerabilder in den Beispielen: Unsplash.</div>
     <div><a href="https://github.com/Michi202020/Mika-Lox-Display-10">GitHub</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10/releases">Versionen</a></div>
   </div>
 </footer>
@@ -476,13 +651,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <div class="lb" id="lb"><img alt=""><p></p></div>
 <script>
 const lb=document.getElementById('lb');
-document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',()=>{
+document.querySelectorAll('.gal figure, .shots figure:not(:has(.numbox))').forEach(f=>f.addEventListener('click',()=>{
   lb.querySelector('img').src=f.querySelector('img').src;
-  lb.querySelector('p').textContent=f.querySelector('figcaption').textContent;
+  lb.querySelector('p').textContent=f.querySelector('figcaption').lastChild.textContent;
   lb.classList.add('on');
 }));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+const P=[['img/grundriss-eg.jpg','Erdgeschoss: Im Wohnzimmer brennt Licht, der Raum leuchtet. Symbole für Licht, Rollläden, Terrassentür, Steckdose, Bewegungsmelder und Lüftung, dazu die Raumtemperaturen.'],
+['img/grundriss-og.jpg','Obergeschoss: Schlafzimmer mit Temperatur und Luftfeuchte, Licht in Kinderzimmer, Bad und Treppe, Klimagerät im Gästezimmer.'],
+['img/grundriss-heizung.jpg','Heizung: Wärmepumpe, Pufferspeicher mit drei Temperaturen, Fußbodenheizung, Heizkörper und Warmwasser. Die Punkte in den Rohren wandern, solange die Pumpe läuft.'],
+['img/grundriss-details.jpg','Symbol antippen: Die Bedienung öffnet sich direkt über dem Plan, hier die Lichtsteuerung des Wohnzimmers mit ihren Stimmungen.']];
+document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const p=P[+b.dataset.i];document.getElementById('pimg').src=p[0];document.getElementById('pcap').textContent=p[1];
+}));
+P.forEach(p=>{const i=new Image();i.src=p[0]});
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('#gal figure').forEach(f=>f.style.display=(b.dataset.f==='alle'||f.dataset.k===b.dataset.f)?'':'none');
