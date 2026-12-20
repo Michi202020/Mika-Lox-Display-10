@@ -122,6 +122,8 @@ Nach dem ersten Start führt ein Assistent in 9 Schritten durch die Einrichtung.
 | ![Sprache](docs/img/setup-1-sprache-en.png) | ![WLAN](docs/img/setup-2-wlan.png) |
 | ![Miniserver](docs/img/setup-3-miniserver.png) | ![Fertig](docs/img/setup-9-fertig.png) |
 
+**Im Netzwerk finden:** Im Router heißt das Display „MiKaLoxDisplay10-“ plus die WLAN-MAC-Adresse (12 Zeichen, z. B. `MiKaLoxDisplay10-a1b2c3d4e5f6`). So unterscheiden Sie auch mehrere Displays. Am Display steht der Name unter **Menü › WLAN › Name im Netzwerk**, dort auch die IP-Adresse.
+
 Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen** noch einmal durchgehen. Ändern Sie Ihr Projekt in Loxone Config, lädt das Display die Struktur beim nächsten Verbinden von selbst neu.
 
 ---
