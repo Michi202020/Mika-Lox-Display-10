@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika-Lox Display 10 – das 10,1"-Wanddisplay für Loxone</title>
+<meta name="claude:search" content="Produktseite für eine Loxone-Wanddisplay-Firmware auf einem 10,1-Zoll-Touchdisplay. Dunkle Landingpage mit grünen Akzenten, Funktionsabschnitten mit Bildschirmfotos, Galerie, Browser-Installer, Lizenz und häufigen Fragen. Ähnlich einer GitHub-Pages-Produktseite.">
+<meta name="description" content="Mika-Lox Display 10: Firmware für das Elecrow CrowPanel 10,1&quot; (ESP32-P4). Bedienung wie die Loxone-App, Grundriss, Musik, Energie, Zigbee. Direkt aus dem Browser installieren.">
+<meta property="og:title" content="Mika-Lox Display 10 – das 10,1&quot;-Wanddisplay für Loxone">
+<meta property="og:description" content="Bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. Installation aus dem Browser, 10 Tage kostenlos testen.">
+<meta property="og:image" content="https://michi202020.github.io/Mika-Lox-Display-10/img/favoriten.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101211">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{
+  --bg:#0c0e0d; --bg2:#121513; --card:#161a17; --line:#252b27;
+  --text:#eef2ef; --muted:#9ba69f; --green:#8cff73; --green-d:#6fe055; --glow:rgba(140,255,115,.16);
+  --orange:#ff9f43; --blue:#4fa3ff;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--green)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:30;background:rgba(12,14,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--green)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--text);background:#1a201c}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--font);text-decoration:none;padding:12px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn-g{background:var(--green);color:#0b1408}
+.btn-g:hover{background:#a6ff92;box-shadow:0 0 0 5px var(--glow)}
+.btn-o{border-color:#2e3832;color:var(--text);background:#141815}
+.btn-o:hover{border-color:var(--green)}
+.top .btn{padding:8px 15px;font-size:14.5px}
+
+/* Start */
+.hero{position:relative;padding:76px 0 40px}
+.hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(140,255,115,.13),transparent);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green);background:rgba(140,255,115,.08);border:1px solid rgba(140,255,115,.25);padding:6px 13px;border-radius:999px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.05;letter-spacing:-.025em;margin:0 0 20px;font-weight:800}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);margin:0 0 30px;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:15px}
+.facts b{display:block;color:var(--text);font-size:21px}
+
+/* Displayrahmen */
+.device{position:relative;background:linear-gradient(145deg,#2a2f2c,#121513);border-radius:26px;padding:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px #313833,inset 0 1px 0 rgba(255,255,255,.06)}
+.device img{border-radius:10px;width:100%;aspect-ratio:1024/600}
+.device.tilt{transform:perspective(1600px) rotateY(-9deg) rotateX(3deg)}
+
+/* Abschnitte */
+section{padding:84px 0}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+.sub{color:var(--muted);max-width:720px;margin:0 0 44px;font-size:18px}
+h3{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(140,255,115,.1);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:22px;height:22px;stroke:var(--green)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin:0 0 96px}
+.feature:last-child{margin-bottom:0}
+.feature.rev .txt{order:2}
+.feature ul{margin:16px 0 0;padding:0;list-style:none}
+.feature li{position:relative;padding-left:28px;margin:0 0 10px;color:#cfd6d1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.feature p{color:var(--muted);margin:0}
+.stack{position:relative;padding-bottom:13%}
+.stack .device:nth-child(2){position:absolute;width:62%;right:-4%;bottom:0;padding:10px;border-radius:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--orange);background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.3);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+/* Galerie */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:600 15px var(--font);color:var(--muted);background:#151916;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button.on{color:#0b1408;background:var(--green);border-color:var(--green)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal figure{margin:0;cursor:zoom-in}
+.gal img{border-radius:12px;border:1px solid var(--line);aspect-ratio:1024/600;object-fit:cover;width:100%;transition:.15s}
+.gal figure:hover img{border-color:var(--green);transform:translateY(-2px)}
+.gal figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1200px,96vw);max-height:84vh;border-radius:12px}
+.lb p{color:var(--muted);margin:14px 0 0}
+
+/* Installation */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#0b1408;font-weight:800;margin-bottom:12px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+.install{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(140,255,115,.12),rgba(140,255,115,.03));border:1px solid rgba(140,255,115,.35);border-radius:20px;padding:28px 30px}
+.install h3{margin:0 0 4px}
+.install p{margin:0;color:var(--muted)}
+esp-web-install-button button{font:700 17px var(--font);background:var(--green);color:#0b1408;border:0;border-radius:12px;padding:15px 28px;cursor:pointer}
+esp-web-install-button button:hover{box-shadow:0 0 0 5px var(--glow)}
+.note{color:var(--muted);font-size:15px;margin-top:16px}
+.warn{background:#2a2210;border:1px solid #5c4a12;color:#ecd27a;border-radius:14px;padding:14px 18px;font-size:15.5px;margin:22px 0 0}
+
+/* Preis */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price .card{padding:28px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.big small{font-size:17px;color:var(--muted);font-weight:500}
+
+/* Fragen */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;position:relative;padding-right:30px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:9px;font-size:24px;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 16px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero-grid,.feature,.price{grid-template-columns:1fr;gap:34px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .gal,.steps{grid-template-columns:1fr 1fr}
+  .device.tilt{transform:none}
+  .top .btn{display:none}
+}
+@media (max-width:600px){
+  .cards,.gal,.steps{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .feature{margin-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1408" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Mika-Lox <b>Display 10</b></a>
+    <nav class="nav">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#installieren">Installieren</a>
+      <a href="#lizenz">Lizenz</a>
+      <a href="#fragen">Fragen</a>
+      <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>
+    </nav>
+    <a class="btn btn-g" href="#installieren">Installieren</a>
+  </div>
+</header>
+
+<main>
+<!-- Start -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i>Version 1.0.0 · 10 Tage kostenlos testen</span>
+      <h1>Ihr Loxone-Haus auf <em>10,1 Zoll</em> an der Wand.</h1>
+      <p class="lead">Mika-Lox Display 10 macht aus dem Elecrow CrowPanel 10,1" ein Wanddisplay, das sich wie die Loxone-App bedienen lässt. Es spricht direkt mit Ihrem Miniserver, ganz ohne Cloud und ohne Zusatzserver.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#installieren">Jetzt aus dem Browser installieren</a>
+        <a class="btn btn-o" href="#galerie">Bilder ansehen</a>
+      </div>
+      <div class="facts">
+        <div><b>1024 × 600</b>IPS-Touch, 10,1"</div>
+        <div><b>Direkt</b>zum Miniserver</div>
+        <div><b>Deutsch</b>und Englisch</div>
+      </div>
+    </div>
+    <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik"></div>
+  </div>
+</div>
+
+<!-- Überblick -->
+<section id="funktionen" class="alt">
+  <div class="wrap">
+    <p class="kicker">Funktionen</p>
+    <h2>Alles, was Sie aus der Loxone-App kennen.</h2>
+    <p class="sub">Das Display lädt die Struktur und die Icons von Ihrem Miniserver. Räume, Kategorien und Favoriten stehen danach genau so da, wie Sie sie in Loxone Config angelegt haben, mit Live-Werten in Echtzeit.</p>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></svg></div><h3>Licht wie in Loxone</h3><p>Stimmungen, Lichtkreise, Dimmer und Farbwähler, Stimmungen bearbeiten.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Raumklima</h3><p>Raumregelung mit Zeitplan, Schaltzeiten als Wochenkalender, Klimaanlage.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Energie</h3><p>Energiefluss, Energiemanager, Wallbox, Zähler und Statistiken.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Musik</h3><p>Audiozonen mit Favoriten, Radio, Spotify, Bibliothek, Gruppen und Durchsagen.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 12h8V3M11 21v-5h10"/></svg></div><h3>Grundriss</h3><p>Eigenes Bild je Etage, Bausteine darauf setzen, Editor im Browser.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5M12 12.5l-5.5 4.5M12 12.5l5.5 4.5"/></svg></div><h3>Zigbee-Zentrale</h3><p>Mit Zusatzmodul: Zigbee-Geräte am Display anlernen und mit Loxone verbinden.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Intercom &amp; Kameras</h3><p>Loxone Intercom mit Bild und Ton, Kameras von UniFi Protect.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Updates über WLAN</h3><p>Das Display meldet neue Versionen selbst, ein Tipp genügt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Funktionen im Detail -->
+<section>
+  <div class="wrap">
+
+    <div class="feature">
+      <div class="txt">
+        <p class="kicker">Bedienung</p>
+        <h3>Favoriten, Räume und Kategorien, wie gewohnt</h3>
+        <p>Die Leiste links führt wie in der Loxone-App zu Favoriten, Räumen, Kategorien und dem Menü. Jede Kachel zeigt denselben Kurztext wie das Loxone-Webinterface, zum Beispiel „Geschlossen“, „Abend“ oder „P 6,5 kW • V 14,4 kW“.</p>
+        <ul>
+          <li>Schalten, dimmen und fahren direkt auf der Kachel</li>
+          <li>Eigene Favoriten nur für dieses Display: lange auf eine Kachel drücken</li>
+          <li>Änderungen in Loxone erscheinen sofort am Display</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/raeume.png" alt="Räume"></div>
+        <div class="device"><img src="img/raum.png" alt="Ein Raum mit seinen Bausteinen"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <p class="kicker">Licht</p>
+        <h3>Stimmungen, Lichtkreise und Farben</h3>
+        <p>Die Lichtsteuerung ist der Loxone-App nachgebaut: Stimmung antippen, einzelne Lichtkreise schalten und dimmen oder die Farbe wählen.</p>
+        <ul>
+          <li>Stimmungen wählen, anlegen und bearbeiten</li>
+          <li>Farbrad, Weißtöne, Favoriten-Farben</li>
+          <li>Zentrale Lichtsteuerung für das ganze Haus</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/licht.png" alt="Lichtsteuerung mit Stimmungen"></div>
+        <div class="device"><img src="img/lichtkreise.png" alt="Lichtkreise einer Stimmung"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <p class="kicker">Raumklima &amp; Beschattung</p>
+        <h3>Temperatur, Zeitpläne und Rollläden</h3>
+        <p>Die intelligente Raumregelung zeigt Ist- und Solltemperatur, den heutigen Zeitplan und den aktuellen Modus. Die Schaltzeiten bearbeiten Sie als Wochenkalender direkt am Display.</p>
+        <ul>
+          <li>Raumregelung, alter Raumregler, Klimaanlage, Klima-Zentrale</li>
+          <li>Jalousie, Rollladen, Raffstore, Garagentor</li>
+          <li>Schaltuhren, Treppenlicht, Impuls um</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/raumklima.png" alt="Intelligente Raumregelung"></div>
+        <div class="device"><img src="img/rollladen.png" alt="Rollladen mit Automatik"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <p class="kicker">Energie</p>
+        <h3>Sehen, wohin der Strom fließt</h3>
+        <p>Energiefluss mit Netz, Photovoltaik, Speicher, Wallbox und Verbrauchern, dazu Statistiken je Tag, Woche, Monat und Jahr.</p>
+        <ul>
+          <li>Energiefluss-Monitor und Energiemanager</li>
+          <li>Wallbox: Laden, Modus, Ladeverlauf und Kosten</li>
+          <li>Zähler mit Diagrammen und Zählerstand-Abfrage</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/energiefluss.png" alt="Energiefluss"></div>
+        <div class="device"><img src="img/wallbox.png" alt="Wallbox"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <p class="kicker">Musik</p>
+        <h3>Ihre Audiozonen am Display</h3>
+        <p>Für Loxone Audioserver: Was läuft, Lautstärke, Favoriten, Playlists, Radio, Spotify, Bibliothek und Eingänge. Zonen lassen sich gruppieren, Durchsagen schreiben Sie direkt am Display.</p>
+        <ul>
+          <li>Player mit Cover, Warteschlange und Suche</li>
+          <li>Zonen gruppieren, Einschaltlautstärken einstellen</li>
+        </ul>
+      </div>
+      <div class="device"><img src="img/musik.png" alt="Audiozone mit Favoriten"></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <p class="kicker">Grundriss</p>
+        <h3>Ihr Haus als Plan, mit Live-Werten</h3>
+        <p>Je Etage ein eigenes Bild, darauf die Loxone-Bausteine. Antippen schaltet, langes Drücken öffnet die Details. Räume leuchten, wenn das Licht an ist, Leitungen zeigen den Fluss der Pumpen.</p>
+        <ul>
+          <li>Editor als Webseite im Display: <code>http://&lt;IP des Displays&gt;/plan</code></li>
+          <li>Symbole, Raumflächen, Leitungen, Werte, Balken, Regeln</li>
+          <li>Simulation im Editor, Sicherung als Datei</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/grundriss.png" alt="Grundriss am Display"></div>
+        <div class="device"><img src="img/grundriss-editor.png" alt="Grundriss-Editor im Browser" style="aspect-ratio:auto"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <p class="kicker">Zigbee <span class="tag">Zusatzmodul</span></p>
+        <h3>Das Display als Zigbee-Zentrale</h3>
+        <p>Mit dem Elecrow-Funkmodul ESP32-H2 im Modul-Steckplatz lernen Sie Zigbee-Geräte direkt am Display an, ohne eigene Bridge. Rund 4800 Geräte werden erkannt. Jeden Wert verbinden Sie mit einem Loxone-Baustein.</p>
+        <ul>
+          <li>Steckdosen, Thermostate, Taster, Sensoren, Lampen, Rollläden</li>
+          <li>Netzkarte mit Empfangsstärke</li>
+          <li>Das Modul braucht einmalig eine andere Funk-Firmware (siehe Anleitung)</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/zigbee.png" alt="Zigbee-Geräteliste"></div>
+        <div class="device"><img src="img/zigbee-karte.png" alt="Zigbee-Netzkarte"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <p class="kicker">Einrichtung</p>
+        <h3>In wenigen Minuten eingerichtet</h3>
+        <p>Ein Assistent führt Schritt für Schritt durch Sprache, WLAN, Miniserver, Anmeldung, Uhrzeit, Lizenz, Strukturdatei und Icons. Den Miniserver findet das Display im Netz von selbst.</p>
+        <ul>
+          <li>Englisch ist Standard, Deutsch wechselt sofort</li>
+          <li>Anmeldung mit einem eigenen Loxone-Benutzer für das Display</li>
+          <li>Ändert sich Ihr Projekt, lädt das Display die Struktur selbst neu</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="img/setup-1-sprache.png" alt="Einrichtung: Sprache"></div>
+        <div class="device"><img src="img/setup-3-miniserver.png" alt="Einrichtung: Miniserver gefunden"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Galerie -->
+<section id="galerie" class="alt">
+  <div class="wrap">
+    <p class="kicker">Galerie</p>
+    <h2>So sieht es auf dem Display aus.</h2>
+    <p class="sub">Alle Bilder stammen aus der Firmware selbst (Version 1.0.0), mit einem ausgedachten Musterhaus. Die Icons kommen am echten Display von Ihrem Miniserver und sehen dort aus wie in der Loxone-App. Bild antippen zum Vergrößern.</p>
+    <div class="tabs" id="tabs">
+      <button class="on" data-f="alle">Alle</button>
+      <button data-f="bedienung">Bedienung</button>
+      <button data-f="baustein">Bausteine</button>
+      <button data-f="einrichtung">Einrichtung</button>
+      <button data-f="system">Menü &amp; System</button>
+    </div>
+    <div class="gal" id="gal">
+      <figure data-k="bedienung"><img loading="lazy" src="img/favoriten.png" alt=""><figcaption>Favoriten</figcaption></figure>
+      <figure data-k="bedienung"><img loading="lazy" src="img/raeume.png" alt=""><figcaption>Räume</figcaption></figure>
+      <figure data-k="bedienung"><img loading="lazy" src="img/kategorien.png" alt=""><figcaption>Kategorien</figcaption></figure>
+      <figure data-k="bedienung"><img loading="lazy" src="img/raum.png" alt=""><figcaption>Ein Raum mit seinen Bausteinen</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/licht.png" alt=""><figcaption>Lichtsteuerung mit Stimmungen</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/lichtkreise.png" alt=""><figcaption>Lichtkreise und Helligkeit</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/raumklima.png" alt=""><figcaption>Intelligente Raumregelung</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/rollladen.png" alt=""><figcaption>Rollladen mit Automatik</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/energiefluss.png" alt=""><figcaption>Energiefluss</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/wallbox.png" alt=""><figcaption>Wallbox</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/musik.png" alt=""><figcaption>Audiozone</figcaption></figure>
+      <figure data-k="baustein"><img loading="lazy" src="img/alarm.png" alt=""><figcaption>Alarmanlage</figcaption></figure>
+      <figure data-k="bedienung"><img loading="lazy" src="img/grundriss.png" alt=""><figcaption>Grundriss am Display</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/grundriss-editor.png" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/zigbee.png" alt=""><figcaption>Zigbee-Geräte</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/zigbee-karte.png" alt=""><figcaption>Zigbee-Netzkarte</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption>Einrichtung: Anmelden</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-6-lizenz.png" alt=""><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
+      <figure data-k="einrichtung"><img loading="lazy" src="img/setup-9-fertig.png" alt=""><figcaption>Einrichtung: Fertig</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/menue.png" alt=""><figcaption>Menü</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/updates.png" alt=""><figcaption>Updates über WLAN</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/lizenz.png" alt=""><figcaption>Lizenz während der Demo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Hardware -->
+<section id="hardware">
+  <div class="wrap">
+    <p class="kicker">Hardware</p>
+    <h2>Was Sie brauchen</h2>
+    <p class="sub">Die Firmware läuft auf genau einem Gerät. Andere Displays werden nicht unterstützt.</p>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><h3>Elecrow CrowPanel Advanced 10.1" ESP32-P4</h3><p>1024 × 600 IPS-Touch, WLAN über den eingebauten ESP32-C6. Erhältlich direkt bei <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html" target="_blank" rel="noopener">Elecrow</a>.</p></div>
+      <div class="card"><h3>Loxone Miniserver</h3><p>Im selben Netz wie das Display, mit einem eigenen Benutzer für das Display (zum Beispiel „Display“).</p></div>
+      <div class="card"><h3>Netzteil 5 V, 2 A</h3><p>Das Display braucht bis zu 10 W. Ein USB-Anschluss am PC reicht zum Aufspielen, im Betrieb besser ein eigenes Netzteil.</p></div>
+    </div>
+    <p class="note">Für Zigbee zusätzlich: Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz.</p>
+  </div>
+</section>
+
+<!-- Installieren -->
+<section id="installieren" class="alt">
+  <div class="wrap">
+    <p class="kicker">Installieren</p>
+    <h2>Direkt aus dem Browser aufspielen.</h2>
+    <p class="sub">Kein Programm, kein Treiber-Gebastel: Chrome oder Edge am PC öffnen, Display per USB anschließen, auf „Installieren“ klicken. Die richtige Datei und Adresse sind schon hinterlegt.</p>
+    <div class="steps">
+      <div class="step"><h3>Anschließen</h3><p>USB-Datenkabel in den Anschluss <b>UART0</b> des Displays stecken (nicht in „USB“). Schalter POWER an.</p></div>
+      <div class="step"><h3>Installieren</h3><p>Unten auf „Installieren“ klicken, im Fenster den Eintrag „USB-SERIAL CH340/CH341“ wählen und bestätigen.</p></div>
+      <div class="step"><h3>Einrichten</h3><p>Nach 2 bis 3 Minuten startet das Display neu und zeigt die Sprachauswahl. Der Assistent führt durch den Rest.</p></div>
+    </div>
+    <div class="install">
+      <div>
+        <h3>Mika-Lox Display 10 · Version 1.0.0</h3>
+        <p>Für Elecrow CrowPanel Advanced 10.1" (ESP32-P4) · Chrome oder Edge am PC oder Mac</p>
+      </div>
+      <esp-web-install-button manifest="./manifest.json">
+        <button slot="activate">Installieren</button>
+        <span slot="unsupported">Ihr Browser kann das leider nicht. Bitte Chrome oder Edge am PC oder Mac verwenden.</span>
+        <span slot="not-allowed">Diese Seite muss über HTTPS geöffnet werden.</span>
+      </esp-web-install-button>
+    </div>
+    <div class="warn"><b>Wichtig:</b> Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN, Miniserver-Anmeldung und eine schon eingegebene Lizenz verloren. Spätere Versionen installieren Sie bequem am Display unter <b>Menü › Updates</b>, dort bleibt alles erhalten.</div>
+    <p class="note">Wird das Display nicht gefunden: anderes USB-Kabel (Datenkabel) oder anderen USB-Anschluss probieren, Programme schließen, die den Anschluss belegen, und gegebenenfalls den <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH341-Treiber</a> installieren. Klappt es dann immer noch nicht: BOOT-Taste gedrückt halten, kurz RST drücken, BOOT loslassen und erneut installieren. Ausführlich in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>.</p>
+  </div>
+</section>
+
+<!-- Lizenz -->
+<section id="lizenz">
+  <div class="wrap">
+    <p class="kicker">Lizenz</p>
+    <h2>Erst testen, dann entscheiden.</h2>
+    <p class="sub">Sie können das Display 10 Tage lang mit allen Funktionen testen. Gefällt es Ihnen, schalten Sie es mit einer Lizenz dauerhaft frei.</p>
+    <div class="price">
+      <div class="card">
+        <p class="kicker" style="color:var(--muted)">Demo</p>
+        <div class="big">0 € <small>für 10 Tage</small></div>
+        <p>Alle Funktionen ohne Einschränkung. Die Restzeit steht unten in der Leiste. Nach Ablauf bleibt die Bedienung gesperrt, bis das Display freigeschaltet ist. Ihre Einstellungen bleiben erhalten.</p>
+      </div>
+      <div class="card" style="border-color:rgba(140,255,115,.4)">
+        <p class="kicker">Lizenz</p>
+        <div class="big">50 € <small>einmalig je Display</small></div>
+        <p>QR-Code auf der Lizenzseite mit dem Handy scannen, mit PayPal bezahlen, die Lizenz kommt per E-Mail. Link in der Mail im WLAN zuhause öffnen, fertig. Die Lizenz gilt dauerhaft für dieses eine Display und übersteht Updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section id="fragen" class="alt">
+  <div class="wrap">
+    <p class="kicker">Fragen</p>
+    <h2>Häufige Fragen</h2>
+    <details><summary>Brauche ich Internet oder eine Cloud?</summary><p>Nein. Das Display spricht direkt mit Ihrem Miniserver im eigenen Netz. Internet braucht es nur für die Suche nach Updates. Die Uhrzeit kommt vom Miniserver.</p></details>
+    <details><summary>Welche Loxone-Bausteine werden unterstützt?</summary><p>Unter anderem Lichtsteuerung (alt und neu), Zentrale Lichtsteuerung, Schalter, Taster, Dimmer, Farbwähler, Jalousie, Tor, Intelligente Raumregelung, Raumregler, Klimaanlage, Klima-Zentrale, Schaltzeiten, Treppenlicht, Schaltuhr, Impuls um, Alarmanlage, Tracker, Energiefluss-Monitor, Energiemanager, Wallbox, Zähler, Statistiken, Audiozone, Intercom, Slider, Info- und Textbausteine. Was das Display nicht kennt, erscheint mit seinem Statustext.</p></details>
+    <details><summary>Bleiben meine Einstellungen bei einem Update erhalten?</summary><p>Ja. Updates über Menü › Updates behalten Einstellungen, Lizenz und Grundriss. Geht beim Update etwas schief, läuft die alte Version einfach weiter.</p></details>
+    <details><summary>Was passiert nach den 10 Tagen?</summary><p>Das Display zeigt dann nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Nach der Freischaltung geht es mit allen Einstellungen weiter. Den Speicher zu löschen startet keine neue Demo.</p></details>
+    <details><summary>Ist das ein Produkt von Loxone?</summary><p>Nein. Mika-Lox Display 10 ist ein privat entwickeltes Projekt und steht in keiner Verbindung zu Loxone oder Elecrow. Es gibt keinen offiziellen Loxone-Support dafür.</p></details>
+    <details><summary>Stürzt das Display ab, was dann?</summary><p>Nach dem Neustart zeigt es einen Crash-Report. Mit „Report senden“ geht er an den Entwickler, mit „Verwerfen“ wird er gelöscht. Passwörter und Schlüssel stehen nicht darin.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Mika-Lox Display 10 · privates Projekt · nicht verbunden mit Loxone Electronics GmbH oder Elecrow.<br>Loxone ist eine Marke der Loxone Electronics GmbH.</div>
+    <div><a href="https://github.com/Michi202020/Mika-Lox-Display-10">GitHub</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10/releases">Versionen</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',()=>{
+  lb.querySelector('img').src=f.querySelector('img').src;
+  lb.querySelector('p').textContent=f.querySelector('figcaption').textContent;
+  lb.classList.add('on');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#gal figure').forEach(f=>f.style.display=(b.dataset.f==='alle'||f.dataset.k===b.dataset.f)?'':'none');
+}));
+</script>
+</body>
+</html>

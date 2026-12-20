@@ -1,1 +1,270 @@
-# Mika-Lox-Display-10
+# Mika-Lox Display 10
+
+**Das 10,1"-Wanddisplay für Loxone.** Firmware für das Elecrow CrowPanel Advanced 10.1" (ESP32-P4): bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. 10 Tage kostenlos testen.
+
+<p align="center">
+  <a href="https://michi202020.github.io/Mika-Lox-Display-10/">
+    <img src="docs/img/favoriten.png" alt="Mika-Lox Display 10: Favoriten" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://michi202020.github.io/Mika-Lox-Display-10/"><b>🌐 Zur Webseite mit allen Funktionen und Bildern</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://michi202020.github.io/Mika-Lox-Display-10/#installieren"><b>⚡ Direkt aus dem Browser installieren</b></a>
+</p>
+
+---
+
+## Inhalt
+
+1. [Was das Display kann](#was-das-display-kann)
+2. [Was Sie brauchen](#was-sie-brauchen)
+3. [Firmware aufspielen](#firmware-aufspielen)
+4. [Einrichtung am Display](#einrichtung-am-display)
+5. [Bedienung](#bedienung)
+6. [Grundriss](#grundriss)
+7. [Zigbee (mit Zusatzmodul)](#zigbee-mit-zusatzmodul)
+8. [Lizenz und 10 Tage Demo](#lizenz-und-10-tage-demo)
+9. [Updates](#updates)
+10. [Crash-Report](#crash-report)
+11. [Hilfe bei Problemen](#hilfe-bei-problemen)
+12. [Privates Projekt](#privates-projekt)
+
+---
+
+## Was das Display kann
+
+- **Bedienung wie die Loxone-App:** Favoriten, Räume, Kategorien und Menü in der Leiste links. Kacheln mit denselben Statustexten wie im Loxone-Webinterface, Live-Werte in Echtzeit.
+- **Licht:** Lichtsteuerung mit Stimmungen, Lichtkreisen, Dimmern und Farbwähler, Stimmungen bearbeiten, Zentrale Lichtsteuerung.
+- **Raumklima:** Intelligente Raumregelung mit Zeitplan und Schaltzeiten als Wochenkalender, alter Raumregler, Klimaanlage, Klima-Zentrale.
+- **Beschattung und Zutritt:** Jalousie, Rollladen, Raffstore, Tor, Alarmanlage, Tracker.
+- **Energie:** Energiefluss-Monitor, Energiemanager, Wallbox, Zähler und Statistiken.
+- **Musik:** Audiozonen mit Favoriten, Playlists, Radio, Spotify, Bibliothek, Eingängen, Gruppen und Durchsagen.
+- **Intercom und Kameras:** Loxone Intercom, Kameras einer UniFi-Protect-Anlage.
+- **Grundriss:** eigenes Bild je Etage mit den Loxone-Bausteinen darauf, Editor als Webseite im Display.
+- **Zigbee:** mit dem Funkmodul ESP32-H2 wird das Display zur Zigbee-Zentrale und verbindet Zigbee-Geräte mit Loxone.
+- **Updates über WLAN**, **Deutsch und Englisch**, Lizenz mit **10 Tagen Demo**.
+
+| | | |
+|---|---|---|
+| ![Räume](docs/img/raeume.png) | ![Licht](docs/img/licht.png) | ![Raumklima](docs/img/raumklima.png) |
+| ![Energiefluss](docs/img/energiefluss.png) | ![Musik](docs/img/musik.png) | ![Grundriss](docs/img/grundriss.png) |
+
+Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. Mehr Bilder auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#galerie).
+
+---
+
+## Was Sie brauchen
+
+- **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, Touch). Erhältlich bei [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). Andere Displays werden nicht unterstützt.
+- Ein **USB-Datenkabel** (ein reines Ladekabel funktioniert nicht).
+- Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**.
+- Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“.
+- Im Betrieb ein **Netzteil mit 5 V und 2 A**. Das Display braucht bis zu 10 W.
+- Nur für Zigbee: das Elecrow **Wireless Module (ESP32-H2)**.
+
+---
+
+## Firmware aufspielen
+
+Das geht direkt im Browser über die [Installer-Seite](https://michi202020.github.io/Mika-Lox-Display-10/#installieren). Welche Datei auf welche Adresse kommt, ist dort schon hinterlegt.
+
+### 1. Display anschließen
+
+1. Das USB-Kabel in den Anschluss **UART0** des Displays stecken, nicht in den Anschluss „USB“. Über UART0 wird die Firmware aufgespielt.
+2. Den Schalter **POWER** am Display einschalten.
+3. Andere Programme schließen, die gerade auf den Anschluss zugreifen (zum Beispiel Arduino IDE oder ein serieller Monitor).
+
+### 2. Installieren
+
+1. Die [Installer-Seite](https://michi202020.github.io/Mika-Lox-Display-10/#installieren) in Chrome oder Edge öffnen.
+2. Auf **Installieren** klicken.
+3. Im Fenster den Eintrag des Displays wählen. Er heißt meistens **„USB-SERIAL CH340“** oder ähnlich. Sind mehrere Einträge zu sehen: Display kurz abziehen, wieder anstecken und den neu erschienenen Eintrag nehmen.
+4. Auf **Verbinden** klicken und die Installation bestätigen. Beim allerersten Aufspielen fragt der Installer, ob das Gerät gelöscht werden soll: Haken setzen.
+5. Warten, bis der Vorgang fertig ist (etwa 2 bis 3 Minuten). Das Kabel in dieser Zeit nicht abziehen und den Browser nicht schließen.
+6. Das Display startet danach neu und zeigt die Sprachauswahl. Falls nicht: kurz vom Strom trennen und wieder anschließen.
+
+> **Wichtig:** Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN, Anmeldung am Miniserver und eine schon eingegebene Lizenz verloren. Neue Versionen installieren Sie später am Display unter **Menü › Updates**, dort bleibt alles erhalten.
+
+### Alternative: von Hand aufspielen
+
+Wer lieber ein eigenes Werkzeug nimmt (zum Beispiel esptool oder das Flash Download Tool von Espressif): Die Datei `Mika-Lox-Display-10-komplett.bin` aus den [Releases](https://github.com/Michi202020/Mika-Lox-Display-10/releases) auf Adresse **`0x0`** schreiben, Chip **ESP32-P4**.
+
+```
+esptool --chip esp32p4 write-flash 0x0 Mika-Lox-Display-10-komplett.bin
+```
+
+Die Datei `Mika-Lox-Display-10.bin` ist nur für Updates über WLAN gedacht und nicht zum Aufspielen per USB.
+
+---
+
+## Einrichtung am Display
+
+Nach dem ersten Start führt ein Assistent in 9 Schritten durch die Einrichtung.
+
+| Schritt | Was passiert |
+|---|---|
+| 1. Sprache | Englisch ist Standard. Ein Tipp auf „Deutsch“ stellt sofort um. |
+| 2. WLAN | Netz wählen und Passwort eingeben. Das Display muss im selben Netz sein wie der Miniserver. |
+| 3. Miniserver | Das Display sucht den Miniserver im Netz selbst. Wird er nicht gefunden: „Manuell eingeben“. |
+| 4. Anmelden | Mit dem Loxone-Benutzer anmelden und dem Display einen Namen geben (zum Beispiel „Wohnzimmer“). |
+| 5. Uhrzeit | Die Uhrzeit kommt vom Miniserver, Internet ist dafür nicht nötig. |
+| 6. Lizenz | **10 Tage testen** startet die Demo. Wer schon eine Lizenz hat, schaltet hier gleich frei. |
+| 7. Strukturdatei | Räume, Kategorien und Bausteine werden vom Miniserver geladen. |
+| 8. Icons | Die Icons kommen als ZIP-Datei vom Miniserver (FTP). Dafür das Passwort noch einmal eingeben. |
+| 9. Fertig | Zusammenfassung, dann „Los geht's“. |
+
+| | |
+|---|---|
+| ![Sprache](docs/img/setup-1-sprache-en.png) | ![WLAN](docs/img/setup-2-wlan.png) |
+| ![Miniserver](docs/img/setup-3-miniserver.png) | ![Fertig](docs/img/setup-9-fertig.png) |
+
+Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen** noch einmal durchgehen. Ändern Sie Ihr Projekt in Loxone Config, lädt das Display die Struktur beim nächsten Verbinden von selbst neu.
+
+---
+
+## Bedienung
+
+- **Leiste links:** Favoriten, Räume, Kategorien, Menü und Grundriss.
+- **Kachel antippen** öffnet die Detailseite des Bausteins. Schalter, Taster und Rollläden lassen sich direkt auf der Kachel bedienen.
+- **Lange auf eine Kachel, Stimmung oder einen Lichtkreis drücken** legt einen eigenen Favoriten nur für dieses Display an. Ohne eigene Favoriten zeigt das Display die Favoriten aus Loxone.
+- **Menü:** UniFi Kameras, Zigbee, Startseite (Loxone-Stil oder Grundriss), Sprache, Helligkeit, WLAN, Miniserver, Lizenz, Updates, Über das Gerät, Einrichtung öffnen und Neustart.
+
+### Einige Bausteine im Detail
+
+- **Lichtsteuerung:** Stimmungen als Karten, die aktive ist hell. Unter „Mehr“ die Lichtkreise mit Schaltern, Dimmern (kleine Sonne −10 %, große Sonne +10 %) und Farbwähler.
+- **Intelligente Raumregelung:** Ist-Temperatur, Sollwert mit − und + in 0,5°-Schritten, Zeitleiste des Tages. Ein Tipp auf die Zeitleiste öffnet die Schaltzeiten als Wochenkalender. Dort legen Sie Einträge an, ändern und löschen sie.
+- **Wallbox:** Laden starten oder pausieren, Modus wählen, Einstellungen je Modus, letzter Ladevorgang und Statistiken.
+- **Energiemanager:** Verbraucher mit Zustand, Reihenfolge ändern, Mindestladung und Ladeleistung des Speichers.
+- **Zähler:** Leistung, Tag, Woche, Monat, Jahr und Lebensdauer, Zählerstand für einen beliebigen Tag.
+- **Audiozone:** Player mit Cover und Lautstärke, Favoriten, Playlists, Radio, Spotify, Bibliothek, Eingänge, Suche, Gruppieren und Durchsage.
+- **Kamera der Türsteuerung:** Ausgänge, Klingelzeiten und Einstellungen. **Webseite:** zeigt die Adresse, öffnen geht nicht, denn das Display hat keinen Browser.
+
+---
+
+## Grundriss
+
+Der Grundriss ist eine zweite Ansicht neben der Loxone-Oberfläche: je Etage ein eigenes Bild mit den Loxone-Bausteinen darauf.
+
+![Grundriss](docs/img/grundriss.png)
+
+**Am Display**
+- **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
+- **Details** (oben rechts) oder **lange drücken** öffnet die Detailseite als Fenster über dem Grundriss.
+- **Alles aus** schaltet alle Lichter der gezeigten Etage aus.
+- Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
+
+**Editor im Browser**
+1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › WLAN** und auf der leeren Grundriss-Seite.
+2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern).
+3. Bausteine von links auf den Plan ziehen. Rechts stellen Sie Symbol, Beschriftung, Wert, Regeln und Verhalten beim Tippen ein.
+4. **Auf Display speichern**. Erst dann sieht das Display die Änderung.
+
+![Grundriss-Editor](docs/img/grundriss-editor.png)
+
+Elementarten: Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an ist), Leitung (Fluss in Pumpenrichtung), Text oder Wert, Balken. Mit **Regeln** färben Sie Elemente nach Wert ein oder lassen sie blinken, zum Beispiel „Temperatur unter 18° blau“. Die **Simulation** zeigt alles mit ausgedachten Werten, ohne Loxone zu schalten. **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter.
+
+Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder etwa 0,7 MB, ein Etagenbild braucht meist 60 bis 120 KB. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
+
+---
+
+## Zigbee (mit Zusatzmodul)
+
+Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Display selbst zur Zigbee-Zentrale. Es erkennt rund 4800 Geräte vieler Hersteller und verbindet jeden Wert mit einem Loxone-Baustein.
+
+| | |
+|---|---|
+| ![Zigbee](docs/img/zigbee.png) | ![Zigbee-Netz](docs/img/zigbee-karte.png) |
+
+**Einmalig einrichten**
+1. Ab Werk läuft auf dem Modul Thread statt Zigbee. Vorher die Werksfirmware des Moduls über seinen eigenen USB-C-Anschluss auslesen und aufheben.
+2. Die Funk-Firmware `ot_rcp` (ESP-IDF 5.5.6, 460800 Baud) über den USB-C-Anschluss des Moduls aufspielen.
+3. Modul in den Steckplatz stecken und das Display starten. Unter **Menü › Zigbee** steht dann „ESP32-H2 gefunden“ und „Netz: Bereit“.
+
+**Gerät anlernen:** Menü › Zigbee › **Geräte suchen**, dann das Gerät in den Anlernmodus bringen (meist Taste 5 bis 10 Sekunden halten, bis das Licht schnell blinkt).
+
+**Mit Loxone verbinden:** Gerät antippen, Wert antippen, unter „Baustein wählen“ den passenden Loxone-Baustein wählen.
+
+| Wert am Gerät | Passender Baustein in Loxone | Richtung |
+|---|---|---|
+| Messwert (Temperatur, Leistung …) | Virtueller Eingang analog oder Merker analog, min/max passend | Gerät → Loxone |
+| Ja/Nein (Tür offen, Bewegung, Wasser) | Virtueller Eingang digital oder Merker digital | Gerät → Loxone |
+| Ein/Aus (Steckdose, Schalter) | Schalter | beide Richtungen |
+| Solltemperatur Thermostat | Intelligente Raumregelung | Loxone → Gerät |
+| Taste eines Tasters | Taster, Schalter, Merker digital oder Lichtsteuerung | Gerät → Loxone |
+| Rollladen Position | Analoger Baustein 0 bis 100 | beide Richtungen |
+| Lampenfarbe | Farbwähler | Loxone → Gerät |
+
+Gut zu wissen: Werte außerhalb von min/max des Loxone-Eingangs werden nicht gesendet (Voreinstellung 0 bis 100, für 230 V oder Minusgrade anpassen). Batteriegeräte schlafen meist, Änderungen kommen dort erst beim Aufwachen an. Verbindungen und Namen bleiben bei Updates erhalten.
+
+---
+
+## Lizenz und 10 Tage Demo
+
+Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **50 € einmalig je Display**.
+
+![Lizenz](docs/img/lizenz.png)
+
+1. In der Einrichtung (Schritt 6) **10 Tage testen** antippen. Die Restzeit steht unten in der Leiste. Ein Tipp darauf öffnet die Lizenzseite, sie liegt auch unter **Menü › Lizenz**.
+2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben WLAN sein). **Kopieren und bezahlen** öffnet PayPal. Dort die Gerätenummer nur noch in das Feld „Gerätenummer“ einfügen.
+3. Die Lizenz kommt per **E-Mail**. Den Link „Jetzt freischalten“ im WLAN zuhause öffnen, fertig. Oder die Lizenzseite öffnen, den Text der Mail einfügen und **Freischalten** tippen. Der ganze Mailtext darf hinein.
+4. Danach ist das Display dauerhaft freigeschaltet. Die Lizenz gilt nur für dieses eine Gerät und übersteht Neustarts und Updates.
+
+> **Bitte die Lizenz-Mail aufheben.** Wird der Speicher des Displays komplett gelöscht (zum Beispiel durch neues Aufspielen per USB), fügen Sie dieselbe Lizenz einfach noch einmal ein.
+
+Nach Ablauf der Demo zeigt das Display nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Ihre Einstellungen bleiben erhalten. Den Speicher zu löschen startet keine neue Demo.
+
+---
+
+## Updates
+
+![Updates](docs/img/updates.png)
+
+1. Das Display sucht alle paar Tage selbst nach einer neuen Version. Gibt es eine, erscheint ein **blauer Punkt** am Menü und bei „Updates“.
+2. **Menü › Updates** zeigt die installierte und die neue Version und was neu ist.
+3. **Installieren** lädt die neue Version und startet das Display neu. Das dauert ein bis zwei Minuten. Einstellungen, Lizenz und Grundriss bleiben erhalten.
+4. Gibt es nichts Neues, heißt der Knopf **Jetzt suchen**.
+
+Von allein wird nie etwas installiert. Geht etwas schief (WLAN weg, Datei beschädigt), läuft die alte Version einfach weiter. Startet eine neue Version nicht richtig, kommt die alte von selbst zurück. Bitte in den ersten 30 Sekunden nach dem Neustart den Strom nicht trennen.
+
+---
+
+## Crash-Report
+
+Stürzt das Display einmal ab, zeigt es nach dem Neustart die Seite **Crash-Report**.
+
+- **Report senden** schickt den Bericht an den Entwickler. Eine E-Mail-Adresse für Rückfragen ist freiwillig.
+- **Später** schließt die Seite, der Bericht bleibt unter **Menü › Crash-Report**.
+- **Verwerfen** löscht ihn.
+
+Im Bericht stehen technische Daten und die letzten Meldungen. Passwörter, Schlüssel und Befehle an den Miniserver stehen nicht darin, Netzadressen und Gerätenamen können darin vorkommen. Der Bericht wird unverschlüsselt übertragen.
+
+---
+
+## Hilfe bei Problemen
+
+**Der Installer findet das Display nicht**
+1. Nur Chrome oder Edge am PC oder Mac verwenden (nicht am Handy).
+2. Ein anderes USB-Kabel testen. Viele Kabel können nur laden.
+3. Prüfen, ob das Kabel im Anschluss **UART0** steckt.
+4. Einen anderen USB-Anschluss am PC nehmen und andere Programme schließen, die den Anschluss belegen.
+5. Den [CH341-Treiber](https://www.wch-ic.com/downloads/CH341SER_EXE.html) installieren (Windows) bzw. den CH34x-Treiber am Mac.
+6. Download-Modus von Hand: **BOOT** gedrückt halten, kurz **RST** drücken, BOOT loslassen. Dann erneut installieren.
+
+**Das Display wird beim Aufspielen schwarz oder startet immer neu**
+Der USB-Anschluss am PC liefert zu wenig Strom. Zusätzlich ein Netzteil (5 V, 2 A) anschließen.
+
+**Der Miniserver wird nicht gefunden**
+Display und Miniserver müssen im selben Netz sein. Sonst „Manuell eingeben“ und die IP-Adresse des Miniservers eintragen.
+
+**Die Icons fehlen**
+Unter **Menü › Einrichtung öffnen** Schritt 8 erneut ausführen. Dafür muss FTP am Miniserver erreichbar sein (Port 21, gleiche Zugangsdaten).
+
+---
+
+## Privates Projekt
+
+Mika-Lox Display 10 ist ein privat entwickeltes Projekt. Es ist kein offizielles Produkt von Loxone oder Elecrow, steht in keiner Verbindung zu diesen Firmen und umfasst keinen offiziellen Loxone-Support. Loxone ist eine Marke der Loxone Electronics GmbH.
+
+Vom selben Entwickler gibt es auch das kleine Display [Mika Lox Control](https://github.com/Michi202020/Mika-Lox-Control) für 4"-Displays.

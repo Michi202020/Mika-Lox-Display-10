@@ -1,0 +1,13 @@
+{
+  "name": "Mika-Lox Display 10",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        { "path": "./firmware/Mika-Lox-Display-10-komplett.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
