@@ -261,7 +261,7 @@ Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist
 
 1. In der Einrichtung (Schritt 6) **10 Tage testen** antippen. Die Restzeit steht unten in der Leiste. Ein Tipp darauf öffnet die Lizenzseite, sie liegt auch unter **Menü › Lizenz**.
 2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben WLAN sein). **Kopieren und bezahlen** öffnet PayPal. Dort die Gerätenummer nur noch in das Feld „Gerätenummer“ einfügen.
-3. Die Lizenz kommt per **E-Mail**. Den Link „Jetzt freischalten“ im WLAN zuhause öffnen, fertig. Oder die Lizenzseite öffnen, den Text der Mail einfügen und **Freischalten** tippen. Der ganze Mailtext darf hinein.
+3. Die Lizenz kommt per **E-Mail**, automatisch und spätestens nach 3 Stunden. **Bitte auch im Spam-Ordner nachsehen**, manche Anbieter wie web.de sortieren die Mail dort ein. Den Link „Jetzt freischalten“ im WLAN zuhause öffnen, fertig. Oder die Lizenzseite öffnen, den Text der Mail einfügen und **Freischalten** tippen. Der ganze Mailtext darf hinein.
 4. Danach ist das Display dauerhaft freigeschaltet. Die Lizenz gilt nur für dieses eine Gerät und übersteht Neustarts und Updates.
 
 > **Bitte die Lizenz-Mail aufheben.** Wird der Speicher des Displays komplett gelöscht (zum Beispiel durch neues Aufspielen per USB), fügen Sie dieselbe Lizenz einfach noch einmal ein.
