@@ -42,7 +42,8 @@
 - **Beschattung und Zutritt:** Jalousie, Rollladen, Raffstore, Tor, Alarmanlage, Tracker.
 - **Energie:** Energiefluss-Monitor, Energiemanager, Wallbox, Zähler und Statistiken.
 - **Musik:** Audiozonen mit Favoriten, Playlists, Radio, Spotify, Bibliothek, Eingängen, Gruppen und Durchsagen.
-- **Intercom und Kameras:** Loxone Intercom, Kameras einer UniFi-Protect-Anlage.
+- **Intercom mit Gegensprechen:** Loxone Intercom (Gen. 2) mit Live-Bild, Gong am Display und Sprechen über das eingebaute Mikrofon und den Lautsprecher.
+- **Kameras:** Kameras einer UniFi-Protect-Anlage.
 - **Grundriss:** eigenes Bild je Etage mit den Loxone-Bausteinen darauf, Editor als Webseite im Display.
 - **Zigbee:** mit dem Funkmodul ESP32-H2 wird das Display zur Zigbee-Zentrale und verbindet Zigbee-Geräte mit Loxone.
 - **Updates über WLAN**, **Deutsch und Englisch**, Lizenz mit **10 Tagen Demo**.
@@ -143,6 +144,11 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 - **Energiemanager:** Verbraucher mit Zustand, Reihenfolge ändern, Mindestladung und Ladeleistung des Speichers.
 - **Zähler:** Leistung, Tag, Woche, Monat, Jahr und Lebensdauer, Zählerstand für einen beliebigen Tag.
 - **Audiozone:** Player mit Cover und Lautstärke, Favoriten, Playlists, Radio, Spotify, Bibliothek, Eingänge, Suche, Gruppieren und Durchsage.
+- **Intercom (Gen. 2):** Klingelt es, öffnet sich die Seite von selbst mit dem Foto vom Klingeln und dem Live-Bild, und das Display spielt einen Gong (10 Klingeltöne, Lautstärken im Menü). Mit **Sprechen** reden Sie über das eingebaute Mikrofon und den Lautsprecher mit der Person an der Tür, **Auflegen** beendet das Gespräch, **Mikrofon** schaltet stumm. Dazu **Ignorieren**, fertige **Antworten**, die Ausgänge der Intercom (zum Beispiel Außenlicht) und die letzten Aktivitäten mit Bild. Ehrlich gesagt: Das Live-Bild kommt nur mit etwa 2 Bildern pro Sekunde. Gegen Echo wird das Mikrofon leiser, solange draußen gesprochen wird, also abwechselnd sprechen.
+
+  | | |
+  |---|---|
+  | ![Intercom: es klingelt](docs/img/intercom-klingel.jpg) | ![Intercom: Gespräch](docs/img/intercom-sprechen.jpg) |
 - **Kamera der Türsteuerung:** Ausgänge, Klingelzeiten und Einstellungen. **Webseite:** zeigt die Adresse, öffnen geht nicht, denn das Display hat keinen Browser.
 
 ---
