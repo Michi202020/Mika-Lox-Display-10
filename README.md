@@ -30,7 +30,8 @@
 10. [Updates](#updates)
 11. [Crash-Report](#crash-report)
 12. [Hilfe bei Problemen](#hilfe-bei-problemen)
-13. [Privates Projekt](#privates-projekt)
+13. [Geplant](#geplant)
+14. [Privates Projekt](#privates-projekt)
 
 ---
 
@@ -313,6 +314,12 @@ Display und Miniserver müssen im selben Netz sein. Sonst „Manuell eingeben“
 
 **Die Icons fehlen**
 Unter **Menü › Einrichtung öffnen** Schritt 8 erneut ausführen. Dafür muss FTP am Miniserver erreichbar sein (Port 21, gleiche Zugangsdaten).
+
+---
+
+## Geplant
+
+- **Netzwerkkabel mit PoE:** Statt über WLAN soll das Display auch per Netzwerkkabel ins Netz gehen können, mit einem PoE-zu-USB-Ethernet-Adapter. Das Kabel bringt dann Netzwerk und Strom zugleich. Noch nicht verfügbar; neue Funktionen kommen per Update über WLAN.
 
 ---
 
