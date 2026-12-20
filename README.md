@@ -63,7 +63,7 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 - **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, Touch). Erhältlich bei [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). Andere Displays werden nicht unterstützt.
 - Ein **USB-Datenkabel** (ein reines Ladekabel funktioniert nicht).
 - Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**.
-- Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“.
+- Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“. **Wichtig:** Geben Sie diesem Benutzer in Loxone Config unter Benutzerrechte das Recht **FTP**. Damit lädt das Display die Icons (Symbole) vom Miniserver. Ohne FTP-Recht fehlen die Symbole.
 - Im Betrieb ein **Netzteil mit 5 V und 2 A**. Das Display braucht bis zu 10 W.
 - Nur für Zigbee: das Elecrow **Wireless Module (ESP32-H2)**.
 
