@@ -327,6 +327,6 @@ Unter **Menü › Einrichtung öffnen** Schritt 8 erneut ausführen. Dafür muss
 
 Mika-Lox Display 10 ist ein privat entwickeltes Projekt. Es ist kein offizielles Produkt von Loxone oder Elecrow, steht in keiner Verbindung zu diesen Firmen und umfasst keinen offiziellen Loxone-Support. Loxone ist eine Marke der Loxone Electronics GmbH.
 
-**© 2026 Michi202020 (Mika-Lox). Alle Rechte vorbehalten.** Firmware, Bilder und Texte dieses Projekts dürfen nicht kopiert, verändert oder weiterverbreitet werden. Die Firmware darf auf eigenen Displays installiert und mit einer gültigen Lizenz genutzt werden.
+**© 2026 Michi202020 (Mika-Lox). Alle Rechte vorbehalten.** Firmware, Bilder und Texte dieses Projekts dürfen nicht kopiert, verändert oder weiterverbreitet werden (ausgenommen die Kamerafotos von Unsplash, die ihren Fotografen gehören). Die Firmware darf auf eigenen Displays installiert und mit einer gültigen Lizenz genutzt werden.
 
 Vom selben Entwickler gibt es auch das kleine Display [Mika Lox Control](https://github.com/Michi202020/Mika-Lox-Control) für 4"-Displays.
