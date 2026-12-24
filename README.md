@@ -304,7 +304,9 @@ Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Bild
 
 ## Lizenz und 10 Tage Demo
 
-Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **50 € einmalig je Display**.
+Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **64 € einmalig je Display, inkl. MwSt.** Bis zum Start der Bezahlung über Paddle kostet sie 50 € über PayPal.
+
+[Preis und Lizenz](https://michi202020.github.io/Mika-Lox-Display-10/#lizenz) · [Nutzungsbedingungen](https://michi202020.github.io/Mika-Lox-Display-10/agb/) · [Rückgabe](https://michi202020.github.io/Mika-Lox-Display-10/rueckgabe/) · [Datenschutz](https://michi202020.github.io/Mika-Lox-Display-10/datenschutz/) · [Impressum](https://michi202020.github.io/Mika-Lox-Display-10/impressum/)
 
 ![Lizenz](docs/img/lizenz.png)
 
