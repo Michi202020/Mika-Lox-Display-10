@@ -252,6 +252,10 @@ Elementarten: Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an i
 
 Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder etwa 0,7 MB, ein Etagenbild braucht meist 60 bis 120 KB. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
 
+**Vorführung in Bewegung:** „Heizkreis mit Mischer“ und „Warmwasser mit Speicher“.
+
+![Vorführung: Heizung und Warmwasser im Grundriss](docs/img/grundriss-vorfuehrung.gif)
+
 ---
 
 ## Lizenz und 10 Tage Demo
