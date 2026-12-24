@@ -391,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <p class="sub sm">Nach dem Aufspielen startet ein Assistent. Er fragt nur, was er wirklich braucht. Den Miniserver findet das Display von selbst.</p>
       <div class="shots">
         <figure><img loading="lazy" src="img/setup-1-sprache.png" alt=""><figcaption><b>1</b>Sprache wählen</figcaption></figure>
-        <figure><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption><b>2</b>WLAN antippen, Passwort eingeben</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption><b>2</b>WLAN wählen, oder einfach per Kabel</figcaption></figure>
         <figure><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption><b>3</b>Miniserver wird gefunden</figcaption></figure>
         <figure><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption><b>4</b>Mit einem Loxone-Benutzer anmelden</figcaption></figure>
       </div>
@@ -601,7 +601,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor.jpg" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor-heizung.jpg" alt=""><figcaption>Editor: Heizungsschema</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN oder Kabel</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/netzwerk.png" alt=""><figcaption>Menü › Netzwerk: per Kabel verbunden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/ip-einstellungen.png" alt=""><figcaption>Feste IP-Adresse einstellen</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption>Einrichtung: Anmelden</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/setup-6-lizenz.png" alt=""><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
@@ -626,7 +628,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <h3 class="h3big" style="margin-top:46px">Zubehör zum Einstecken</h3>
     <div class="cards" style="grid-template-columns:repeat(2,1fr);align-items:start">
       <div class="card"><h3>Zigbee-Modul</h3><p>Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Damit wird das Display zur Zigbee-Zentrale. Die Firmware für das Modul spielen Sie <a href="#zigbee-modul">hier im Browser</a> auf.</p></div>
-      <div class="card"><h3>Netzwerkkabel mit PoE</h3><p>Ein PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ des Displays. Getestet mit dem InLine Power PoE-Adapter (USB-C auf RJ45, 10 W, 100 Mbit). Der Adapter holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig. Am Switch braucht es dafür einen PoE-Anschluss.</p>
+      <div class="card"><h3>Netzwerkkabel mit PoE</h3><p>Ein PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ des Displays. Getestet mit dem InLine Power PoE-Adapter (USB-C auf RJ45, 10 W, 100 Mbit). Der Adapter holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig. Dafür braucht es einen PoE-Switch oder einen PoE-Injektor.</p>
       <p style="margin-top:10px">Mit Kabel schaltet das Display das WLAN ab, ohne Kabel geht es von selbst wieder ins WLAN. Feste IP-Adressen lassen sich für Kabel und WLAN einstellen.</p>
       <p style="margin-top:10px"><b>Wichtig:</b> Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht.</p></div>
     </div>
@@ -720,8 +722,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <details><summary>Welche Loxone-Bausteine werden unterstützt?</summary><p>Unter anderem Lichtsteuerung (alt und neu), Zentrale Lichtsteuerung, Schalter, Taster, Dimmer, Farbwähler, Jalousie, Tor, Intelligente Raumregelung, Raumregler, Klimaanlage, Klima-Zentrale, Schaltzeiten, Treppenlicht, Schaltuhr, Impuls um, Alarmanlage, Tracker, Energiefluss-Monitor, Energiemanager, Wallbox, Zähler, Statistiken, Audiozone, Intercom, Slider, Info- und Textbausteine. Was das Display nicht kennt, erscheint mit seinem Statustext.</p></details>
     <details><summary>Bleiben meine Einstellungen bei einem Update erhalten?</summary><p>Ja. Updates über Menü › Updates behalten Einstellungen, Lizenz und Grundriss. Geht beim Update etwas schief, läuft die alte Version einfach weiter.</p></details>
     <details><summary>Was passiert nach den 10 Tagen?</summary><p>Das Display zeigt dann nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Nach der Freischaltung geht es mit allen Einstellungen weiter. Den Speicher zu löschen startet keine neue Demo.</p></details>
-    <details><summary>Wie finde ich das Display in meinem Router?</summary><p>Es heißt dort „MiKaLoxDisplay10-“ plus seine WLAN-MAC-Adresse, zum Beispiel „MiKaLoxDisplay10-a1b2c3d4e5f6“. So lassen sich auch mehrere Displays auseinanderhalten. Am Display steht der Name unter Menü › WLAN › Name im Netzwerk.</p></details>
-    <details><summary>Geht das Display auch per Netzwerkkabel?</summary><p>Ja, mit einem PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ (getestet: InLine Power PoE-Adapter, 10 W, 100 Mbit). Netzwerk und Strom kommen dann über ein Kabel, der Switch muss dafür PoE liefern. Mit Kabel ist das WLAN aus, ohne Kabel geht es von selbst wieder an. In der Einrichtung zeigt das Display „Per Kabel verbunden“, dann wird kein WLAN gebraucht. Feste IP-Adressen stellen Sie unter „IP-Einstellungen“ ein.</p></details>
+    <details><summary>Wie finde ich das Display in meinem Router?</summary><p>Es heißt dort „MiKaLoxDisplay10-“ plus seine WLAN-MAC-Adresse, zum Beispiel „MiKaLoxDisplay10-a1b2c3d4e5f6“. So lassen sich auch mehrere Displays auseinanderhalten. Am Display steht der Name unter Menü › Netzwerk › Name im Netzwerk.</p></details>
+    <details><summary>Geht das Display auch per Netzwerkkabel?</summary><p>Ja, mit einem PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ (getestet: InLine Power PoE-Adapter, 10 W, 100 Mbit). Netzwerk und Strom kommen dann über ein Kabel, der Switch muss dafür PoE liefern. Mit Kabel ist das WLAN aus, ohne Kabel geht es von selbst wieder an. In der Einrichtung zeigt das Display „Per Kabel verbunden“, dann wird kein WLAN gebraucht. Feste IP-Adressen stellen Sie unter Menü › Netzwerk › „IP-Einstellungen“ ein, oder gleich in der Einrichtung.</p></details>
     <details><summary>Ist das ein Produkt von Loxone?</summary><p>Nein. Mika-Lox Display 10 ist ein privat entwickeltes Projekt und steht in keiner Verbindung zu Loxone oder Elecrow. Es gibt keinen offiziellen Loxone-Support dafür.</p></details>
     <details><summary>Stürzt das Display ab, was dann?</summary><p>Nach dem Neustart zeigt es einen Crash-Report. Mit „Report senden“ geht er an den Entwickler, mit „Verwerfen“ wird er gelöscht. Passwörter und Schlüssel stehen nicht darin.</p></details>
   </div>

@@ -72,11 +72,15 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 
 ### Netzwerkkabel mit PoE
 
-Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** des Displays. Getestet ist der **InLine Power PoE-Adapter** (USB-C auf RJ45, 10 W, 100 Mbit). Er holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
+Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** des Displays. Getestet ist der **InLine Power PoE-Adapter** (USB-C auf RJ45, 10 W, 100 Mbit). Er holt den Strom aus dem Netzwerkkabel (von einem PoE-Switch oder PoE-Injektor) und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
 
 - Mit Kabel schaltet das Display das WLAN ab. Ohne Kabel geht es von selbst wieder ins WLAN.
 - In der Einrichtung zeigt Schritt 2 dann „Per Kabel verbunden“ mit der IP-Adresse. WLAN wird nicht gebraucht, einfach **Weiter**.
-- Feste IP-Adressen für Kabel und WLAN stellen Sie unter **IP-Einstellungen** ein.
+- Feste IP-Adressen für Kabel und WLAN stellen Sie unter **Menü › Netzwerk › IP-Einstellungen** ein, oder gleich in der Einrichtung mit dem Knopf **IP-Einstellungen**.
+
+| | |
+|---|---|
+| ![Einrichtung per Kabel](docs/img/setup-2-wlan.png) | ![IP-Einstellungen](docs/img/ip-einstellungen.png) |
 
 > **Wichtig:** Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht.
 
@@ -136,7 +140,7 @@ Nach dem ersten Start führt ein Assistent in 9 Schritten durch die Einrichtung.
 | ![Sprache](docs/img/setup-1-sprache-en.png) | ![WLAN](docs/img/setup-2-wlan.png) |
 | ![Miniserver](docs/img/setup-3-miniserver.png) | ![Fertig](docs/img/setup-9-fertig.png) |
 
-**Im Netzwerk finden:** Im Router heißt das Display „MiKaLoxDisplay10-“ plus die WLAN-MAC-Adresse (12 Zeichen, z. B. `MiKaLoxDisplay10-a1b2c3d4e5f6`). So unterscheiden Sie auch mehrere Displays. Am Display steht der Name unter **Menü › WLAN › Name im Netzwerk**, dort auch die IP-Adresse.
+**Im Netzwerk finden:** Im Router heißt das Display „MiKaLoxDisplay10-“ plus die WLAN-MAC-Adresse (12 Zeichen, z. B. `MiKaLoxDisplay10-a1b2c3d4e5f6`). So unterscheiden Sie auch mehrere Displays. Am Display steht der Name unter **Menü › Netzwerk › Name im Netzwerk**, dort auch die IP-Adresse.
 
 Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen** noch einmal durchgehen. Ändern Sie Ihr Projekt in Loxone Config, lädt das Display die Struktur beim nächsten Verbinden von selbst neu.
 
@@ -147,7 +151,17 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 - **Leiste links:** Favoriten, Räume, Kategorien, Menü und Grundriss.
 - **Kachel antippen** öffnet die Detailseite des Bausteins. Schalter, Taster und Rollläden lassen sich direkt auf der Kachel bedienen.
 - **Lange auf eine Kachel, Stimmung oder einen Lichtkreis drücken** legt einen eigenen Favoriten nur für dieses Display an. Ohne eigene Favoriten zeigt das Display die Favoriten aus Loxone.
-- **Menü:** UniFi Kameras, Zigbee, Startseite (Loxone-Stil oder Grundriss), Sprache, Helligkeit, WLAN, Miniserver, Lizenz, Updates, Über das Gerät, Einrichtung öffnen und Neustart.
+- **Menü:** in drei Bereichen.
+  - *Funktionen:* UniFi Kameras, Intercom (Klingelton und Lautstärken), Zigbee, Grundriss-Editor.
+  - *Anzeige:* Startseite (Loxone-Stil oder Grundriss), Sprache, Bildschirmschoner.
+  - *System:* Netzwerk (Kabel und WLAN, IP-Einstellungen), Miniserver, Lizenz, Updates, Über das Gerät, Crash-Report, Einrichtung öffnen und Neustart.
+- **Bildschirmschoner:** Nach einer einstellbaren Zeit ohne Berührung zeigt das Display die Uhrzeit, wird abgedunkelt oder schaltet den Bildschirm aus. Die Uhrzeit springt jede Minute an eine andere Stelle. Dazu eine Nachtzeit je Wochentag: Dann startet der Bildschirmschoner schon nach 30 Sekunden. Das erste Antippen weckt nur, es bedient noch nichts.
+- **Touch testen** (unter Über das Gerät): zeigt jede Berührung als Punkt, grün erkannt, rot nicht erkannt.
+- **Keine Verbindung:** Fehlen WLAN und Kabel, steht oben „Keine Netzwerkverbindung (WLAN oder Kabel)“.
+
+| | |
+|---|---|
+| ![Menü](docs/img/menue.png) | ![Netzwerk](docs/img/netzwerk.png) |
 
 ### Einige Bausteine im Detail
 
@@ -251,7 +265,7 @@ Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten,
 - Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
 
 **Editor im Browser**
-1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › WLAN** und auf der leeren Grundriss-Seite.
+1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › Netzwerk** und auf der leeren Grundriss-Seite.
 2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern).
 3. Bausteine von links auf den Plan ziehen. Rechts stellen Sie Symbol, Beschriftung, Wert, Regeln und Verhalten beim Tippen ein.
 4. **Auf Display speichern**. Erst dann sieht das Display die Änderung.
