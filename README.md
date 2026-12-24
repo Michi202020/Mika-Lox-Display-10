@@ -1,5 +1,7 @@
 # Mika-Lox Display 10
 
+🇩🇪 Deutsch · 🇬🇧 [English version](README.en.md)
+
 **Das 10,1"-Wanddisplay für Loxone.** Firmware für das Elecrow CrowPanel Advanced 10.1" (ESP32-P4): bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. 10 Tage kostenlos testen.
 
 <p align="center">

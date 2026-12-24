@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika-Lox Display 10 – the 10.1" wall display for Loxone</title>
+<meta name="description" content="Mika-Lox Display 10: firmware for the Elecrow CrowPanel 10.1&quot; (ESP32-P4). Works like the Loxone app, with UniFi cameras, Zigbee hub, floor plan, music and energy. Install straight from your browser.">
+<meta property="og:title" content="Mika-Lox Display 10 – the 10.1&quot; wall display for Loxone">
+<meta property="og:description" content="Loxone, UniFi cameras, Zigbee and floor plan on a 10.1-inch wall display. Install from the browser, 10-day free trial.">
+<meta property="og:image" content="https://michi202020.github.io/Mika-Lox-Display-10/img/favoriten.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="de" href="https://michi202020.github.io/Mika-Lox-Display-10/">
+<link rel="alternate" hreflang="en" href="https://michi202020.github.io/Mika-Lox-Display-10/en/">
+<link rel="alternate" hreflang="x-default" href="https://michi202020.github.io/Mika-Lox-Display-10/en/">
+<meta name="theme-color" content="#101211">
+<script>(function(){try{if(localStorage.getItem('lang')==='de')location.replace('../'+location.hash)}catch(e){}})();</script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+:root{
+  --bg:#0c0e0d; --bg2:#121513; --card:#161a17; --line:#252b27;
+  --text:#eef2ef; --muted:#9ba69f; --green:#8cff73; --green-d:#6fe055; --glow:rgba(140,255,115,.16);
+  --orange:#ff9f43; --blue:#4fa3ff;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--green)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:30;background:rgba(12,14,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--green)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--text);background:#1a201c}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--font);text-decoration:none;padding:12px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn-g{background:var(--green);color:#0b1408}
+.btn-g:hover{background:#a6ff92;box-shadow:0 0 0 5px var(--glow)}
+.btn-o{border-color:#2e3832;color:var(--text);background:#141815}
+.btn-o:hover{border-color:var(--green)}
+.top .btn{padding:8px 15px;font-size:14.5px}
+
+/* Start */
+.hero{position:relative;padding:76px 0 40px}
+.hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(140,255,115,.13),transparent);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green);background:rgba(140,255,115,.08);border:1px solid rgba(140,255,115,.25);padding:6px 13px;border-radius:999px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.05;letter-spacing:-.025em;margin:0 0 20px;font-weight:800}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);margin:0 0 30px;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:15px}
+.facts b{display:block;color:var(--text);font-size:21px}
+
+/* Displayrahmen */
+.device{position:relative;background:linear-gradient(145deg,#2a2f2c,#121513);border-radius:26px;padding:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px #313833,inset 0 1px 0 rgba(255,255,255,.06)}
+.device img{border-radius:10px;width:100%;aspect-ratio:1024/600}
+.device.tilt{transform:perspective(1600px) rotateY(-9deg) rotateX(3deg)}
+.hero-dev{display:flex;flex-direction:column;gap:26px}
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.addon{background:#141815;border:1px solid #2a332d;border-radius:14px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start}
+.addon svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(140,255,115,.1);stroke:var(--green)}
+.addon b{display:block;font-size:14.5px;line-height:1.25;color:var(--text)}
+.addon span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.addon em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:2px}
+@media(max-width:700px){.addons{grid-template-columns:1fr}}
+
+/* Abschnitte */
+section{padding:84px 0}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+.sub{color:var(--muted);max-width:720px;margin:0 0 44px;font-size:18px}
+h3{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(140,255,115,.1);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:22px;height:22px;stroke:var(--green)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin:0 0 96px}
+.feature:last-child{margin-bottom:0}
+.feature.rev .txt{order:2}
+.feature ul{margin:16px 0 0;padding:0;list-style:none}
+.feature li{position:relative;padding-left:28px;margin:0 0 10px;color:#cfd6d1}
+.feature li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.feature p{color:var(--muted);margin:0}
+.stack{position:relative;padding-bottom:13%}
+.stack .device:nth-child(2){position:absolute;width:62%;right:-4%;bottom:0;padding:10px;border-radius:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--orange);background:rgba(255,159,67,.1);border:1px solid rgba(255,159,67,.3);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+
+/* Einfach */
+.easy{padding:34px 0;border-top:1px solid var(--line)}
+.easy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.easy-i{display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:15.5px;line-height:1.5}
+.easy-i span{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(140,255,115,.1);color:var(--green);font-weight:800;display:grid;place-items:center}
+.easy-i b{display:block;color:var(--text);font-size:17px;margin-bottom:2px}
+/* Rubriken */
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chap{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.18s}
+.chap:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(140,255,115,.35)}
+.chap img{aspect-ratio:1024/600;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.chap div{padding:16px 18px 20px}
+.chap p{margin:0;color:var(--muted);font-size:15px}
+.chap h3{margin:4px 0 6px;font-size:20px}
+.no{font-weight:800;color:var(--green);font-size:14px;letter-spacing:.08em}
+.chead{display:flex;gap:22px;align-items:flex-end;margin-bottom:6px}
+.chead .no{font-size:clamp(54px,7vw,88px);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(140,255,115,.55)}
+.chead h2{margin-bottom:0}
+.chead + .sub{margin-top:18px}
+/* So einfach */
+.howto{background:linear-gradient(160deg,rgba(140,255,115,.07),rgba(140,255,115,.01));border:1px solid rgba(140,255,115,.22);border-radius:22px;padding:30px;margin:0 0 90px}
+.howto:last-child{margin-bottom:0}
+.sub.sm{font-size:16.5px;margin-bottom:24px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shots.s3{grid-template-columns:repeat(3,1fr)}
+.shots figure{margin:0;cursor:zoom-in}
+.shots img{border-radius:12px;border:1px solid var(--line);aspect-ratio:1024/600;object-fit:cover;width:100%}
+.shots figcaption{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;color:#cfd6d1;line-height:1.45}
+.shots figcaption b,.numbox b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#0b1408;display:grid;place-items:center;font-size:14px}
+.numbox{cursor:default;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;height:100%}
+.numbox b{width:34px;height:34px;font-size:16px;margin-bottom:12px}
+.numbox p{margin:0;color:var(--muted);font-size:15.5px}
+.shots figure:has(.numbox){cursor:default}
+/* Grundriss-Ansicht */
+.planview{margin:0 0 90px}
+.device.big{max-width:1000px;margin:0 auto}
+.pcap{text-align:center;color:var(--muted);max-width:760px;margin:18px auto 0;min-height:52px}
+#ptabs{justify-content:center}
+
+/* Galerie */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:600 15px var(--font);color:var(--muted);background:#151916;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button.on{color:#0b1408;background:var(--green);border-color:var(--green)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal figure{margin:0;cursor:zoom-in}
+.gal img{border-radius:12px;border:1px solid var(--line);aspect-ratio:1024/600;object-fit:cover;width:100%;transition:.15s}
+.gal figure:hover img{border-color:var(--green);transform:translateY(-2px)}
+.gal figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1200px,96vw);max-height:84vh;border-radius:12px}
+.lb p{color:var(--muted);margin:14px 0 0}
+
+/* Installation */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#0b1408;font-weight:800;margin-bottom:12px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+.install{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(140,255,115,.12),rgba(140,255,115,.03));border:1px solid rgba(140,255,115,.35);border-radius:20px;padding:28px 30px}
+.install h3{margin:0 0 4px}
+.install p{margin:0;color:var(--muted)}
+esp-web-install-button button{font:700 17px var(--font);background:var(--green);color:#0b1408;border:0;border-radius:12px;padding:15px 28px;cursor:pointer}
+esp-web-install-button button:hover{box-shadow:0 0 0 5px var(--glow)}
+.note{color:var(--muted);font-size:15px;margin-top:16px}
+.warn{background:#2a2210;border:1px solid #5c4a12;color:#ecd27a;border-radius:14px;padding:14px 18px;font-size:15.5px;margin:22px 0 0}
+
+
+.honest{margin-top:20px;background:#121a22;border:1px solid #27425c;border-radius:14px;padding:14px 18px;color:#b9cde0;font-size:15.5px}
+.honest b{color:#e3eef8}
+.part2{margin-top:70px;padding-top:50px;border-top:1px solid var(--line)}
+.h3big{font-size:clamp(26px,3vw,34px)}
+.steps.four{grid-template-columns:repeat(4,1fr);margin-top:22px}
+
+/* Preis */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price .card{padding:28px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.big small{font-size:17px;color:var(--muted);font-weight:500}
+
+/* Fragen */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;position:relative;padding-right:30px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:9px;font-size:24px;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 16px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero-grid,.feature,.price{grid-template-columns:1fr;gap:34px}
+  .feature.rev .txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .gal,.steps,.steps.four,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr 1fr}
+  .device.tilt{transform:none}
+  .top .btn{display:none}
+}
+@media (max-width:600px){
+  .cards,.gal,.steps,.steps.four,.shots,.shots.s3,.chapters,.easy-grid{grid-template-columns:1fr}
+  .howto{padding:20px}
+  section{padding:60px 0}
+  .feature{margin-bottom:64px}
+}
+.langsw{display:flex;border:1px solid #2a332d;border-radius:999px;overflow:hidden;flex:none}
+.langsw a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:5px 10px}
+.langsw a.on{background:var(--green);color:#0b1408}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1408" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Mika-Lox <b>Display 10</b></a>
+    <nav class="nav">
+      <a href="#loxone">Loxone</a>
+      <a href="#unifi">UniFi</a>
+      <a href="#zigbee">Zigbee</a>
+      <a href="#grundriss">Floor plan</a>
+      <a href="#galerie">Gallery</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#installieren">Install</a>
+      <a href="#lizenz">License</a>
+      <a href="#fragen">FAQ</a>
+      <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md">Guide</a>
+    </nav>
+    <div class="langsw" aria-label="Language"><a href="../" data-lang="de" hreflang="de">DE</a><a class="on" href="./" data-lang="en" hreflang="en">EN</a></div>
+    <a class="btn btn-g" href="#installieren">Install</a>
+  </div>
+</header>
+
+<main>
+<!-- Start -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i>Version 1.0.0 · 10-day free trial</span>
+      <h1>Your Loxone home on <em>10.1 inches</em> on the wall.</h1>
+      <p class="lead">Mika-Lox Display 10 turns the Elecrow CrowPanel 10.1" into a wall display that works like the Loxone app. It also shows your UniFi cameras and controls Zigbee devices and your floor plan. Connects via Wi-Fi or by cable with PoE. Everything runs directly, with no cloud and no extra server.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#installieren">Install from your browser now</a>
+        <a class="btn btn-o" href="#galerie">See pictures</a>
+      </div>
+      <div class="facts">
+        <div><b>Loxone</b>like in the app</div>
+        <div><b>UniFi</b>live cameras</div>
+        <div><b>Zigbee</b>built in</div>
+        <div><b>Floor plan</b>with live values</div>
+      </div>
+    </div>
+    <div class="hero-dev">
+      <div class="device tilt"><img src="../img/favoriten.png" alt="Favorites page of the display with lights, blinds, room climate, energy and music"></div>
+      <div class="addons">
+        <a class="addon" href="#zigbee" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4M15 7V4M9 12h6l-6 4h6"/></svg><div><em>Plug-in</em><b>Zigbee module</b><span>ESP32-H2 in the module slot turns the display into a Zigbee hub</span></div></a>
+        <a class="addon" href="#hardware" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 20v-3h8v3M8 9V5h8v4M13 2l-2 3h3l-2 3"/></svg><div><em>Plug-in</em><b>Network cable with PoE</b><span>PoE adapter on USB: network and power over one cable</span></div></a>
+        <a class="addon" href="#loxone" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg><div><em>Built in</em><b>Microphone and speakers</b><span>Two-way talk with the Loxone Intercom, door chime, camera sound</span></div></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Übersicht -->
+<section class="overview" style="padding:56px 0 30px">
+  <div class="wrap">
+    <p class="kicker">All in one device</p>
+    <h2>Built in and plug-in</h2>
+    <p class="sub" style="margin-bottom:0">Microphone, speakers and Wi-Fi are already in the display. The Zigbee module and the PoE adapter simply plug in.</p>
+    <img src="../img/uebersicht.jpg" alt="The display with Zigbee module and PoE adapter to plug in; microphone, speakers and Wi-Fi built in" style="width:100%;border-radius:18px;margin-top:22px;border:1px solid #26302a">
+    <p class="note">The labels in the drawing are in German: Zigbee-Modul = Zigbee module, PoE-Adapter = PoE adapter, Mikrofon/Lautsprecher eingebaut = microphone/speakers built in.</p>
+  </div>
+</section>
+
+<!-- Einfach -->
+<section class="easy">
+  <div class="wrap">
+    <div class="easy-grid">
+      <div class="easy-i"><span>1</span><div><b>No software needed</b>Install straight from the browser with one click.</div></div>
+      <div class="easy-i"><span>2</span><div><b>Finds everything itself</b>The display searches the network for your Miniserver, UniFi console and Zigbee devices.</div></div>
+      <div class="easy-i"><span>3</span><div><b>All on the display</b>No server, no cloud, no bridge. Set everything up with your finger.</div></div>
+      <div class="easy-i"><span>4</span><div><b>No prior knowledge</b>Every step explains itself on screen.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Rubriken -->
+<section id="funktionen" class="alt">
+  <div class="wrap">
+    <p class="kicker">What the display can do</p>
+    <h2>Four worlds. One display.</h2>
+    <p class="sub">Loxone, UniFi cameras, Zigbee devices and your floor plan come together on one screen on the wall. Tap a section.</p>
+    <div class="chapters">
+      <a class="chap" href="#loxone"><img src="../img/favoriten.png" alt=""><div><span class="no">01</span><h3>Loxone</h3><p>Lighting, climate, shading, energy and music, just like in the Loxone app.</p></div></a>
+      <a class="chap" href="#unifi"><img src="../img/unifi-4-uebersicht.jpg" alt=""><div><span class="no">02</span><h3>UniFi cameras</h3><p>Live images and recordings from UniFi Protect, right on the display.</p></div></a>
+      <a class="chap" href="#zigbee"><img src="../img/zigbee-karte.png" alt=""><div><span class="no">03</span><h3>Zigbee</h3><p>The display becomes a Zigbee hub and connects every device to Loxone.</p></div></a>
+      <a class="chap" href="#grundriss"><img src="../img/grundriss-eg.jpg" alt=""><div><span class="no">04</span><h3>Floor plan</h3><p>Your home as a living plan, with lights, values and heating diagram.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 Loxone -->
+<section id="loxone">
+  <div class="wrap">
+    <div class="chead"><span class="no">01</span><div><p class="kicker">Loxone</p><h2>Everything you know from the Loxone app.</h2></div></div>
+    <p class="sub">The display loads the structure and icons from your Miniserver. Rooms, categories and favorites then appear exactly as you set them up in Loxone Config, with live values in real time. There is nothing to rebuild on the display.</p>
+    <p class="note" style="margin-top:-28px;margin-bottom:40px">The screenshots on this page show the German interface. The display itself also runs in English: you pick the language in the first setup step.</p>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Favorites, rooms and categories, as usual</h3>
+        <p>As in the Loxone app, the bar on the left leads to favorites, rooms, categories and the menu. Each tile shows the same short text as the Loxone web interface, for example "Closed", "Evening" or "P 6.5 kW • V 14.4 kW".</p>
+        <ul>
+          <li>Switch, dim and move right on the tile</li>
+          <li>Your own favorites just for this display: press and hold a tile</li>
+          <li>Changes in Loxone appear on the display immediately</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/raeume.png" alt="Rooms"></div>
+        <div class="device"><img src="../img/raum.png" alt="A room with its function blocks"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Moods, lighting circuits and colors</h3>
+        <p>The lighting control is modeled on the Loxone app: tap a mood, switch and dim individual lighting circuits or choose a color.</p>
+        <ul>
+          <li>Select, create and edit moods</li>
+          <li>Color wheel, white tones, favorite colors</li>
+          <li>Central lighting control for the whole house</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/licht.png" alt="Lighting control with moods"></div>
+        <div class="device"><img src="../img/lichtkreise.png" alt="Lighting circuits of a mood"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Temperature, schedules and blinds</h3>
+        <p>The Intelligent Room Controller shows the current and target temperature, today's schedule and the current mode. You edit the switching times as a weekly calendar right on the display.</p>
+        <ul>
+          <li>Intelligent Room Controller, old room controller, air conditioner, climate controller</li>
+          <li>Blinds, roller shutters, venetian blinds, garage door</li>
+          <li>Timers, stairwell light, pulse switch</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/raumklima.png" alt="Intelligent Room Controller"></div>
+        <div class="device"><img src="../img/rollladen.png" alt="Roller shutter with automatic mode"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>See where the power flows</h3>
+        <p>Energy flow with grid, solar, battery, wallbox and consumers, plus statistics per day, week, month and year.</p>
+        <ul>
+          <li>Energy Flow Monitor and Energy Manager</li>
+          <li>Wallbox: charging, mode, charging history and costs</li>
+          <li>Meters with charts and meter reading query</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/energiefluss.png" alt="Energy flow"></div>
+        <div class="device"><img src="../img/wallbox.png" alt="Wallbox"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Your audio zones and the alarm system</h3>
+        <p>For the Loxone Audio Server: what's playing, volume, favorites, playlists, radio, Spotify, library and inputs. Zones can be grouped, and you write announcements right on the display. Alarm system and tracker are included too.</p>
+        <ul>
+          <li>Player with cover art, queue and search</li>
+          <li>Arm and disarm the alarm system</li>
+          <li>Tracker with the latest events</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/musik.png" alt="Audio zone with favorites"></div>
+        <div class="device"><img src="../img/alarm.png" alt="Alarm system"></div>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>The doorbell rings: see, hear and talk</h3>
+        <p>With the Loxone Intercom (Gen. 2), the display becomes an intercom station. A microphone and a speaker are built into the display. So you hear who is at the door and can answer right on the display, just like in the Loxone app.</p>
+        <ul>
+          <li>When the bell rings, the page opens by itself, with the doorbell photo and the live image</li>
+          <li>The display plays its own chime: 10 ringtones to choose from, volumes in the menu</li>
+          <li>Tap "Talk" and speak, "Hang up" ends the call, the microphone can be muted</li>
+          <li>"Ignore", send a ready-made reply, or switch an intercom output, for example the outdoor light</li>
+          <li>Recent activity with pictures, sorted by day</li>
+        </ul>
+        <p class="honest"><b>To be honest:</b> the Intercom's live image only reaches the display at about 2 frames per second, so it is choppy. The sound, on the other hand, is smooth. To avoid echo, the microphone is turned down while the person outside is speaking, so you take turns talking like on a walkie-talkie.</p>
+      </div>
+      <div class="stack">
+        <div class="device"><img src="../img/intercom-sprechen.jpg" alt="Intercom: call in progress, Hang up and microphone buttons"></div>
+        <div class="device"><img src="../img/intercom-verlauf.jpg" alt="Intercom: recent activity"></div>
+      </div>
+    </div>
+
+    <div class="howto">
+      <h3>Setup is this easy</h3>
+      <p class="sub sm">After installing, a wizard starts. It only asks what it really needs. The display finds the Miniserver by itself.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="../img/setup-1-sprache-en.png" alt=""><figcaption><b>1</b>Choose your language</figcaption></figure>
+        <figure><img loading="lazy" src="../img/setup-2-wlan.png" alt=""><figcaption><b>2</b>Choose Wi-Fi, or simply use a cable</figcaption></figure>
+        <figure><img loading="lazy" src="../img/setup-3-miniserver.png" alt=""><figcaption><b>3</b>The Miniserver is found</figcaption></figure>
+        <figure><img loading="lazy" src="../img/setup-4-anmelden.png" alt=""><figcaption><b>4</b>Log in with a Loxone user</figcaption></figure>
+      </div>
+      <p class="note">The display then fetches the time, structure and icons from the Miniserver by itself. Done, your favorites appear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 UniFi -->
+<section id="unifi" class="alt">
+  <div class="wrap">
+    <div class="chead"><span class="no">02</span><div><p class="kicker">UniFi Protect</p><h2>Your cameras on the wall.</h2></div></div>
+    <p class="sub">If you have a UniFi system with Protect, the display shows all cameras: an overview with snapshots, tap for the live image with sound, plus recordings with person, package, vehicle or doorbell. No extra server, straight from the console. It is meant for a quick look: who is ringing, who is in the driveway.</p>
+
+    <div class="howto">
+      <h3>Connected in four steps</h3>
+      <p class="sub sm">All you need is an API key from UniFi Protect. The display tells you where to get it, with the right link to your console.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="../img/unifi-1-menue.png" alt=""><figcaption><b>1</b>Tap Menu › UniFi cameras</figcaption></figure>
+        <figure><img loading="lazy" src="../img/unifi-2-konsole.png" alt=""><figcaption><b>2</b>The console is found on the network</figcaption></figure>
+        <figure><img loading="lazy" src="../img/unifi-3-schluessel.png" alt=""><figcaption><b>3</b>Paste the API key, "Connect"</figcaption></figure>
+        <figure><img loading="lazy" src="../img/unifi-4-uebersicht.jpg" alt=""><figcaption><b>4</b>Done: all cameras at a glance</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Live image with one tap</h3>
+        <p>Tap a camera and the live image starts. Adjust the volume right below it. One tap at the top left takes you back.</p>
+        <ul>
+          <li>Overview with snapshots of all cameras</li>
+          <li>Live image with sound and volume control</li>
+          <li>The console is found automatically, or enter the address by hand</li>
+        </ul>
+        <div class="honest"><b>To be honest: no 4K.</b> The display's processor cannot decode high-resolution video. That's why the display fetches the camera's small video stream: <b>640 × 360 pixels</b> at up to about 20 frames per second, and the picture may stutter briefly. That is plenty for a look at the door; for details, use the UniFi app. The camera must send H.264 ("Enhanced encoding" off in Protect).</div>
+      </div>
+      <div class="device"><img loading="lazy" src="../img/unifi-live.jpg" alt="Live image of a camera"></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Watch recordings, like in Protect</h3>
+        <p>Under "Recordings" you see what happened recently, with time, length and type: person, package, vehicle, motion, animal or doorbell. Tap to play the recording, with seeking and sound.</p>
+        <ul>
+          <li>Thumbnail for each event</li>
+          <li>Play, pause, skip</li>
+          <li>Create a local "View Only" Protect account once; the display explains how</li>
+          <li>Recordings also in the small 640 × 360 resolution, clips up to 2 minutes</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img loading="lazy" src="../img/unifi-aufnahmen.jpg" alt="Recordings of a camera"></div>
+        <div class="device"><img loading="lazy" src="../img/unifi-abspielen.jpg" alt="Playing a recording"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Zigbee -->
+<section id="zigbee">
+  <div class="wrap">
+    <div class="chead"><span class="no">03</span><div><p class="kicker">Zigbee <span class="tag">Add-on module</span></p><h2>The display is your Zigbee hub.</h2></div></div>
+    <p class="sub">Affordable Zigbee plugs, thermostats, sensors, buttons, lamps and roller shutter actuators now work together with Loxone. No hub, no bridge, no PC: the display is the hub. It knows about 4,770 devices and shows by itself what a device can do once it is paired.</p>
+
+    <div class="howto">
+      <h3>Pair a device and connect it to Loxone</h3>
+      <p class="sub sm">Plug in the module, search for the device, tap a value, choose a Loxone block. That's all.</p>
+      <div class="shots s3">
+        <figure><img loading="lazy" src="../img/zigbee-1-modul.png" alt=""><figcaption><b>1</b><a href="#zigbee-modul">Set up</a> and plug in the module: "ESP32-H2 found"</figcaption></figure>
+        <figure><img loading="lazy" src="../img/zigbee-2-suchen.png" alt=""><figcaption><b>2</b>"Search for devices" and hold the button on the device</figcaption></figure>
+        <figure><img loading="lazy" src="../img/zigbee.png" alt=""><figcaption><b>3</b>The device appears in the list with all its values</figcaption></figure>
+        <figure><img loading="lazy" src="../img/zigbee-3-geraet.png" alt=""><figcaption><b>4</b>Tap the device: type, model, signal, values</figcaption></figure>
+        <figure><img loading="lazy" src="../img/zigbee-4-baustein.png" alt=""><figcaption><b>5</b>Tap a value and choose a Loxone block</figcaption></figure>
+        <figure><img loading="lazy" src="../img/zigbee-5-verbunden.png" alt=""><figcaption><b>6</b>Connected, in both directions</figcaption></figure>
+      </div>
+      <p class="note">In Loxone Config you only create a switch or a virtual input for this. Which block fits which value is explained in the <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md#zigbee-with-the-add-on-module">guide</a>.</p>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>The whole wireless network at a glance</h3>
+        <p>The overview shows the display in the middle and all devices around it. The numbers on the lines are the signal strength: green good, orange medium, red weak. So you see right away if a device is too far away.</p>
+        <ul>
+          <li>Plugs relay the signal and extend the network</li>
+          <li>Green check mark on every device connected to Loxone</li>
+          <li>Your own names, umlauts included</li>
+        </ul>
+      </div>
+      <div class="device"><img loading="lazy" src="../img/zigbee-karte.png" alt="Zigbee network overview"></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>Every value, every setting</h3>
+        <p>Power in watts, voltage, current and meter reading of a plug, target temperature and battery of a thermostat, open-window detection, child lock: the display shows what the device provides and lets you change many of the device's settings.</p>
+        <ul>
+          <li>Plugs, radiator thermostats, door and window contacts</li>
+          <li>Motion sensors, temperature and humidity sensors, buttons</li>
+          <li>Lamps with brightness and color, roller shutter actuators</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="device"><img loading="lazy" src="../img/zigbee-thermostat.png" alt="Radiator thermostat"></div>
+        <div class="device"><img loading="lazy" src="../img/zigbee-werte.png" alt="Values of a plug"></div>
+      </div>
+    </div>
+    <p class="note">Requires the Elecrow "Wireless Module (ESP32-H2)" for the module slot. The module first gets the Zigbee radio firmware once, also with one click from the browser: <a href="#zigbee-modul">Set up the Zigbee module</a>.</p>
+  </div>
+</section>
+
+<!-- 04 Grundriss -->
+<section id="grundriss" class="alt">
+  <div class="wrap">
+    <div class="chead"><span class="no">04</span><div><p class="kicker">Floor plan</p><h2>Your home as a living plan.</h2></div></div>
+    <p class="sub">Each floor gets its own picture: a photo, a drawing or a diagram. Your Loxone blocks sit on top of it: rooms light up when the light is on, temperatures show in the room, dots or dashes move along the pipes while the water flows. A tap switches, "Details" or a long press opens the controls. "All off" turns off the lights on that floor.</p>
+
+    <div class="planview">
+      <div class="tabs" id="ptabs">
+        <button class="on" data-i="0">Ground floor</button>
+        <button data-i="1">Upper floor</button>
+        <button data-i="2">Heating</button>
+        <button data-i="3">Hot water</button>
+        <button data-i="4">Controls in the plan</button>
+      </div>
+      <div class="device big"><img id="pimg" src="../img/grundriss-eg.jpg" alt="Floor plan on the display"></div>
+      <p class="pcap" id="pcap">Ground floor: the light is on in the living room, so the room lights up. Symbols for lights, blinds, patio door, plug, motion sensor and ventilation, plus the room temperatures.</p>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <h3>This is how it looks in motion</h3>
+        <p>Two examples from the display: a heating system with gas boiler and flame, mixing valve, heating circuit pump, radiators, check valve and expansion vessel, and a hot water tank with coil, charging pump, taps, circulation and cold water. The water visibly flows, pumps turn, and the tank shows its temperature as a color.</p>
+        <p>To show it off without a real system, mark a floor as a <b>demo page</b> in the editor. All elements on it without a Loxone block then run with fixed demo values.</p>
+      </div>
+      <div class="device"><video src="../img/grundriss-vorfuehrung.mp4" poster="../img/grundriss-vorfuehrung.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo: heating and hot water in the floor plan" style="width:100%;height:auto;display:block;border-radius:inherit"></video></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <h3>Designed in the browser, no software</h3>
+        <p>The editor is a web page inside the display. Open <code>http://&lt;display IP&gt;/plan</code> on your PC or tablet, or scan the QR code under Menu › Floor plan editor with your phone. Upload a picture, drag Loxone blocks from the list on the left onto the plan, click "Save to display", done.</p>
+        <ul>
+          <li>Symbols, room areas, texts and values, bars with color gradient, picture by value</li>
+          <li>Pipes with flow as dots or dashes, speed fixed or by value, for example by pump speed</li>
+          <li>Over 30 symbols for heating and technology, plus 388 standard symbols (ISO 10628-2, DIN 2429, ventilation per DIN 1946)</li>
+          <li>Tanks fill by charge level or sensors, areas in a symbol with the paint bucket, flame length by burner output</li>
+          <li>Rules: color, picture, blinking or hiding depending on the value</li>
+          <li>Easy drawing: zoom, snapping to pipes and guide lines, symbols placed right into the pipe, rotate and mirror</li>
+          <li>Simulation to try things out without switching anything in Loxone</li>
+        </ul>
+      </div>
+      <div class="device"><img loading="lazy" src="../img/grundriss-editor.jpg" alt="Floor plan editor in the browser" style="aspect-ratio:auto"></div>
+    </div>
+
+    <div class="howto">
+      <h3>Three steps to your own plan</h3>
+      <div class="shots s3">
+        <figure><div class="numbox"><b>1</b><p>Upload a picture: a photo of the building plan, a drawing or a diagram (JPG, PNG, SVG, WebP). Fill or show whole, choose the section with zoom, darken it for the night if you like.</p></div></figure>
+        <figure><div class="numbox"><b>2</b><p>Drag blocks from the list onto the plan. The live preview shows real values from your home right away.</p></div></figure>
+        <figure><div class="numbox"><b>3</b><p>Click "Save to display". The display shows the plan immediately; download a backup as a file.</p></div></figure>
+      </div>
+      <p class="note">The plans on this page are examples of a made-up model house. You can also set the floor plan as the display's start page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Galerie -->
+<section id="galerie">
+  <div class="wrap">
+    <p class="kicker">Gallery</p>
+    <h2>This is how it looks on the display.</h2>
+    <p class="sub">All pictures come from the firmware itself (version 1.0.0), with a made-up model house and the German interface. On the real display, the icons come from your Miniserver and look like in the Loxone app. Tap a picture to enlarge it.</p>
+    <div class="tabs" id="tabs">
+      <button class="on" data-f="alle">All</button>
+      <button data-f="loxone">Loxone</button>
+      <button data-f="unifi">UniFi</button>
+      <button data-f="zigbee">Zigbee</button>
+      <button data-f="grundriss">Floor plan</button>
+      <button data-f="system">Setup &amp; menu</button>
+    </div>
+    <div class="gal" id="gal">
+      <figure data-k="loxone"><img loading="lazy" src="../img/favoriten.png" alt=""><figcaption>Favorites</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/raeume.png" alt=""><figcaption>Rooms</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/kategorien.png" alt=""><figcaption>Categories</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/raum.png" alt=""><figcaption>A room with its blocks</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/licht.png" alt=""><figcaption>Lighting control with moods</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/lichtkreise.png" alt=""><figcaption>Lighting circuits and brightness</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/raumklima.png" alt=""><figcaption>Intelligent Room Controller</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/rollladen.png" alt=""><figcaption>Roller shutter with automatic mode</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/energiefluss.png" alt=""><figcaption>Energy flow</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/wallbox.png" alt=""><figcaption>Wallbox</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/musik.png" alt=""><figcaption>Audio zone</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/alarm.png" alt=""><figcaption>Alarm system</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/intercom-klingel.jpg" alt=""><figcaption>Intercom: the doorbell rings</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="../img/intercom-sprechen.jpg" alt=""><figcaption>Intercom: talking on the display</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-4-uebersicht.jpg" alt=""><figcaption>UniFi: all cameras</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-live.jpg" alt=""><figcaption>UniFi: live image</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-aufnahmen.jpg" alt=""><figcaption>UniFi: recordings</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-abspielen.jpg" alt=""><figcaption>UniFi: playing a recording</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-2-konsole.png" alt=""><figcaption>UniFi: console found</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="../img/unifi-konto.png" alt=""><figcaption>UniFi: account for recordings</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee.png" alt=""><figcaption>Zigbee: device list</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee-karte.png" alt=""><figcaption>Zigbee: network overview</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee-3-geraet.png" alt=""><figcaption>Zigbee: plug</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee-thermostat.png" alt=""><figcaption>Zigbee: radiator thermostat</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee-4-baustein.png" alt=""><figcaption>Zigbee: choosing a Loxone block</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="../img/zigbee-5-verbunden.png" alt=""><figcaption>Zigbee: connected to Loxone</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-eg.jpg" alt=""><figcaption>Floor plan: ground floor</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-og.jpg" alt=""><figcaption>Floor plan: upper floor</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-vorf-heizung.jpg" alt=""><figcaption>Floor plan: heating demo</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-vorf-warmwasser.jpg" alt=""><figcaption>Floor plan: hot water demo</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-details.jpg" alt=""><figcaption>Floor plan: control lights right in the plan</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="../img/grundriss-editor.jpg" alt=""><figcaption>Floor plan editor in the browser</figcaption></figure>
+
+      <figure data-k="system"><img loading="lazy" src="../img/setup-1-sprache-en.png" alt=""><figcaption>Setup: language (English is the default)</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/setup-2-wlan.png" alt=""><figcaption>Setup: Wi-Fi or cable</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/netzwerk.png" alt=""><figcaption>Menu › Network: connected by cable</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/ip-einstellungen.png" alt=""><figcaption>Setting a static IP address</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/setup-3-miniserver.png" alt=""><figcaption>Setup: Miniserver found</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/setup-4-anmelden.png" alt=""><figcaption>Setup: log in</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/setup-6-lizenz.png" alt=""><figcaption>Setup: license or 10-day trial</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/setup-9-fertig.png" alt=""><figcaption>Setup: done</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/unifi-1-menue.png" alt=""><figcaption>Menu: features and display</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/menue.png" alt=""><figcaption>Menu: system</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/bildschirmschoner.png" alt=""><figcaption>Screensaver with night time</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/bildschirmschoner-tage.png" alt=""><figcaption>Night time per weekday</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/updates.png" alt=""><figcaption>Updates over the network</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="../img/lizenz.png" alt=""><figcaption>License during the trial</figcaption></figure>
+    </div>
+  </div>
+</section>
+<!-- Hardware -->
+<section id="hardware" class="alt">
+  <div class="wrap">
+    <p class="kicker">Hardware</p>
+    <h2>What you need</h2>
+    <p class="sub">The firmware runs on exactly one device. Other displays are not supported.</p>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><h3>Elecrow CrowPanel Advanced 10.1" ESP32-P4</h3><p>1024 × 600 IPS touch, Wi-Fi via the built-in ESP32-C6, microphone and speakers built in. Available directly from <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html" target="_blank" rel="noopener">Elecrow</a>.</p></div>
+      <div class="card"><h3>Loxone Miniserver</h3><p>On the same network as the display, with its own user for the display (for example "Display"). Important: give this user the <b>FTP</b> right in Loxone Config so the display can load the icons from the Miniserver.</p></div>
+      <div class="card"><h3>Power: power supply or PoE</h3><p>The display needs up to 10 W. Either a 5 V, 2 A power supply, or the PoE adapter below, which brings power over the network cable. For installing, a USB port on your PC is enough.</p></div>
+    </div>
+    <h3 class="h3big" style="margin-top:46px">Plug-in accessories</h3>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr);align-items:start">
+      <div class="card"><h3>Zigbee module</h3><p>Elecrow "Wireless Module (ESP32-H2)" for the module slot. It turns the display into a Zigbee hub. You install the module's firmware <a href="#zigbee-modul">here in the browser</a>.</p></div>
+      <div class="card"><h3>Network cable with PoE</h3><p>A USB-C to RJ45 PoE adapter in the "USB 2.0" socket on the back. Only the tested <b>InLine® USB-C to RJ45 PoE adapter with surge protection</b>, item number <b>33380J</b> (EAN 4043718341030, 10 W, 10/100 Mbit, PoE per 802.3af) is supported. <a href="https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz" target="_blank" rel="noopener">View at the manufacturer</a> · <a href="https://www.google.com/search?q=InLine+33380J" target="_blank" rel="noopener">Search on Google</a>. Other adapters are not supported. The adapter draws power from the network cable and powers the display too, so no power supply is needed. This requires a PoE switch or a PoE injector.</p>
+      <p style="margin-top:10px">Just plug it in, even while the display is running. With the cable, Wi-Fi is always off; without the cable, the display returns to Wi-Fi by itself after a few seconds. Static IP addresses can be set for cable and Wi-Fi.</p>
+      <p style="margin-top:10px"><b>Important:</b> the "USB 2.0" socket does not supply power itself. A simple USB network adapter without PoE therefore does not work there. PoE per 802.3af delivers up to 10 W, and the display needs 8 to 10 W at full brightness. That is enough, but tight.</p></div>
+    </div>
+    <p class="note">A microphone and speakers are already built in. The display uses them for two-way talk with the Loxone Intercom, for the chime when the doorbell rings, and for the sound of the UniFi cameras.</p>
+  </div>
+</section>
+
+<!-- Installieren -->
+<section id="installieren">
+  <div class="wrap">
+    <p class="kicker">Install</p>
+    <h2>Install straight from your browser.</h2>
+    <p class="sub">No software, no driver hassle: open Chrome or Edge on your PC, connect the display via USB, click "Install". The right file and address are already set.</p>
+    <div class="steps">
+      <div class="step"><h3>Connect</h3><p>Plug a USB data cable into the display's <b>UART0</b> port (not "USB"). Switch POWER on.</p></div>
+      <div class="step"><h3>Install</h3><p>Click "Install" below, select "USB-SERIAL CH340/CH341" in the window and confirm.</p></div>
+      <div class="step"><h3>Set up</h3><p>After 2 to 3 minutes the display restarts and shows the language selection. The wizard guides you through the rest.</p></div>
+    </div>
+    <div class="install">
+      <div>
+        <h3>Mika-Lox Display 10 · Version 1.0.0</h3>
+        <p>For Elecrow CrowPanel Advanced 10.1" (ESP32-P4) · Chrome or Edge on PC or Mac</p>
+      </div>
+      <esp-web-install-button manifest="../manifest.json">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Sorry, your browser can't do this. Please use Chrome or Edge on a PC or Mac.</span>
+        <span slot="not-allowed">This page must be opened over HTTPS.</span>
+      </esp-web-install-button>
+    </div>
+    <div class="warn"><b>Important:</b> installing over USB is meant for the first installation. It erases Wi-Fi, the Miniserver login and any license already entered. Install later versions conveniently on the display under <b>Menu › Updates</b>, where everything is kept.</div>
+    <p class="note">If the display is not found: try another USB cable (a data cable) or another USB port, close programs that use the port, and install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH341 driver</a> if needed. If it still doesn't work: hold the BOOT button, press RST briefly, release BOOT and install again. More details in the <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md">guide</a>.</p>
+
+    <div class="part2" id="zigbee-modul">
+      <p class="kicker">Only for Zigbee</p>
+      <h3 class="h3big">Set up the Zigbee module</h3>
+      <p class="sub sm">The Elecrow ESP32-H2 radio module ships with Thread firmware. Zigbee needs the "ot_rcp" radio firmware once. This is just as easy from the browser, takes about a minute and is only needed once.</p>
+      <div class="warn"><b>Important:</b> the module is set up <b>on its own</b> at the PC, <b>not in the display</b>. Switch off the display and pull out the module before you plug the USB-C cable into the module. Never connect the module via USB while it is in the display.</div>
+      <div class="steps four">
+        <div class="step"><h3>Remove</h3><p>Switch off the display (POWER switch off) and pull the radio module out of the module slot.</p></div>
+        <div class="step"><h3>Connect</h3><p>Plug a USB-C data cable into the USB-C port <b>on the module</b> and connect it to the PC.</p></div>
+        <div class="step"><h3>Install</h3><p>Click "Set up module" below and select "USB JTAG/serial debug unit". Confirm erasing.</p></div>
+        <div class="step"><h3>Plug in</h3><p>Unplug the cable, put the module into the slot of the switched-off display, switch the display on. <b>Menu › Zigbee</b> shows "Network: Ready".</p></div>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Zigbee radio firmware for the module</h3>
+          <p>For Elecrow "Wireless Module (ESP32-H2)" · Espressif ot_rcp, ESP-IDF 5.5.6 · Chrome or Edge</p>
+        </div>
+        <esp-web-install-button manifest="../zigbee-modul/manifest.json">
+          <button slot="activate">Set up module</button>
+          <span slot="unsupported">Sorry, your browser can't do this. Please use Chrome or Edge on a PC or Mac.</span>
+          <span slot="not-allowed">This page must be opened over HTTPS.</span>
+        </esp-web-install-button>
+      </div>
+      <p class="note">This replaces the module's factory Thread firmware. The display doesn't need it. The Zigbee network and your devices are stored in the display, not in the module. If the module is not found: try another USB-C cable (some cables only charge and don't transfer data) or another USB port on the PC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Lizenz -->
+<section id="lizenz" class="alt">
+  <div class="wrap">
+    <p class="kicker">License</p>
+    <h2>Try first, then decide.</h2>
+    <p class="sub">You can test the display with all features for 10 days. If you like it, unlock it permanently with a license.</p>
+    <div class="price">
+      <div class="card">
+        <p class="kicker" style="color:var(--muted)">Trial</p>
+        <div class="big">€0 <small>for 10 days</small></div>
+        <p>All features without restriction. The remaining time is shown in the bar at the bottom. When it runs out, operation stays locked until the display is unlocked. Your settings are kept.</p>
+      </div>
+      <div class="card" style="border-color:rgba(140,255,115,.4)">
+        <p class="kicker">License</p>
+        <div class="big">€50 <small>one-time per display</small></div>
+        <p>Scan the QR code on the license page with your phone, pay with PayPal, and the license arrives by email, automatically and within 3 hours at the latest. <b>Please also check your spam folder</b>, some providers sort the email there. Open the link in the email on your home Wi-Fi, done. The license is valid permanently for this one display and survives updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section id="fragen">
+  <div class="wrap">
+    <p class="kicker">FAQ</p>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Do I need internet or a cloud?</summary><p>No. The display talks directly to your Miniserver on your own network. Internet is only needed to look for updates. The time comes from the Miniserver.</p></details>
+    <details><summary>Do I need technical knowledge?</summary><p>No. You install the firmware with one click in the browser, then the display guides you through setup step by step. It finds the Miniserver, UniFi console and Zigbee devices by itself. You only need a Loxone user for the display (with the FTP right, for the icons) and, for the cameras, an API key from UniFi Protect.</p></details>
+    <details><summary>What do I need for the UniFi cameras?</summary><p>A UniFi console with UniFi Protect on the same network. In Protect, create an API key under "Integrations" and enter it on the display. For recordings, also a local Protect account with "View Only". The display shows both with the right link to your console. The picture comes in 640 × 360 pixels, not in full camera resolution.</p></details>
+    <details><summary>Which Zigbee devices work?</summary><p>The display knows about 4,770 Zigbee devices from many manufacturers and shows by itself what a device can do once it is paired. Devices it doesn't know can still be paired and show their raw values. You need the Elecrow ESP32-H2 radio module in the module slot. It gets the radio firmware once, with the "Set up module" button on this page.</p></details>
+    <details><summary>Can I use my own floor plan?</summary><p>Yes. In the editor you upload your own picture for each floor, for example a photo of the building plan or a drawing, and place the blocks on it. The plans on this page are just examples.</p></details>
+    <details><summary>Which Loxone blocks are supported?</summary><p>Among others: Lighting Controller (old and new), Central Lighting Controller, switch, push button, dimmer, color picker, blinds, gate, Intelligent Room Controller, room controller, air conditioner, climate controller, schedules, stairwell light, timer, pulse switch, alarm system, tracker, Energy Flow Monitor, Energy Manager, wallbox, meter, statistics, audio zone, Intercom, slider, info and text blocks. Blocks the display doesn't know appear with their status text.</p></details>
+    <details><summary>Are my settings kept during an update?</summary><p>Yes. Updates via Menu › Updates keep settings, license and floor plan. If something goes wrong during the update, the old version simply keeps running.</p></details>
+    <details><summary>What happens after the 10 days?</summary><p>The display then only shows "Activate display" with a QR code and "Change Wi-Fi". After unlocking, it continues with all your settings. Erasing the memory does not start a new trial.</p></details>
+    <details><summary>How do I find the display in my router?</summary><p>It is listed as "MiKaLoxDisplay10-" plus its Wi-Fi MAC address, for example "MiKaLoxDisplay10-a1b2c3d4e5f6". This way you can tell several displays apart. On the display, the name is under Menu › Network › Network name.</p></details>
+    <details><summary>Does the display also work with a network cable?</summary><p>Yes, with the USB-C to RJ45 PoE adapter in the "USB 2.0" socket (only this one is supported: InLine® USB-C to RJ45 PoE adapter with surge protection, item number 33380J, <a href="https://www.google.com/search?q=InLine+33380J" target="_blank" rel="noopener">search on Google</a>). Network and power then come over one cable; the switch must provide PoE. With the cable, Wi-Fi is off; without it, Wi-Fi comes back on by itself. During setup the display shows "Connected by cable", and no Wi-Fi is needed. Set static IP addresses under Menu › Network › "IP settings", or right during setup.</p></details>
+    <details><summary>Is this a Loxone product?</summary><p>No. Mika-Lox Display 10 is a privately developed project and is not affiliated with Loxone or Elecrow. There is no official Loxone support for it.</p></details>
+    <details><summary>What if the display crashes?</summary><p>After the restart it shows a crash report. "Send report" sends it to the developer, "Discard" deletes it. Passwords and keys are not included.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Mika-Lox Display 10 · private project · not affiliated with Loxone Electronics GmbH or Elecrow.<br>Loxone is a trademark of Loxone Electronics GmbH. Camera images in the examples: Unsplash.<br>© 2026 Michi202020 (Mika-Lox). All rights reserved. Firmware, images and texts may not be copied or redistributed (the Unsplash photos belong to their photographers).</div>
+    <div><a href="https://github.com/Michi202020/Mika-Lox-Display-10">GitHub</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md">Guide</a> · <a href="https://github.com/Michi202020/Mika-Lox-Display-10/releases">Releases</a> · <a href="../" data-lang="de">Deutsch</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script>
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal figure, .shots figure:not(:has(.numbox))').forEach(f=>f.addEventListener('click',()=>{
+  lb.querySelector('img').src=f.querySelector('img').src;
+  lb.querySelector('p').textContent=f.querySelector('figcaption').lastChild.textContent;
+  lb.classList.add('on');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+const P=[['../img/grundriss-eg.jpg','Ground floor: the light is on in the living room, so the room lights up. Symbols for lights, blinds, patio door, plug, motion sensor and ventilation, plus the room temperatures.'],
+['../img/grundriss-og.jpg','Upper floor: bedroom with temperature and humidity, lights in the children\'s room, bathroom and stairs, air conditioner in the guest room.'],
+['../img/grundriss-vorf-heizung.jpg','Heating demo: gas boiler with flame, mixing valve, heating circuit pump, two radiators, return with check valve and expansion vessel. The flow in the pipes moves while the pump runs.'],
+['../img/grundriss-vorf-warmwasser.jpg','Hot water demo: tank with coil, the color shows the temperature at the top and bottom. Charging pump, taps in kitchen and bathroom, circulation and cold water with check valve.'],
+['../img/grundriss-details.jpg','Tap a symbol: the controls open right above the plan, here the living room lighting control with its moods.']];
+document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const p=P[+b.dataset.i];document.getElementById('pimg').src=p[0];document.getElementById('pcap').textContent=p[1];
+}));
+P.forEach(p=>{const i=new Image();i.src=p[0]});
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#gal figure').forEach(f=>f.style.display=(b.dataset.f==='alle'||f.dataset.k===b.dataset.f)?'':'none');
+}));
+document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',e=>{
+  try{localStorage.setItem('lang',a.dataset.lang)}catch(_){}
+  e.preventDefault();location.href=a.getAttribute('href')+location.hash;
+}));
+</script>
+</body>
+</html>
