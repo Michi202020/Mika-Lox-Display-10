@@ -152,8 +152,8 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 - **Kachel antippen** öffnet die Detailseite des Bausteins. Schalter, Taster und Rollläden lassen sich direkt auf der Kachel bedienen.
 - **Lange auf eine Kachel, Stimmung oder einen Lichtkreis drücken** legt einen eigenen Favoriten nur für dieses Display an. Ohne eigene Favoriten zeigt das Display die Favoriten aus Loxone.
 - **Menü:** in drei Bereichen.
-  - *Funktionen:* UniFi Kameras, Intercom (Klingelton und Lautstärken), Zigbee, Grundriss-Editor.
-  - *Anzeige:* Startseite (Loxone-Stil oder Grundriss), Sprache, Bildschirmschoner.
+  - *Funktionen:* UniFi Kameras, Intercom (Klingelton und Lautstärken, wenn eine Intercom da ist), Zigbee, Grundriss-Editor.
+  - *Anzeige:* Startseite (Loxone-Stil oder Grundriss), Sprache, Helligkeit, Bildschirmschoner.
   - *System:* Netzwerk (Kabel und WLAN, IP-Einstellungen), Miniserver, Lizenz, Updates, Über das Gerät, Crash-Report, Einrichtung öffnen und Neustart.
 - **Bildschirmschoner:** Nach einer einstellbaren Zeit ohne Berührung zeigt das Display die Uhrzeit, wird abgedunkelt oder schaltet den Bildschirm aus. Die Uhrzeit springt jede Minute an eine andere Stelle. Dazu eine Nachtzeit je Wochentag: Dann startet der Bildschirmschoner schon nach 30 Sekunden. Das erste Antippen weckt nur, es bedient noch nichts.
 - **Touch testen** (unter Über das Gerät): zeigt jede Berührung als Punkt, grün erkannt, rot nicht erkannt.
@@ -161,7 +161,8 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 
 | | |
 |---|---|
-| ![Menü](docs/img/menue.png) | ![Netzwerk](docs/img/netzwerk.png) |
+| ![Menü oben](docs/img/unifi-1-menue.png) | ![Menü System](docs/img/menue.png) |
+| ![Bildschirmschoner](docs/img/bildschirmschoner.png) | ![Touch testen](docs/img/touch-testen.png) |
 
 ### Einige Bausteine im Detail
 
