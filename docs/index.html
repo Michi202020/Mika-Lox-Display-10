@@ -61,6 +61,14 @@ h1 em{font-style:normal;color:var(--green)}
 .device{position:relative;background:linear-gradient(145deg,#2a2f2c,#121513);border-radius:26px;padding:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px #313833,inset 0 1px 0 rgba(255,255,255,.06)}
 .device img{border-radius:10px;width:100%;aspect-ratio:1024/600}
 .device.tilt{transform:perspective(1600px) rotateY(-9deg) rotateX(3deg)}
+.hero-dev{display:flex;flex-direction:column;gap:26px}
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.addon{background:#141815;border:1px solid #2a332d;border-radius:14px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start}
+.addon svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(140,255,115,.1);stroke:var(--green)}
+.addon b{display:block;font-size:14.5px;line-height:1.25;color:var(--text)}
+.addon span{display:block;font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.addon em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:2px}
+@media(max-width:700px){.addons{grid-template-columns:1fr}}
 
 /* Abschnitte */
 section{padding:84px 0}
@@ -209,7 +217,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <a href="#hardware">Hardware</a>
       <a href="#installieren">Installieren</a>
       <a href="#lizenz">Lizenz</a>
-      <a href="#geplant">Geplant</a>
       <a href="#fragen">Fragen</a>
       <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>
     </nav>
@@ -224,7 +231,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div>
       <span class="pill"><i></i>Version 1.0.0 · 10 Tage kostenlos testen</span>
       <h1>Ihr Loxone-Haus auf <em>10,1 Zoll</em> an der Wand.</h1>
-      <p class="lead">Mika-Lox Display 10 macht aus dem Elecrow CrowPanel 10,1" ein Wanddisplay, das sich wie die Loxone-App bedienen lässt. Dazu zeigt es Ihre UniFi-Kameras, steuert Zigbee-Geräte und Ihren Grundriss. Alles direkt, ohne Cloud und ohne Zusatzserver.</p>
+      <p class="lead">Mika-Lox Display 10 macht aus dem Elecrow CrowPanel 10,1" ein Wanddisplay, das sich wie die Loxone-App bedienen lässt. Dazu zeigt es Ihre UniFi-Kameras, steuert Zigbee-Geräte und Ihren Grundriss. Ins Netz per WLAN oder per Kabel mit PoE. Alles direkt, ohne Cloud und ohne Zusatzserver.</p>
       <div class="cta">
         <a class="btn btn-g" href="#installieren">Jetzt aus dem Browser installieren</a>
         <a class="btn btn-o" href="#galerie">Bilder ansehen</a>
@@ -236,7 +243,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <div><b>Grundriss</b>mit Live-Werten</div>
       </div>
     </div>
-    <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik"></div>
+    <div class="hero-dev">
+      <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik"></div>
+      <div class="addons">
+        <a class="addon" href="#zigbee" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4M15 7V4M9 12h6l-6 4h6"/></svg><div><em>Zum Einstecken</em><b>Zigbee-Modul</b><span>ESP32-H2 in den Modul-Steckplatz, das Display wird zur Zigbee-Zentrale</span></div></a>
+        <a class="addon" href="#hardware" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 20v-3h8v3M8 9V5h8v4M13 2l-2 3h3l-2 3"/></svg><div><em>Zum Einstecken</em><b>Netzwerkkabel mit PoE</b><span>PoE-Adapter an USB: Netzwerk und Strom über ein Kabel</span></div></a>
+        <a class="addon" href="#loxone" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg><div><em>Schon eingebaut</em><b>Mikrofon und Lautsprecher</b><span>Gegensprechen mit der Loxone Intercom, Gong, Kameraton</span></div></a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -607,9 +621,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div class="cards" style="grid-template-columns:repeat(3,1fr)">
       <div class="card"><h3>Elecrow CrowPanel Advanced 10.1" ESP32-P4</h3><p>1024 × 600 IPS-Touch, WLAN über den eingebauten ESP32-C6. Erhältlich direkt bei <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html" target="_blank" rel="noopener">Elecrow</a>.</p></div>
       <div class="card"><h3>Loxone Miniserver</h3><p>Im selben Netz wie das Display, mit einem eigenen Benutzer für das Display (zum Beispiel „Display“). Wichtig: Diesem Benutzer in Loxone Config das Recht <b>FTP</b> geben, damit das Display die Icons vom Miniserver laden kann.</p></div>
-      <div class="card"><h3>Netzteil 5 V, 2 A</h3><p>Das Display braucht bis zu 10 W. Ein USB-Anschluss am PC reicht zum Aufspielen, im Betrieb besser ein eigenes Netzteil.</p></div>
+      <div class="card"><h3>Strom: Netzteil oder PoE</h3><p>Das Display braucht bis zu 10 W. Entweder ein Netzteil mit 5 V, 2 A, oder der PoE-Adapter unten, dann kommt der Strom über das Netzwerkkabel. Zum Aufspielen reicht ein USB-Anschluss am PC.</p></div>
     </div>
-    <p class="note">Für Zigbee zusätzlich: Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz.</p>
+    <h3 class="h3big" style="margin-top:46px">Zubehör zum Einstecken</h3>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr);align-items:start">
+      <div class="card"><h3>Zigbee-Modul</h3><p>Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Damit wird das Display zur Zigbee-Zentrale. Die Firmware für das Modul spielen Sie <a href="#zigbee-modul">hier im Browser</a> auf.</p></div>
+      <div class="card"><h3>Netzwerkkabel mit PoE</h3><p>Ein PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ des Displays. Getestet mit dem InLine Power PoE-Adapter (USB-C auf RJ45, 10 W, 100 Mbit). Der Adapter holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig. Am Switch braucht es dafür einen PoE-Anschluss.</p>
+      <p style="margin-top:10px">Mit Kabel schaltet das Display das WLAN ab, ohne Kabel geht es von selbst wieder ins WLAN. Feste IP-Adressen lassen sich für Kabel und WLAN einstellen.</p>
+      <p style="margin-top:10px"><b>Wichtig:</b> Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht.</p></div>
+    </div>
+    <p class="note">Eingebaut sind schon ein Mikrofon und ein Lautsprecher. Das Display nutzt sie zum Gegensprechen mit der Loxone Intercom, für den Gong beim Klingeln und für den Ton der UniFi-Kameras.</p>
   </div>
 </section>
 
@@ -687,17 +708,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </section>
 
 <!-- Fragen -->
-<section id="geplant">
-  <div class="wrap">
-    <p class="kicker">Geplant</p>
-    <h2>Was als Nächstes kommt.</h2>
-    <p class="sub">Das Display wird weiterentwickelt. Neue Funktionen kommen per Update über WLAN, ohne neu aufzuspielen.</p>
-    <div class="price">
-      <div class="card"><h3>Netzwerkkabel mit PoE</h3><p>Statt über WLAN soll das Display auch per Netzwerkkabel ins Netz gehen können: mit einem PoE-zu-USB-Ethernet-Adapter. Das Kabel bringt dann Netzwerk und Strom zugleich. <b>Noch nicht verfügbar</b>, wir sagen hier Bescheid, sobald es so weit ist.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="fragen">
   <div class="wrap">
     <p class="kicker">Fragen</p>
@@ -711,6 +721,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <details><summary>Bleiben meine Einstellungen bei einem Update erhalten?</summary><p>Ja. Updates über Menü › Updates behalten Einstellungen, Lizenz und Grundriss. Geht beim Update etwas schief, läuft die alte Version einfach weiter.</p></details>
     <details><summary>Was passiert nach den 10 Tagen?</summary><p>Das Display zeigt dann nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Nach der Freischaltung geht es mit allen Einstellungen weiter. Den Speicher zu löschen startet keine neue Demo.</p></details>
     <details><summary>Wie finde ich das Display in meinem Router?</summary><p>Es heißt dort „MiKaLoxDisplay10-“ plus seine WLAN-MAC-Adresse, zum Beispiel „MiKaLoxDisplay10-a1b2c3d4e5f6“. So lassen sich auch mehrere Displays auseinanderhalten. Am Display steht der Name unter Menü › WLAN › Name im Netzwerk.</p></details>
+    <details><summary>Geht das Display auch per Netzwerkkabel?</summary><p>Ja, mit einem PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ (getestet: InLine Power PoE-Adapter, 10 W, 100 Mbit). Netzwerk und Strom kommen dann über ein Kabel, der Switch muss dafür PoE liefern. Mit Kabel ist das WLAN aus, ohne Kabel geht es von selbst wieder an. In der Einrichtung zeigt das Display „Per Kabel verbunden“, dann wird kein WLAN gebraucht. Feste IP-Adressen stellen Sie unter „IP-Einstellungen“ ein.</p></details>
     <details><summary>Ist das ein Produkt von Loxone?</summary><p>Nein. Mika-Lox Display 10 ist ein privat entwickeltes Projekt und steht in keiner Verbindung zu Loxone oder Elecrow. Es gibt keinen offiziellen Loxone-Support dafür.</p></details>
     <details><summary>Stürzt das Display ab, was dann?</summary><p>Nach dem Neustart zeigt es einen Crash-Report. Mit „Report senden“ geht er an den Entwickler, mit „Verwerfen“ wird er gelöscht. Passwörter und Schlüssel stehen nicht darin.</p></details>
   </div>

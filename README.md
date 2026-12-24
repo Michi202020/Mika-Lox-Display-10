@@ -30,8 +30,7 @@
 10. [Updates](#updates)
 11. [Crash-Report](#crash-report)
 12. [Hilfe bei Problemen](#hilfe-bei-problemen)
-13. [Geplant](#geplant)
-14. [Privates Projekt](#privates-projekt)
+13. [Privates Projekt](#privates-projekt)
 
 ---
 
@@ -47,7 +46,9 @@
 - **Kameras:** Kameras einer UniFi-Protect-Anlage.
 - **Grundriss:** eigenes Bild je Etage mit den Loxone-Bausteinen darauf, Editor als Webseite im Display.
 - **Zigbee:** mit dem Funkmodul ESP32-H2 wird das Display zur Zigbee-Zentrale und verbindet Zigbee-Geräte mit Loxone.
-- **Updates über WLAN**, **Deutsch und Englisch**, Lizenz mit **10 Tagen Demo**.
+- **Netzwerk per WLAN oder Kabel:** mit einem PoE-Adapter an USB kommen Netzwerk und Strom über ein Kabel.
+- **Mikrofon und Lautsprecher eingebaut:** für das Gegensprechen mit der Loxone Intercom, den Gong und den Ton der UniFi-Kameras.
+- **Updates über das Netz**, **Deutsch und Englisch**, Lizenz mit **10 Tagen Demo**.
 
 | | | |
 |---|---|---|
@@ -65,8 +66,19 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 - Ein **USB-Datenkabel** (ein reines Ladekabel funktioniert nicht).
 - Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**.
 - Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“. **Wichtig:** Geben Sie diesem Benutzer in Loxone Config unter Benutzerrechte das Recht **FTP**. Damit lädt das Display die Icons (Symbole) vom Miniserver. Ohne FTP-Recht fehlen die Symbole.
-- Im Betrieb ein **Netzteil mit 5 V und 2 A**. Das Display braucht bis zu 10 W.
+- Im Betrieb ein **Netzteil mit 5 V und 2 A** (das Display braucht bis zu 10 W), oder Strom über PoE (siehe unten).
 - Nur für Zigbee: das Elecrow **Wireless Module (ESP32-H2)**.
+- Nur für Netzwerkkabel: ein **PoE-Adapter von USB-C auf RJ45** und ein Switch mit PoE.
+
+### Netzwerkkabel mit PoE
+
+Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** des Displays. Getestet ist der **InLine Power PoE-Adapter** (USB-C auf RJ45, 10 W, 100 Mbit). Er holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
+
+- Mit Kabel schaltet das Display das WLAN ab. Ohne Kabel geht es von selbst wieder ins WLAN.
+- In der Einrichtung zeigt Schritt 2 dann „Per Kabel verbunden“ mit der IP-Adresse. WLAN wird nicht gebraucht, einfach **Weiter**.
+- Feste IP-Adressen für Kabel und WLAN stellen Sie unter **IP-Einstellungen** ein.
+
+> **Wichtig:** Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht.
 
 ---
 
@@ -110,7 +122,7 @@ Nach dem ersten Start führt ein Assistent in 9 Schritten durch die Einrichtung.
 | Schritt | Was passiert |
 |---|---|
 | 1. Sprache | Englisch ist Standard. Ein Tipp auf „Deutsch“ stellt sofort um. |
-| 2. WLAN | Netz wählen und Passwort eingeben. Das Display muss im selben Netz sein wie der Miniserver. |
+| 2. WLAN | Netz wählen und Passwort eingeben. Das Display muss im selben Netz sein wie der Miniserver. Steckt ein Netzwerkkabel (PoE-Adapter), steht hier „Per Kabel verbunden“, dann einfach **Weiter**. |
 | 3. Miniserver | Das Display sucht den Miniserver im Netz selbst. Wird er nicht gefunden: „Manuell eingeben“. |
 | 4. Anmelden | Mit dem Loxone-Benutzer anmelden und dem Display einen Namen geben (zum Beispiel „Wohnzimmer“). |
 | 5. Uhrzeit | Die Uhrzeit kommt vom Miniserver, Internet ist dafür nicht nötig. |
@@ -318,12 +330,6 @@ Display und Miniserver müssen im selben Netz sein. Sonst „Manuell eingeben“
 
 **Die Icons fehlen**
 Unter **Menü › Einrichtung öffnen** Schritt 8 erneut ausführen. Dafür muss FTP am Miniserver erreichbar sein (Port 21, gleiche Zugangsdaten).
-
----
-
-## Geplant
-
-- **Netzwerkkabel mit PoE:** Statt über WLAN soll das Display auch per Netzwerkkabel ins Netz gehen können, mit einem PoE-zu-USB-Ethernet-Adapter. Das Kabel bringt dann Netzwerk und Strom zugleich. Noch nicht verfügbar; neue Funktionen kommen per Update über WLAN.
 
 ---
 
