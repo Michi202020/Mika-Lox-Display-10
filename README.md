@@ -72,9 +72,11 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 
 ### Netzwerkkabel mit PoE
 
-Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** des Displays. Getestet ist der **InLine Power PoE-Adapter** (USB-C auf RJ45, 10 W, 100 Mbit). Er holt den Strom aus dem Netzwerkkabel (von einem PoE-Switch oder PoE-Injektor) und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
+Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** auf der Rückseite des Displays. Unterstützt wird nur dieser getestete Adapter: **InLine® USB-C zu RJ45 PoE-Adapter, mit Überspannungsschutz**, Artikelnummer **33380J** (EAN 4043718341030, 10 W, 10/100 Mbit, PoE nach 802.3af, Hersteller INTOS Electronic AG). [Beim Hersteller ansehen](https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz) · [Bei Google suchen](https://www.google.com/search?q=InLine+33380J). Andere Adapter werden nicht unterstützt. Er holt den Strom aus dem Netzwerkkabel (von einem PoE-Switch oder PoE-Injektor) und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
 
-- Mit Kabel schaltet das Display das WLAN ab. Ohne Kabel geht es von selbst wieder ins WLAN.
+- Einstecken genügt, auch im laufenden Betrieb. Kein Neustart, keine Einstellung: Der Router vergibt die Adresse, sie steht unter **Menü › Netzwerk**.
+- Mit Kabel ist das WLAN immer aus. Wird das Kabel abgezogen, geht das Display nach einigen Sekunden von selbst wieder ins gespeicherte WLAN.
+- Updates, Lizenz, Crash-Report, Grundriss-Editor und die Einrichtung funktionieren auch nur mit Kabel.
 - In der Einrichtung zeigt Schritt 2 dann „Per Kabel verbunden“ mit der IP-Adresse. WLAN wird nicht gebraucht, einfach **Weiter**.
 - Feste IP-Adressen für Kabel und WLAN stellen Sie unter **Menü › Netzwerk › IP-Einstellungen** ein, oder gleich in der Einrichtung mit dem Knopf **IP-Einstellungen**.
 
@@ -82,7 +84,9 @@ Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein Po
 |---|---|
 | ![Einrichtung per Kabel](docs/img/setup-2-wlan.png) | ![IP-Einstellungen](docs/img/ip-einstellungen.png) |
 
-> **Wichtig:** Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht.
+> **Wichtig:** Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht. Die Buchse „UART0“ ist nur zum Aufspielen da.
+>
+> **Strom ist knapp:** PoE nach 802.3af liefert über den Adapter bis 10 W, das Display braucht bei voller Helligkeit 8 bis 10 W.
 
 ---
 
@@ -105,7 +109,7 @@ Das geht direkt im Browser über die [Installer-Seite](https://michi202020.githu
 5. Warten, bis der Vorgang fertig ist (etwa 2 bis 3 Minuten). Das Kabel in dieser Zeit nicht abziehen und den Browser nicht schließen.
 6. Das Display startet danach neu und zeigt die Sprachauswahl. Falls nicht: kurz vom Strom trennen und wieder anschließen.
 
-> **Wichtig:** Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN, Anmeldung am Miniserver und eine schon eingegebene Lizenz verloren. Neue Versionen installieren Sie später am Display unter **Menü › Updates**, dort bleibt alles erhalten.
+> **Wichtig:** Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN und IP-Einstellungen, Anmeldung am Miniserver und eine schon eingegebene Lizenz verloren. Neue Versionen installieren Sie später am Display unter **Menü › Updates**, dort bleibt alles erhalten.
 
 ### Alternative: von Hand aufspielen
 
@@ -115,7 +119,7 @@ Wer lieber ein eigenes Werkzeug nimmt (zum Beispiel esptool oder das Flash Downl
 esptool --chip esp32p4 write-flash 0x0 Mika-Lox-Display-10-komplett.bin
 ```
 
-Die Datei `Mika-Lox-Display-10.bin` ist nur für Updates über WLAN gedacht und nicht zum Aufspielen per USB.
+Die Datei `Mika-Lox-Display-10.bin` ist nur für Updates über das Netz (WLAN oder Kabel) gedacht und nicht zum Aufspielen per USB.
 
 ---
 
@@ -155,14 +159,13 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
   - *Funktionen:* UniFi Kameras, Intercom (Klingelton und Lautstärken, wenn eine Intercom da ist), Zigbee, Grundriss-Editor.
   - *Anzeige:* Startseite (Loxone-Stil oder Grundriss), Sprache, Helligkeit, Bildschirmschoner.
   - *System:* Netzwerk (Kabel und WLAN, IP-Einstellungen), Miniserver, Lizenz, Updates, Über das Gerät, Crash-Report, Einrichtung öffnen und Neustart.
-- **Bildschirmschoner:** Nach einer einstellbaren Zeit ohne Berührung zeigt das Display die Uhrzeit, wird abgedunkelt oder schaltet den Bildschirm aus. Die Uhrzeit springt jede Minute an eine andere Stelle. Dazu eine Nachtzeit je Wochentag: Dann startet der Bildschirmschoner schon nach 30 Sekunden. Das erste Antippen weckt nur, es bedient noch nichts.
-- **Touch testen** (unter Über das Gerät): zeigt jede Berührung als Punkt, grün erkannt, rot nicht erkannt.
+- **Bildschirmschoner** (Menü › Anzeige): Nach 1 bis 60 Minuten ohne Berührung zeigt das Display eine große Uhr mit Datum, wird abgedunkelt oder schaltet den Bildschirm aus. Die Uhr springt jede Minute an eine andere Stelle, damit kein Bild stehen bleibt. Dazu eine **Nachtzeit** je Wochentag (zum Beispiel Freitag 23:00 bis 08:00 = Freitagnacht bis Samstagmorgen): Dann startet der Schoner schon nach 30 Sekunden. Das erste Antippen weckt nur, es bedient noch nichts. Klingelt es an der Intercom, wacht das Display von selbst auf.
 - **Keine Verbindung:** Fehlen WLAN und Kabel, steht oben „Keine Netzwerkverbindung (WLAN oder Kabel)“.
 
 | | |
 |---|---|
 | ![Menü oben](docs/img/unifi-1-menue.png) | ![Menü System](docs/img/menue.png) |
-| ![Bildschirmschoner](docs/img/bildschirmschoner.png) | ![Touch testen](docs/img/touch-testen.png) |
+| ![Bildschirmschoner](docs/img/bildschirmschoner.png) | ![Nachtzeit je Wochentag](docs/img/bildschirmschoner-tage.png) |
 
 ### Einige Bausteine im Detail
 
@@ -208,7 +211,7 @@ Mit einer UniFi-Konsole mit **UniFi Protect** im selben Netz zeigt das Display a
 
 ## Zigbee (mit Zusatzmodul)
 
-Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Display selbst zur Zigbee-Zentrale. Es erkennt rund 4800 Geräte vieler Hersteller und verbindet jeden Wert mit einem Loxone-Baustein.
+Mit dem Elecrow **Wireless Module (ESP32-H2)** im Modul-Steckplatz wird das Display selbst zur Zigbee-Zentrale. Es erkennt rund 4.770 Geräte vieler Hersteller (Gerätedatenbank von Zigbee2MQTT) und verbindet jeden Wert mit einem Loxone-Baustein.
 
 | | | |
 |---|---|---|
@@ -246,6 +249,8 @@ Die Thread-Werksfirmware wird dabei ersetzt, das Display braucht sie nicht. Das 
 
 Gut zu wissen: Werte außerhalb von min/max des Loxone-Eingangs werden nicht gesendet (Voreinstellung 0 bis 100, für 230 V oder Minusgrade anpassen). Batteriegeräte schlafen meist, Änderungen kommen dort erst beim Aufwachen an. Verbindungen und Namen bleiben bei Updates erhalten.
 
+Ehrlich gesagt: Etwa 78 % aller Werte der Gerätedatenbank wertet das Display aus, darunter die üblichen. Es fehlen vor allem Lampeneffekte und Sonderfunktionen. Einstellungen nach Zigbee-Standard (zum Beispiel „Nach Stromausfall“ bei manchen Steckdosen) werden angezeigt, aber nicht geändert. Reine Verstärker, Green-Power-Schalter und sehr alte Geräte zeigen keine oder nur Rohwerte.
+
 ---
 
 ## Grundriss
@@ -257,7 +262,7 @@ Der Grundriss ist eine zweite Ansicht neben der Loxone-Oberfläche: je Etage ein
 | ![Erdgeschoss](docs/img/grundriss-eg.jpg) | ![Obergeschoss](docs/img/grundriss-og.jpg) |
 | ![Heizung](docs/img/grundriss-heizung.jpg) | ![Bedienung im Plan](docs/img/grundriss-details.jpg) |
 
-Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten, wenn das Licht an ist, Rohre zeigen mit wandernden Punkten, wo Wasser fließt.
+Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten, wenn das Licht an ist, in den Leitungen wandert der Fluss, solange das Wasser fließt.
 
 **Am Display**
 - **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
@@ -266,20 +271,29 @@ Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten,
 - Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
 
 **Editor im Browser**
-1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen. Die IP steht unter **Menü › Netzwerk** und auf der leeren Grundriss-Seite.
-2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern).
+1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen, oder unter **Menü › Grundriss-Editor** den QR-Code mit dem Handy scannen. Die IP steht auch unter **Menü › Netzwerk**.
+2. **+ Etage** anlegen und mit **Bild ändern** ein Bild hochladen (JPG, PNG, SVG oder WebP; ein PDF bitte vorher als Bild speichern). **Füllen** oder **Ganz zeigen**, Ausschnitt mit Zoom, auf Wunsch **Dunkel (für Nacht)** oder **Abgeblendet**.
 3. Bausteine von links auf den Plan ziehen. Rechts stellen Sie Symbol, Beschriftung, Wert, Regeln und Verhalten beim Tippen ein.
 4. **Auf Display speichern**. Erst dann sieht das Display die Änderung.
 
 ![Grundriss-Editor](docs/img/grundriss-editor.jpg)
 
-Für Heizung und Technik gibt es fertige Symbole (Pumpe, Mischer, Ventile, Speicher, Wärmepumpe, Heizkörper, Fußbodenheizung und mehr).
+**Elementarten:** Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an ist), Leitung, Text oder Wert, Balken (auch mit Farbverlauf), Flamme.
 
-Elementarten: Symbol, Bild nach Wert, Raumfläche (leuchtet, wenn das Licht an ist), Leitung (Fluss in Pumpenrichtung), Text oder Wert, Balken. Mit **Regeln** färben Sie Elemente nach Wert ein oder lassen sie blinken, zum Beispiel „Temperatur unter 18° blau“. Die **Simulation** zeigt alles mit ausgedachten Werten, ohne Loxone zu schalten. **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter.
+- **Leitungen:** Der Fluss wandert in Zeichenrichtung, solange der Baustein an ist (zum Beispiel die Pumpe). Fluss als Punkte oder Striche, Tempo 1 bis 5 oder nach Wert (zum Beispiel Pumpendrehzahl). „Flussrichtung umkehren“ dreht ihn um.
+- **Symbole:** über 30 für Heizung und Technik (Pumpe, Mischer, Ventile, Rückschlagventil, Speicher, Kessel, Wärmepumpe, Heizkörper, Fußbodenheizung, Solar und mehr), dazu 388 genormte Symbole nach ISO 10628-2, DIN 2429 und DIN 1946 (Lüftung), mit Suche auf Deutsch und Englisch. Eigene Symbole als SVG. Drehen in 90°-Schritten, Spiegeln, Linienstärke.
+- **Speicher:** füllen sich farbig nach Ladezustand oder nach den Fühlern oben und unten.
+- **Farbeimer:** füllt Flächen im Symbol, fest, wie das Symbol (an/aus) oder als Speicherfüllung, auf Wunsch nur sichtbar, wenn an.
+- **Flamme:** für den Brenner, Farbe für Gas, Öl oder Holz, flackert, Länge auf Wunsch nach Brennerleistung.
+- **Regeln:** färben Elemente nach Wert ein, wechseln das Bild, lassen sie blinken oder blenden sie aus, zum Beispiel „Temperatur unter 18° blau“. Dazu „Nur sichtbar wenn“.
+- **Zeichnen:** Zoom mit dem Mausrad, Einrasten an Leitungen und Symbolen mit Hilfslinien, ein Symbol auf eine Leitung gesetzt trennt sie dort auf, Beschriftung und Wert lassen sich frei verschieben.
+- **Simulation:** zeigt alles mit ausgedachten Werten, ohne Loxone zu schalten.
+- **Vorführseite:** Eine Etage als Vorführseite markieren. Dann laufen dort alle Elemente ohne Baustein am Display mit festen Vorführwerten, gut zum Vorzeigen ohne echte Anlage.
+- **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter, **Sicherung laden** spielt sie wieder ein, auch auf ein anderes Display.
 
-Grenzen: bis 10 Etagen, je Etage bis 96 Elemente. Freier Speicher für Bilder etwa 0,7 MB, ein Etagenbild braucht meist 60 bis 120 KB. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
+Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Freier Speicher für Bilder etwa 0,7 MB (der Editor zeigt, wie viel noch frei ist), ein Etagenbild braucht meist 60 bis 120 KB. Viel Bewegung kostet Rechenzeit, das Display bleibt aber bedienbar. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
 
-**Vorführung in Bewegung:** „Heizkreis mit Mischer“ und „Warmwasser mit Speicher“.
+**Vorführung in Bewegung:** eine Heizung mit Gaskessel und Mischer und ein Warmwasserspeicher mit Zirkulation.
 
 ![Vorführung: Heizung und Warmwasser im Grundriss](docs/img/grundriss-vorfuehrung.gif)
 
@@ -292,13 +306,13 @@ Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist
 ![Lizenz](docs/img/lizenz.png)
 
 1. In der Einrichtung (Schritt 6) **10 Tage testen** antippen. Die Restzeit steht unten in der Leiste. Ein Tipp darauf öffnet die Lizenzseite, sie liegt auch unter **Menü › Lizenz**.
-2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben WLAN sein). **Kopieren und bezahlen** öffnet PayPal. Dort die Gerätenummer nur noch in das Feld „Gerätenummer“ einfügen.
+2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben Netz sein wie das Display). **Kopieren und bezahlen** öffnet PayPal. Dort die Gerätenummer nur noch in das Feld „Gerätenummer“ einfügen.
 3. Die Lizenz kommt per **E-Mail**, automatisch und spätestens nach 3 Stunden. **Bitte auch im Spam-Ordner nachsehen**, manche Anbieter wie web.de sortieren die Mail dort ein. Den Link „Jetzt freischalten“ im WLAN zuhause öffnen, fertig. Oder die Lizenzseite öffnen, den Text der Mail einfügen und **Freischalten** tippen. Der ganze Mailtext darf hinein.
 4. Danach ist das Display dauerhaft freigeschaltet. Die Lizenz gilt nur für dieses eine Gerät und übersteht Neustarts und Updates.
 
 > **Bitte die Lizenz-Mail aufheben.** Wird der Speicher des Displays komplett gelöscht (zum Beispiel durch neues Aufspielen per USB), fügen Sie dieselbe Lizenz einfach noch einmal ein.
 
-Nach Ablauf der Demo zeigt das Display nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Ihre Einstellungen bleiben erhalten. Den Speicher zu löschen startet keine neue Demo.
+Nach Ablauf der Demo zeigt das Display nur noch „Display freischalten“ mit QR-Code und „WLAN wechseln“. Bedienung, Zigbee-Brücke zu Loxone und Grundriss-Editor ruhen dann, Ihre Einstellungen bleiben erhalten. Den Speicher zu löschen startet keine neue Demo.
 
 ---
 
@@ -311,7 +325,7 @@ Nach Ablauf der Demo zeigt das Display nur noch „Display freischalten“ mit Q
 3. **Installieren** lädt die neue Version und startet das Display neu. Das dauert ein bis zwei Minuten. Einstellungen, Lizenz und Grundriss bleiben erhalten.
 4. Gibt es nichts Neues, heißt der Knopf **Jetzt suchen**.
 
-Von allein wird nie etwas installiert. Geht etwas schief (WLAN weg, Datei beschädigt), läuft die alte Version einfach weiter. Startet eine neue Version nicht richtig, kommt die alte von selbst zurück. Bitte in den ersten 30 Sekunden nach dem Neustart den Strom nicht trennen.
+Von allein wird nie etwas installiert. Geht etwas schief (Netz weg, Datei beschädigt), läuft die alte Version einfach weiter. Startet eine neue Version nicht richtig, kommt die alte von selbst zurück. Bitte in den ersten 30 Sekunden nach dem Neustart den Strom nicht trennen.
 
 ---
 
