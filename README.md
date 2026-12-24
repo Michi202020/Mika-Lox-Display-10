@@ -54,7 +54,7 @@
 |---|---|---|
 | ![Räume](docs/img/raeume.png) | ![Licht](docs/img/licht.png) | ![Raumklima](docs/img/raumklima.png) |
 | ![Energiefluss](docs/img/energiefluss.png) | ![Musik](docs/img/musik.png) | ![Grundriss](docs/img/grundriss-eg.jpg) |
-| ![UniFi Kameras](docs/img/unifi-4-uebersicht.jpg) | ![Zigbee-Netz](docs/img/zigbee-karte.png) | ![Heizungsschema](docs/img/grundriss-heizung.jpg) |
+| ![UniFi Kameras](docs/img/unifi-4-uebersicht.jpg) | ![Zigbee-Netz](docs/img/zigbee-karte.png) | ![Heizungsschema](docs/img/grundriss-vorf-heizung.jpg) |
 
 Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. Mehr Bilder auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#galerie).
 
@@ -260,7 +260,8 @@ Der Grundriss ist eine zweite Ansicht neben der Loxone-Oberfläche: je Etage ein
 | | |
 |---|---|
 | ![Erdgeschoss](docs/img/grundriss-eg.jpg) | ![Obergeschoss](docs/img/grundriss-og.jpg) |
-| ![Heizung](docs/img/grundriss-heizung.jpg) | ![Bedienung im Plan](docs/img/grundriss-details.jpg) |
+| ![Vorführung Heizung](docs/img/grundriss-vorf-heizung.jpg) | ![Vorführung Warmwasser](docs/img/grundriss-vorf-warmwasser.jpg) |
+| ![Bedienung im Plan](docs/img/grundriss-details.jpg) | |
 
 Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten, wenn das Licht an ist, in den Leitungen wandert der Fluss, solange das Wasser fließt.
 
@@ -268,7 +269,7 @@ Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten,
 - **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
 - **Details** (oben rechts) oder **lange drücken** öffnet die Detailseite als Fenster über dem Grundriss.
 - **Alles aus** schaltet alle Lichter der gezeigten Etage aus.
-- Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Startseite** kann der Grundriss die Startseite werden.
+- Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Anzeige › Startseite** kann der Grundriss die Startseite werden.
 
 **Editor im Browser**
 1. Am PC oder Tablet im selben Netz `http://<IP des Displays>/plan` öffnen, oder unter **Menü › Grundriss-Editor** den QR-Code mit dem Handy scannen. Die IP steht auch unter **Menü › Netzwerk**.

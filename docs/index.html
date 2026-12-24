@@ -513,7 +513,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <button class="on" data-i="0">Erdgeschoss</button>
         <button data-i="1">Obergeschoss</button>
         <button data-i="2">Heizung</button>
-        <button data-i="3">Bedienung im Plan</button>
+        <button data-i="3">Warmwasser</button>
+        <button data-i="4">Bedienung im Plan</button>
       </div>
       <div class="device big"><img id="pimg" src="img/grundriss-eg.jpg" alt="Grundriss am Display"></div>
       <p class="pcap" id="pcap">Erdgeschoss: Im Wohnzimmer brennt Licht, der Raum leuchtet. Symbole für Licht, Rollläden, Terrassentür, Steckdose, Bewegungsmelder und Lüftung, dazu die Raumtemperaturen.</p>
@@ -600,10 +601,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-5-verbunden.png" alt=""><figcaption>Zigbee: mit Loxone verbunden</figcaption></figure>
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-eg.jpg" alt=""><figcaption>Grundriss: Erdgeschoss</figcaption></figure>
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-og.jpg" alt=""><figcaption>Grundriss: Obergeschoss</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-heizung.jpg" alt=""><figcaption>Grundriss: Heizung mit Wärmepumpe</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-heizung.jpg" alt=""><figcaption>Grundriss: Vorführung Heizung</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-warmwasser.jpg" alt=""><figcaption>Grundriss: Vorführung Warmwasser</figcaption></figure>
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-details.jpg" alt=""><figcaption>Grundriss: Licht direkt im Plan bedienen</figcaption></figure>
       <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor.jpg" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor-heizung.jpg" alt=""><figcaption>Editor: Heizungsschema</figcaption></figure>
+      
       <figure data-k="system"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN oder Kabel</figcaption></figure>
       <figure data-k="system"><img loading="lazy" src="img/netzwerk.png" alt=""><figcaption>Menü › Netzwerk: per Kabel verbunden</figcaption></figure>
@@ -757,7 +759,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 
 const P=[['img/grundriss-eg.jpg','Erdgeschoss: Im Wohnzimmer brennt Licht, der Raum leuchtet. Symbole für Licht, Rollläden, Terrassentür, Steckdose, Bewegungsmelder und Lüftung, dazu die Raumtemperaturen.'],
 ['img/grundriss-og.jpg','Obergeschoss: Schlafzimmer mit Temperatur und Luftfeuchte, Licht in Kinderzimmer, Bad und Treppe, Klimagerät im Gästezimmer.'],
-['img/grundriss-heizung.jpg','Heizung: Wärmepumpe, Pufferspeicher mit drei Temperaturen, Fußbodenheizung, Heizkörper und Warmwasser. Der Fluss in den Rohren wandert, solange die Pumpe läuft.'],
+['img/grundriss-vorf-heizung.jpg','Vorführung Heizung: Gaskessel mit Flamme, Mischer, Heizkreispumpe, zwei Heizkörper, Rücklauf mit Rückschlagventil und Ausdehnungsgefäß. Der Fluss in den Rohren wandert, solange die Pumpe läuft.'],
+['img/grundriss-vorf-warmwasser.jpg','Vorführung Warmwasser: Speicher mit Wendel, die Farbe zeigt die Temperatur oben und unten. Ladepumpe, Zapfstellen in Küche und Bad, Zirkulation und Kaltwasser mit Rückschlagventil.'],
 ['img/grundriss-details.jpg','Symbol antippen: Die Bedienung öffnet sich direkt über dem Plan, hier die Lichtsteuerung des Wohnzimmers mit ihren Stimmungen.']];
 document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));
