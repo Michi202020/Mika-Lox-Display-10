@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://michi202020.github.io/Mika-Lox-Display-10/en/">
-    <img src="docs/img/uebersicht.jpg" alt="Mika-Lox Display 10: the display with Zigbee module and PoE adapter to plug in; microphone, speakers and Wi-Fi built in" width="100%">
+    <img src="docs/img/en/uebersicht.jpg" alt="Mika-Lox Display 10: the display with Zigbee module and PoE adapter to plug in; microphone, speakers and Wi-Fi built in" width="100%">
   </a>
 </p>
 
@@ -16,7 +16,7 @@
   <a href="https://michi202020.github.io/Mika-Lox-Display-10/en/#installieren"><b>⚡ Install straight from your browser</b></a>
 </p>
 
-The labels in the drawing above are German: Zigbee-Modul = Zigbee module, PoE-Adapter = PoE adapter, Mikrofon/Lautsprecher eingebaut = microphone/speakers built in. The screenshots in this guide show the German interface; the display also runs in English (English is the default in setup). Menu names below are given as they appear in English on the display.
+The screenshots in this guide show the English interface; the display also runs in German (you pick the language in the first setup step). Menu names below are given as they appear in English on the display.
 
 ---
 
@@ -56,9 +56,9 @@ The labels in the drawing above are German: Zigbee-Modul = Zigbee module, PoE-Ad
 
 | | | |
 |---|---|---|
-| ![Rooms](docs/img/raeume.png) | ![Lighting](docs/img/licht.png) | ![Room climate](docs/img/raumklima.png) |
-| ![Energy flow](docs/img/energiefluss.png) | ![Music](docs/img/musik.png) | ![Floor plan](docs/img/grundriss-eg.jpg) |
-| ![UniFi cameras](docs/img/unifi-4-uebersicht.jpg) | ![Zigbee network](docs/img/zigbee-karte.png) | ![Heating diagram](docs/img/grundriss-vorf-heizung.jpg) |
+| ![Rooms](docs/img/en/raeume.png) | ![Lighting](docs/img/en/licht.png) | ![Room climate](docs/img/en/raumklima.png) |
+| ![Energy flow](docs/img/en/energiefluss.png) | ![Music](docs/img/en/musik.png) | ![Floor plan](docs/img/en/grundriss-eg.jpg) |
+| ![UniFi cameras](docs/img/en/unifi-4-uebersicht.jpg) | ![Zigbee network](docs/img/en/zigbee-karte.png) | ![Heating diagram](docs/img/en/grundriss-vorf-heizung.jpg) |
 
 All pictures come from the firmware itself, with a made-up model house. More pictures on the [website](https://michi202020.github.io/Mika-Lox-Display-10/en/#galerie).
 
@@ -86,7 +86,7 @@ Instead of Wi-Fi, the display can also connect by network cable. For this, a PoE
 
 | | |
 |---|---|
-| ![Setup by cable](docs/img/setup-2-wlan.png) | ![IP settings](docs/img/ip-einstellungen.png) |
+| ![Setup by cable](docs/img/en/setup-2-wlan.png) | ![IP settings](docs/img/en/ip-einstellungen.png) |
 
 > **Important:** the "USB 2.0" socket does not supply power itself. A simple USB network adapter without PoE therefore does not work there. The "UART0" socket is only for installing the firmware.
 >
@@ -145,8 +145,8 @@ After the first start, a wizard guides you through setup in 9 steps.
 
 | | |
 |---|---|
-| ![Language](docs/img/setup-1-sprache-en.png) | ![Wi-Fi](docs/img/setup-2-wlan.png) |
-| ![Miniserver](docs/img/setup-3-miniserver.png) | ![Done](docs/img/setup-9-fertig.png) |
+| ![Language](docs/img/setup-1-sprache-en.png) | ![Wi-Fi](docs/img/en/setup-2-wlan.png) |
+| ![Miniserver](docs/img/en/setup-3-miniserver.png) | ![Done](docs/img/en/setup-9-fertig.png) |
 
 **Finding it on the network:** in the router, the display is called "MiKaLoxDisplay10-" plus its Wi-Fi MAC address (12 characters, e.g. `MiKaLoxDisplay10-a1b2c3d4e5f6`). This also lets you tell several displays apart. On the display, the name is under **Menu › Network › Network name**, together with the IP address.
 
@@ -168,8 +168,8 @@ You can go through the whole setup again later under **Menu › Open setup**. If
 
 | | |
 |---|---|
-| ![Menu top](docs/img/unifi-1-menue.png) | ![Menu system](docs/img/menue.png) |
-| ![Screensaver](docs/img/bildschirmschoner.png) | ![Night time per weekday](docs/img/bildschirmschoner-tage.png) |
+| ![Menu top](docs/img/en/unifi-1-menue.png) | ![Menu system](docs/img/en/menue.png) |
+| ![Screensaver](docs/img/en/bildschirmschoner.png) | ![Night time per weekday](docs/img/en/bildschirmschoner-tage.png) |
 
 ### Some blocks in detail
 
@@ -183,7 +183,7 @@ You can go through the whole setup again later under **Menu › Open setup**. If
 
   | | |
   |---|---|
-  | ![Intercom: ringing](docs/img/intercom-klingel.jpg) | ![Intercom: call](docs/img/intercom-sprechen.jpg) |
+  | ![Intercom: ringing](docs/img/en/intercom-klingel.jpg) | ![Intercom: call](docs/img/en/intercom-sprechen.jpg) |
 - **Door controller camera:** outputs, bell times and settings. **Web page block:** shows the address; opening it isn't possible because the display has no browser.
 
 ---
@@ -194,7 +194,7 @@ With a UniFi console running **UniFi Protect** on the same network, the display 
 
 | | | | |
 |---|---|---|---|
-| ![Menu](docs/img/unifi-1-menue.png) | ![Console](docs/img/unifi-2-konsole.png) | ![API key](docs/img/unifi-3-schluessel.png) | ![Overview](docs/img/unifi-4-uebersicht.jpg) |
+| ![Menu](docs/img/en/unifi-1-menue.png) | ![Console](docs/img/en/unifi-2-konsole.png) | ![API key](docs/img/en/unifi-3-schluessel.png) | ![Overview](docs/img/en/unifi-4-uebersicht.jpg) |
 
 **Setup**
 1. Tap **Menu › UniFi cameras**. The display searches the network for the console. If it doesn't find it, enter the address under "Enter address manually".
@@ -209,7 +209,7 @@ With a UniFi console running **UniFi Protect** on the same network, the display 
 
 | | |
 |---|---|
-| ![Live image](docs/img/unifi-live.jpg) | ![Recordings](docs/img/unifi-aufnahmen.jpg) |
+| ![Live image](docs/img/en/unifi-live.jpg) | ![Recordings](docs/img/en/unifi-aufnahmen.jpg) |
 
 ---
 
@@ -219,10 +219,10 @@ With the Elecrow **Wireless Module (ESP32-H2)** in the module slot, the display 
 
 | | | |
 |---|---|---|
-| ![Module found](docs/img/zigbee-1-modul.png) | ![Search for devices](docs/img/zigbee-2-suchen.png) | ![Device list](docs/img/zigbee.png) |
-| ![Device](docs/img/zigbee-3-geraet.png) | ![Choose a block](docs/img/zigbee-4-baustein.png) | ![Connected](docs/img/zigbee-5-verbunden.png) |
+| ![Module found](docs/img/en/zigbee-1-modul.png) | ![Search for devices](docs/img/en/zigbee-2-suchen.png) | ![Device list](docs/img/en/zigbee.png) |
+| ![Device](docs/img/en/zigbee-3-geraet.png) | ![Choose a block](docs/img/en/zigbee-4-baustein.png) | ![Connected](docs/img/en/zigbee-5-verbunden.png) |
 
-![Zigbee network overview](docs/img/zigbee-karte.png)
+![Zigbee network overview](docs/img/en/zigbee-karte.png)
 
 **Once: set up the Zigbee module (from the browser)**
 
@@ -263,9 +263,9 @@ The floor plan is a second view next to the Loxone interface: one picture per fl
 
 | | |
 |---|---|
-| ![Ground floor](docs/img/grundriss-eg.jpg) | ![Upper floor](docs/img/grundriss-og.jpg) |
-| ![Heating demo](docs/img/grundriss-vorf-heizung.jpg) | ![Hot water demo](docs/img/grundriss-vorf-warmwasser.jpg) |
-| ![Controls in the plan](docs/img/grundriss-details.jpg) | |
+| ![Ground floor](docs/img/en/grundriss-eg.jpg) | ![Upper floor](docs/img/en/grundriss-og.jpg) |
+| ![Heating demo](docs/img/en/grundriss-vorf-heizung.jpg) | ![Hot water demo](docs/img/en/grundriss-vorf-warmwasser.jpg) |
+| ![Controls in the plan](docs/img/en/grundriss-details.jpg) | |
 
 The plans above are examples of a made-up model house. Rooms light up when the light is on, and the flow moves along the pipes while the water flows.
 
@@ -281,7 +281,7 @@ The plans above are examples of a made-up model house. Rooms light up when the l
 3. Drag blocks from the left onto the plan. On the right, you set symbol, label, value, rules and what happens on tap.
 4. **Save to display**. Only then does the display see the change.
 
-![Floor plan editor](docs/img/grundriss-editor.jpg)
+![Floor plan editor](docs/img/en/grundriss-editor.jpg)
 
 **Element types:** symbol, picture by value, room area (lights up when the light is on), pipe, text or value, bar (also with color gradient), flame.
 
@@ -300,7 +300,7 @@ Limits: up to 10 floors, up to 96 elements per floor, up to 10 rules per element
 
 **Demo in motion:** a heating system with gas boiler and mixing valve, and a hot water tank with circulation.
 
-![Demo: heating and hot water in the floor plan](docs/img/grundriss-vorfuehrung.gif)
+![Demo: heating and hot water in the floor plan](docs/img/en/grundriss-vorfuehrung.gif)
 
 ---
 
@@ -308,7 +308,7 @@ Limits: up to 10 floors, up to 96 elements per floor, up to 10 rules per element
 
 You can test the display **for 10 days with all features**. After that, a license is needed for further use: **€50 one-time per display**.
 
-![License](docs/img/lizenz.png)
+![License](docs/img/en/lizenz.png)
 
 1. In setup (step 6), tap **Try for 10 days**. The remaining time is shown in the bar at the bottom. A tap on it opens the license page; it is also under **Menu › License**.
 2. **Scan the QR code with your phone** (the phone must be on the same network as the display). The button below it copies the device number and opens PayPal. There, just paste the device number into the "device number" field.
@@ -323,7 +323,7 @@ When the trial has ended, the display only shows "Activate display" with a QR co
 
 ## Updates
 
-![Updates](docs/img/updates.png)
+![Updates](docs/img/en/updates.png)
 
 1. The display checks for a new version by itself every few days. If there is one, a **blue dot** appears on the menu and at "Updates".
 2. **Menu › Updates** shows the installed and the new version and what's new.
