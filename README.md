@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://michi202020.github.io/Mika-Lox-Display-10/">
-    <img src="docs/img/favoriten.png" alt="Mika-Lox Display 10: Favoriten" width="100%">
+    <img src="docs/img/uebersicht.jpg" alt="Mika-Lox Display 10: das Display mit Zigbee-Modul und PoE-Adapter zum Einstecken, Mikrofon, Lautsprecher und WLAN eingebaut" width="100%">
   </a>
 </p>
 
