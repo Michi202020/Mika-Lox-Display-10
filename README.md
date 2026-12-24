@@ -292,7 +292,7 @@ Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten,
 - **Vorführseite:** Eine Etage als Vorführseite markieren. Dann laufen dort alle Elemente ohne Baustein am Display mit festen Vorführwerten, gut zum Vorzeigen ohne echte Anlage.
 - **Sicherung speichern** lädt eine Datei mit Grundriss, Bildern und eigenen Symbolen herunter, **Sicherung laden** spielt sie wieder ein, auch auf ein anderes Display.
 
-Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Freier Speicher für Bilder etwa 0,7 MB (der Editor zeigt, wie viel noch frei ist), ein Etagenbild braucht meist 60 bis 120 KB. Viel Bewegung kostet Rechenzeit, das Display bleibt aber bedienbar. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
+Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Bilder und Symbole teilen sich 5,8 MB Speicher mit der Loxone-Struktur und den Icons. Wie viel frei bleibt, hängt von der Anlage ab, auf unserem Testgerät mit echter Anlage sind es 2,6 MB. Der Editor zeigt den freien Platz an. Jedes Etagenbild wird auf 848 × 488 Pixel verkleinert und als JPG gespeichert. Viel Bewegung kostet Rechenzeit, das Display bleibt aber bedienbar. Der Editor ist ohne Anmeldung im eigenen Netz erreichbar und kann nur den Grundriss ändern.
 
 **Vorführung in Bewegung:** eine Heizung mit Gaskessel und Mischer und ein Warmwasserspeicher mit Zirkulation.
 
