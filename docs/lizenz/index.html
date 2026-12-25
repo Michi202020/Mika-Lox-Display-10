@@ -1,36 +1,68 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Mika-Lox Display 10</title><style>
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin"><title>Mika-Lox Display 10</title><style>
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font:16px/1.45 system-ui,sans-serif}
 main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:26px;margin:4px 0 16px}
-.c{background:#191d19;border-radius:14px;padding:16px;margin-bottom:14px}.s{color:#b4b8b4;font-size:14px}
+.c{background:#191d19;border-radius:14px;padding:16px;margin-bottom:14px}.s{color:#b4b8b4;font-size:14px}.s a{color:#8cff73}
+.e{color:#ff8f8f;font-size:14px;min-height:20px;margin:6px 0 10px}.t{background:#5a3b00;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.p{font-size:28px;font-weight:700;margin:0 0 10px}.p small{font-size:14px;font-weight:400;color:#b4b8b4}
 #id{font:600 21px ui-monospace,monospace;user-select:all;margin:2px 0 12px}
-button{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:600 17px system-ui,sans-serif;background:#8cff73;color:#101010;cursor:pointer}
+input{width:100%;font:600 20px ui-monospace,monospace;padding:12px;border:1px solid #454a45;border-radius:10px;background:#101010;color:#fff;text-transform:uppercase;margin-top:4px}
+button{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:600 17px system-ui,sans-serif;background:#8cff73;color:#101010;cursor:pointer}button:disabled{opacity:.5}
 </style></head><body><main><h1 id="h"></h1><div class="c" id="box"></div></main><script>
 'use strict';
-/* Hier stellen Sie alles um, die Displays brauchen dafuer kein Update. */
-const PREIS='50.00';
+/* Hier stellen Sie alles um, die Displays brauchen dafuer kein Update.
+ * PADDLE.live leer = es wird weiter ueber PayPal bezahlt. PADDLE.test gilt nur mit ?test=1 (Testumgebung, kein echtes Geld).
+ * token = "client-side token", price = Preis-ID (pri_...). Beide duerfen oeffentlich sein, der API-Schluessel NIE hier hinein. */
+const PADDLE={live:{token:'',price:''},test:{token:'',price:''}};
+const PREIS_PADDLE='64',PREIS_PAYPAL='50';
 const ZAHLUNGSLINK='https://www.paypal.com/ncp/payment/L6ZBHQQRLAWSY';
-const HAENDLER_ID='';   /* gefuellt: aelterer PayPal-Link, der die Nummer selbst mitnimmt. Leer: Zahlungslink mit Kopieren */
 
 const DE=navigator.language.toLowerCase().startsWith('de'),T=(d,e)=>DE?d:e,$=i=>document.getElementById(i);
-const q=new URLSearchParams(location.search);
-const nr=((q.get('n')||'').toUpperCase().match(/^P4-[0-9A-F]{12}$/)||[''])[0];
-const ip=((q.get('ip')||'').match(/^\d{1,3}(\.\d{1,3}){3}$/)||[''])[0];
-const text=nr+(ip?'@'+ip:'');
+const q=new URLSearchParams(location.search),TEST=q.get('test')==='1',shop=TEST?PADDLE.test:PADDLE.live;
+/* "P4-AABBCC112233", auch klein, ohne P4 davor oder mit Leerzeichen und Doppelpunkten */
+const nummer=t=>{const m=t.toUpperCase().replace(/[\s:.\-\u2010-\u2015]/g,'').match(/^(?:P4)?([0-9A-F]{12})$/);return m?'P4-'+m[1]:''};
+const nr=nummer(q.get('n')||''),ip=((q.get('ip')||'').match(/^\d{1,3}(\.\d{1,3}){3}$/)||[''])[0];
 const add=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;$('box').append(e);return e};
 document.documentElement.lang=DE?'de':'en';$('h').textContent=T('Display freischalten','Activate display');
-if(!nr){add('div','',T('Bitte scannen Sie den QR-Code auf Ihrem Display.','Please scan the QR code on your display.'))}
-else if(HAENDLER_ID){
- const p=new URLSearchParams({cmd:'_xclick',business:HAENDLER_ID,item_name:'Mika-Lox Display 10 - Lizenz / License',item_number:nr,custom:text,amount:PREIS,currency_code:'EUR',no_shipping:'1'});
- add('div','',T('Weiter zu PayPal ...','Continue to PayPal ...'));location.replace('https://www.paypal.com/cgi-bin/webscr?'+p)}
-else{
+
+function paddleSeite(){
+ if(TEST)add('div','t','TEST: '+T('kein echtes Geld','no real money'));
+ const p=add('p','p',T(PREIS_PADDLE+' € ','€'+PREIS_PADDLE+' '));const kl=document.createElement('small');kl.textContent=T('einmalig, inkl. MwSt.','one-time, incl. VAT');p.append(kl);
+ const l=add('label','s',T('Gerätenummer (am Display unter Menü › Lizenz)','Device number (on the display under Menu › License)'));
+ const i=document.createElement('input');i.id='nr';i.value=nr;i.placeholder='P4-AABBCC112233';i.autocomplete='off';i.spellcheck=false;l.append(i);
+ const f=add('div','e','');f.setAttribute('role','alert');
+ const b=add('button','',T('Weiter zur Bezahlung','Continue to payment'));
+ add('p','s',T('Bezahlt wird über Paddle.com, zum Beispiel mit PayPal oder Karte. Paddle ist der Verkäufer, schickt die Rechnung und führt die Mehrwertsteuer ab. Auf Rechnung und Kontoauszug steht deshalb „Paddle“. Die Lizenz kommt danach automatisch per E-Mail.','You pay through Paddle.com, for example with PayPal or card. Paddle is the seller, sends the invoice and pays the VAT. That is why your invoice and bank statement say "Paddle". The license is then sent automatically by email.'));
+ const r=add('p','s','');const L='https://michi202020.github.io/'+(DE?'':'en/');
+ (DE?[['agb/','Nutzungsbedingungen'],['rueckgabe/','Rückgabe'],['datenschutz/','Datenschutz'],['impressum/','Impressum']]:[['terms/','Terms'],['refund/','Refund policy'],['privacy/','Privacy'],['legal-notice/','Legal notice']])
+  .forEach(([u,n],k)=>{if(k)r.append(' · ');const a=document.createElement('a');a.href=L+u;a.textContent=n;a.target='_blank';a.rel='noopener';r.append(a)});
+ let bereit=false;
+ const kaputt=()=>{f.textContent=T('Die Bezahlung lässt sich gerade nicht laden. Bitte die Seite neu laden oder später noch einmal versuchen.','Payment cannot be loaded right now. Please reload the page or try again later.');b.disabled=false};
+ b.onclick=()=>{const n=nummer(i.value);
+  if(!n){f.textContent=T('Bitte prüfen Sie die Nummer. Sie sieht so aus: P4-AABBCC112233','Please check the number. It looks like this: P4-AABBCC112233');i.focus();return}
+  f.textContent='';i.value=n;
+  if(!bereit)return kaputt();
+  Paddle.Checkout.open({items:[{priceId:shop.price,quantity:1}],customData:{geraet:n,ip:n===nr?ip:''},settings:{theme:'dark',locale:DE?'de':'en'}})};
+ const s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onerror=kaputt;
+ s.onload=()=>{try{if(TEST)Paddle.Environment.set('sandbox');
+  Paddle.Initialize({token:shop.token,eventCallback:e=>{if(e.name==='checkout.completed'){$('box').textContent='';
+   add('p','p',T('Vielen Dank!','Thank you!'));add('p','',T('Ihre Lizenz kommt in wenigen Minuten per E-Mail. Bitte auch im Spam-Ordner nachsehen.','Your license will arrive by email in a few minutes. Please also check your spam folder.'))}}});bereit=true}catch(e){kaputt()}};
+ document.head.append(s)}
+
+function paypalSeite(){
+ if(!nr){add('div','',T('Bitte scannen Sie den QR-Code auf Ihrem Display.','Please scan the QR code on your display.'));return}
+ const text=nr+(ip?'@'+ip:'');
  add('div','s',T('Gerätenummer','Device number'));add('div','',nr).id='id';
- const b=add('button','',T('Kopieren und bezahlen','Copy and pay')+' ('+parseInt(PREIS)+' €)');
+ const b=add('button','',T('Kopieren und bezahlen','Copy and pay')+' ('+PREIS_PAYPAL+' €)');
  add('p','s',T('Die Nummer ist dann kopiert. Bei PayPal nur noch in das Feld „Gerätenummer“ tippen und einfügen. Die Lizenz kommt per E-Mail.','The number is then copied. At PayPal just tap the field "Device number" and paste it. The license is sent by e-mail.'));
  b.onclick=async()=>{let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();t.setSelectionRange(0,99);try{document.execCommand('copy')}catch(e){}t.remove()}
   location.href=ZAHLUNGSLINK}}
+
+if(shop.token&&shop.price)paddleSeite();
+else if(TEST)add('div','','Testumgebung ist noch nicht eingetragen.');
+else paypalSeite();
 </script></body></html>
