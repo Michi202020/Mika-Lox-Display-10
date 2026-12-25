@@ -304,7 +304,7 @@ Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Bild
 
 ## Lizenz und 10 Tage Demo
 
-Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **64 € einmalig je Display, inkl. MwSt.** **Der Verkauf startet in Kürze**, testen können Sie schon jetzt.
+Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **64 € einmalig je Display, inkl. MwSt.** **Der Verkauf startet in Kürze**, testen können Sie schon jetzt. Endet die Testzeit vor dem Verkaufsstart, bleibt die Bedienung gesperrt, bis Sie eine Lizenz kaufen können.
 
 **Nicht wundern:** Bezahlt wird über Paddle.com, unseren Verkaufspartner. Paddle ist dabei der Verkäufer, schickt Ihnen die Rechnung und führt die Mehrwertsteuer ab. Auf Rechnung und Kontoauszug steht deshalb „Paddle“.
 
