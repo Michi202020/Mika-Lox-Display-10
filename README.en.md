@@ -306,17 +306,17 @@ Limits: up to 10 floors, up to 96 elements per floor, up to 10 rules per element
 
 ## License and 10-day trial
 
-You can test the display **for 10 days with all features**. After that, a license is needed for further use: **€64 one-time per display, incl. VAT.** Until payment through Paddle starts, it costs €50 via PayPal.
+You can test the display **for 10 days with all features**. After that, a license is needed for further use: **€64 one-time per display, incl. VAT.** **Sales start soon**, you can already test it now. If the trial ends before sales start, operation stays locked until you can buy a license.
 
-**Good to know:** payment will run through Paddle.com, our sales partner. Paddle is the seller, sends you the invoice and pays the VAT. That is why your invoice and bank statement say "Paddle".
+**Good to know:** you pay through Paddle.com, our sales partner. Paddle is the seller, sends you the invoice and pays the VAT. That is why your invoice and bank statement say "Paddle".
 
 [Price and license](https://michi202020.github.io/Mika-Lox-Display-10/en/#lizenz) · [Terms](https://michi202020.github.io/Mika-Lox-Display-10/en/terms/) · [Refund policy](https://michi202020.github.io/Mika-Lox-Display-10/en/refund/) · [Privacy](https://michi202020.github.io/Mika-Lox-Display-10/en/privacy/) · [Legal notice](https://michi202020.github.io/Mika-Lox-Display-10/en/legal-notice/)
 
 ![License](docs/img/en/lizenz.png)
 
 1. In setup (step 6), tap **Try for 10 days**. The remaining time is shown in the bar at the bottom. A tap on it opens the license page; it is also under **Menu › License**.
-2. **Scan the QR code with your phone** (the phone must be on the same network as the display). The button below it copies the device number and opens PayPal. There, just paste the device number into the "device number" field.
-3. The license arrives by **email**, automatically and within 3 hours at the latest. **Please also check your spam folder**; some providers sort the email there. Open the activation link in the email on your home Wi-Fi, done. Or open the license page, paste the text of the email and tap to activate. The whole email text may go in.
+2. **Scan the QR code with your phone** (the phone must be on the same network as the display). The purchase page opens with the device number already filled in. You can pay with PayPal or card, for example.
+3. The license arrives by **email**, automatically and usually within a few minutes. **Please also check your spam folder**; some providers sort the email there. Open the activation link in the email on your home Wi-Fi, done. Or open the license page, paste the text of the email and tap to activate. The whole email text may go in.
 4. The display is then permanently activated. The license applies only to this one device and survives restarts and updates.
 
 > **Please keep the license email.** If the display's memory is completely erased (for example by reinstalling over USB), simply paste the same license in again.
