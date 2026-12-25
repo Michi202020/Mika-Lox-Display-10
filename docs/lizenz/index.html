@@ -7,17 +7,15 @@ main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:26px;marg
 .c{background:#191d19;border-radius:14px;padding:16px;margin-bottom:14px}.s{color:#b4b8b4;font-size:14px}.s a{color:#8cff73}
 .e{color:#ff8f8f;font-size:14px;min-height:20px;margin:6px 0 10px}.t{background:#5a3b00;border-radius:10px;padding:10px 12px;margin-bottom:14px}
 .p{font-size:28px;font-weight:700;margin:0 0 10px}.p small{font-size:14px;font-weight:400;color:#b4b8b4}
-#id{font:600 21px ui-monospace,monospace;user-select:all;margin:2px 0 12px}
 input{width:100%;font:600 20px ui-monospace,monospace;padding:12px;border:1px solid #454a45;border-radius:10px;background:#101010;color:#fff;text-transform:uppercase;margin-top:4px}
 button{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:600 17px system-ui,sans-serif;background:#8cff73;color:#101010;cursor:pointer}button:disabled{opacity:.5}
 </style></head><body><main><h1 id="h"></h1><div class="c" id="box"></div></main><script>
 'use strict';
 /* Hier stellen Sie alles um, die Displays brauchen dafuer kein Update.
- * PADDLE.live leer = es wird weiter ueber PayPal bezahlt. PADDLE.test gilt nur mit ?test=1 (Testumgebung, kein echtes Geld).
+ * PADDLE.live leer = die Seite zeigt "Der Verkauf startet in Kuerze". PADDLE.test gilt nur mit ?test=1 (Testumgebung, kein echtes Geld).
  * token = "client-side token", price = Preis-ID (pri_...). Beide duerfen oeffentlich sein, der API-Schluessel NIE hier hinein. */
 const PADDLE={live:{token:'',price:''},test:{token:'test_b5c81edc557142f52b8dca7ae00',price:'pri_01mapfh572fheppj720k4kfs0k'}};
-const PREIS_PADDLE='64',PREIS_PAYPAL='50';
-const ZAHLUNGSLINK='https://www.paypal.com/ncp/payment/L6ZBHQQRLAWSY';
+const PREIS='64';
 
 const DE=navigator.language.toLowerCase().startsWith('de'),T=(d,e)=>DE?d:e,$=i=>document.getElementById(i);
 const q=new URLSearchParams(location.search),TEST=q.get('test')==='1',shop=TEST?PADDLE.test:PADDLE.live;
@@ -29,7 +27,7 @@ document.documentElement.lang=DE?'de':'en';$('h').textContent=T('Display freisch
 
 function paddleSeite(){
  if(TEST)add('div','t','TEST: '+T('kein echtes Geld','no real money'));
- const p=add('p','p',T(PREIS_PADDLE+' € ','€'+PREIS_PADDLE+' '));const kl=document.createElement('small');kl.textContent=T('einmalig, inkl. MwSt.','one-time, incl. VAT');p.append(kl);
+ const p=add('p','p',T(PREIS+' € ','€'+PREIS+' '));const kl=document.createElement('small');kl.textContent=T('einmalig, inkl. MwSt.','one-time, incl. VAT');p.append(kl);
  const l=add('label','s',T('Gerätenummer (am Display unter Menü › Lizenz)','Device number (on the display under Menu › License)'));
  const i=document.createElement('input');i.id='nr';i.value=nr;i.placeholder='P4-AABBCC112233';i.autocomplete='off';i.spellcheck=false;l.append(i);
  const f=add('div','e','');f.setAttribute('role','alert');
@@ -53,18 +51,14 @@ function paddleSeite(){
    add('p','s',T('Absender: MikaLoxControl@gmail.com, Betreff: „Mika-Lox Display 10 – Ihre Lizenz“. Fehlt die Mail nach 15 Minuten, schreiben Sie bitte an diese Adresse und nennen Sie Ihre Gerätenummer.','Sender: MikaLoxControl@gmail.com, subject: "Mika-Lox Display 10 – Ihre Lizenz / Your license". If it has not arrived after 15 minutes, please write to this address and include your device number.'))}}});bereit=true}catch(e){kaputt()}};
  document.head.append(s)}
 
-function paypalSeite(){
- if(!nr){add('div','',T('Bitte scannen Sie den QR-Code auf Ihrem Display.','Please scan the QR code on your display.'));return}
- const text=nr+(ip?'@'+ip:'');
- add('div','s',T('Gerätenummer','Device number'));add('div','',nr).id='id';
- const b=add('button','',T('Kopieren und bezahlen','Copy and pay')+' ('+PREIS_PAYPAL+' €)');
- add('p','s',T('Die Nummer ist dann kopiert. Bei PayPal nur noch in das Feld „Gerätenummer“ tippen und einfügen. Die Lizenz kommt per E-Mail.','The number is then copied. At PayPal just tap the field "Device number" and paste it. The license is sent by e-mail.'));
- b.onclick=async()=>{let ok=false;
-  try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
-  if(!ok){const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();t.setSelectionRange(0,99);try{document.execCommand('copy')}catch(e){}t.remove()}
-  location.href=ZAHLUNGSLINK}}
+function baldSeite(){
+ add('p','p',T('Der Verkauf startet in Kürze.','Sales start soon.'));
+ add('p','',T('Im Moment können Sie noch keine Lizenz kaufen. Testen können Sie das Display schon jetzt: 10 Tage kostenlos, mit allen Funktionen.','You cannot buy a license yet. You can already test the display: free for 10 days, with all features.'));
+ add('p','',T('Sobald der Verkauf startet, öffnen Sie diese Seite einfach noch einmal über den QR-Code am Display. Läuft Ihre Testzeit vorher ab, bleiben Ihre Einstellungen erhalten.','As soon as sales start, simply open this page again using the QR code on the display. If your trial ends before that, your settings are kept.'));
+ add('p','s',T('Preis: '+PREIS+' € einmalig je Display, inkl. MwSt.','Price: €'+PREIS+' one-time per display, incl. VAT.'));
+ const p=add('p','s',T('Fragen? ','Questions? ')),a=document.createElement('a');a.href='mailto:MikaLoxControl@gmail.com';a.textContent='MikaLoxControl@gmail.com';p.append(a)}
 
 if(shop.token&&shop.price)paddleSeite();
 else if(TEST)add('div','','Testumgebung ist noch nicht eingetragen.');
-else paypalSeite();
+else baldSeite();
 </script></body></html>

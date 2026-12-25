@@ -304,16 +304,16 @@ Grenzen: bis 10 Etagen, je Etage bis 96 Elemente, je Element bis 10 Regeln. Bild
 
 ## Lizenz und 10 Tage Demo
 
-Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **64 € einmalig je Display, inkl. MwSt.** Bis zum Start der Bezahlung über Paddle kostet sie 50 € über PayPal.
+Sie können das Display **10 Tage lang mit allen Funktionen** testen. Danach ist für die weitere Nutzung eine Lizenz nötig: **64 € einmalig je Display, inkl. MwSt.** **Der Verkauf startet in Kürze**, testen können Sie schon jetzt.
 
-**Nicht wundern:** Bezahlt wird künftig über Paddle.com, unseren Verkaufspartner. Paddle ist dabei der Verkäufer, schickt Ihnen die Rechnung und führt die Mehrwertsteuer ab. Auf Rechnung und Kontoauszug steht deshalb „Paddle“.
+**Nicht wundern:** Bezahlt wird über Paddle.com, unseren Verkaufspartner. Paddle ist dabei der Verkäufer, schickt Ihnen die Rechnung und führt die Mehrwertsteuer ab. Auf Rechnung und Kontoauszug steht deshalb „Paddle“.
 
 [Preis und Lizenz](https://michi202020.github.io/Mika-Lox-Display-10/#lizenz) · [Nutzungsbedingungen](https://michi202020.github.io/Mika-Lox-Display-10/agb/) · [Rückgabe](https://michi202020.github.io/Mika-Lox-Display-10/rueckgabe/) · [Datenschutz](https://michi202020.github.io/Mika-Lox-Display-10/datenschutz/) · [Impressum](https://michi202020.github.io/Mika-Lox-Display-10/impressum/)
 
 ![Lizenz](docs/img/lizenz.png)
 
 1. In der Einrichtung (Schritt 6) **10 Tage testen** antippen. Die Restzeit steht unten in der Leiste. Ein Tipp darauf öffnet die Lizenzseite, sie liegt auch unter **Menü › Lizenz**.
-2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben Netz sein wie das Display). **Kopieren und bezahlen** öffnet PayPal. Dort die Gerätenummer nur noch in das Feld „Gerätenummer“ einfügen.
+2. Den **QR-Code mit dem Handy scannen** (das Handy muss im selben Netz sein wie das Display). Die Kaufseite öffnet sich, die Gerätenummer ist schon eingetragen. Bezahlen können Sie zum Beispiel mit PayPal oder Karte.
 3. Die Lizenz kommt per **E-Mail**, automatisch und spätestens nach 3 Stunden. **Bitte auch im Spam-Ordner nachsehen**, manche Anbieter wie web.de sortieren die Mail dort ein. Den Link „Jetzt freischalten“ im WLAN zuhause öffnen, fertig. Oder die Lizenzseite öffnen, den Text der Mail einfügen und **Freischalten** tippen. Der ganze Mailtext darf hinein.
 4. Danach ist das Display dauerhaft freigeschaltet. Die Lizenz gilt nur für dieses eine Gerät und übersteht Neustarts und Updates.
 
