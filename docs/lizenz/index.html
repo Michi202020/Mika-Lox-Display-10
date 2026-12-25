@@ -47,7 +47,7 @@ function paddleSeite(){
   Paddle.Checkout.open({items:[{priceId:shop.price,quantity:1}],customData:{geraet:n,ip:n===nr?ip:''},settings:{theme:'dark',locale:DE?'de':'en'}})};
  const s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onerror=kaputt;
  s.onload=()=>{try{if(TEST)Paddle.Environment.set('sandbox');
-  Paddle.Initialize({token:shop.token,eventCallback:e=>{if(e.name==='checkout.completed'){$('box').textContent='';
+  Paddle.Initialize({token:shop.token,eventCallback:e=>{if(e.name==='checkout.completed'){Paddle.Checkout.close();$('box').textContent='';
    add('p','p',T('Vielen Dank!','Thank you!'));add('p','',T('Ihre Lizenz kommt in wenigen Minuten per E-Mail. Bitte auch im Spam-Ordner nachsehen.','Your license will arrive by email in a few minutes. Please also check your spam folder.'))}}});bereit=true}catch(e){kaputt()}};
  document.head.append(s)}
 
