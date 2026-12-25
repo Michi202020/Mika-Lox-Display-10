@@ -48,7 +48,9 @@ function paddleSeite(){
  const s=document.createElement('script');s.src='https://cdn.paddle.com/paddle/v2/paddle.js';s.onerror=kaputt;
  s.onload=()=>{try{if(TEST)Paddle.Environment.set('sandbox');
   Paddle.Initialize({token:shop.token,eventCallback:e=>{if(e.name==='checkout.completed'){Paddle.Checkout.close();$('box').textContent='';
-   add('p','p',T('Vielen Dank!','Thank you!'));add('p','',T('Ihre Lizenz kommt in wenigen Minuten per E-Mail. Bitte auch im Spam-Ordner nachsehen.','Your license will arrive by email in a few minutes. Please also check your spam folder.'))}}});bereit=true}catch(e){kaputt()}};
+   add('p','p',T('Vielen Dank!','Thank you!'));add('p','',T('Ihre Lizenz kommt in wenigen Minuten per E-Mail.','Your license will arrive by email in a few minutes.'));
+   add('p','t',T('Nichts da? Bitte sehen Sie im Ordner „Spam“ oder „Unbekannt“ nach. Dort landet die Mail manchmal, zum Beispiel bei web.de und GMX.','Nothing there? Please check your spam or junk folder. The email sometimes ends up there.'));
+   add('p','s',T('Absender: MikaLoxControl@gmail.com, Betreff: „Mika-Lox Display 10 – Ihre Lizenz“. Fehlt die Mail nach 15 Minuten, schreiben Sie bitte an diese Adresse und nennen Sie Ihre Gerätenummer.','Sender: MikaLoxControl@gmail.com, subject: "Mika-Lox Display 10 – Ihre Lizenz / Your license". If it has not arrived after 15 minutes, please write to this address and include your device number.'))}}});bereit=true}catch(e){kaputt()}};
  document.head.append(s)}
 
 function paypalSeite(){
