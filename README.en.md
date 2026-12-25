@@ -308,6 +308,8 @@ Limits: up to 10 floors, up to 96 elements per floor, up to 10 rules per element
 
 You can test the display **for 10 days with all features**. After that, a license is needed for further use: **€64 one-time per display, incl. VAT.** Until payment through Paddle starts, it costs €50 via PayPal.
 
+**Good to know:** payment will run through Paddle.com, our sales partner. Paddle is the seller, sends you the invoice and pays the VAT. That is why your invoice and bank statement say "Paddle".
+
 [Price and license](https://michi202020.github.io/Mika-Lox-Display-10/en/#lizenz) · [Terms](https://michi202020.github.io/Mika-Lox-Display-10/en/terms/) · [Refund policy](https://michi202020.github.io/Mika-Lox-Display-10/en/refund/) · [Privacy](https://michi202020.github.io/Mika-Lox-Display-10/en/privacy/) · [Legal notice](https://michi202020.github.io/Mika-Lox-Display-10/en/legal-notice/)
 
 ![License](docs/img/en/lizenz.png)
