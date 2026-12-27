@@ -204,6 +204,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   section{padding:60px 0}
   .feature{margin-bottom:64px}
 }
+/* Gehäuse */
+.shots.hs img{aspect-ratio:16/10}
+.hvid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0c0e0d}
+.hvid video{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.hchips{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px 0 80px}
+.hchips button{font:600 14px/1.3 var(--font);color:var(--muted);background:#151916;border:1px solid var(--line);border-radius:12px;padding:10px 8px;cursor:pointer;text-align:left;transition:.2s}
+.hchips button b{display:block;color:var(--green);font-size:13px}
+.hchips button.on{color:#0b1408;background:var(--green);border-color:var(--green)}
+.hchips button.on b{color:#0b1408}
+.hbig{margin:0;cursor:zoom-in}
+.hbig img{width:100%;border-radius:18px;border:1px solid var(--line)}
+.legend{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px;color:#cfd6d1;font-size:15.5px;line-height:1.4}
+.legend li{display:flex;gap:10px;align-items:flex-start}
+.legend b,.feature .legend b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#0b1408;display:grid;place-items:center;font-size:13px}
+.feature .legend{grid-template-columns:1fr}
+.feature .legend li{padding:0;margin:0}
+.feature .legend li::before{display:none}
+.hpair{display:grid;gap:14px}
+.hduo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.must{border:1px solid rgba(255,159,67,.45);background:linear-gradient(160deg,rgba(255,159,67,.1),rgba(255,159,67,.02));border-radius:22px;padding:30px;margin:0 0 90px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.must p{color:#d8d2c8;margin:0 0 12px}
+.must .hbig img{border-radius:14px}
+.must>div,.hpair,.feature>*{min-width:0}
+.plugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.plugs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.35;color:var(--muted)}
+.plugs svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.plugs b{display:block;color:var(--text)}
+.plugs .ok{border-color:rgba(140,255,115,.5)}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.parts ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.parts li{margin-bottom:6px}
+.stl{display:grid;gap:10px}
+.stl span{display:flex;justify-content:space-between;gap:12px;border:1px dashed #37423b;border-radius:12px;padding:11px 14px;color:var(--text);font-weight:600;font-size:15.5px}
+.stl i{font-style:normal;font-weight:600;font-size:13px;color:var(--orange)}
+@media (max-width:980px){.hchips{grid-template-columns:repeat(4,1fr)}.legend{grid-template-columns:1fr 1fr}.must,.parts{grid-template-columns:1fr}}
+@media (max-width:600px){.hchips{grid-template-columns:1fr 1fr;margin-bottom:56px}.legend{grid-template-columns:1fr}.must{padding:20px;margin-bottom:64px;grid-template-columns:minmax(0,1fr)}.plugs{grid-template-columns:1fr}.plugs div{display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-content:center}.plugs svg{grid-row:1/3;margin:0}.plugs b{align-self:end}}
 .langsw{display:flex;border:1px solid #2a332d;border-radius:999px;overflow:hidden;flex:none}
 .langsw a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;padding:5px 10px}
 .langsw a.on{background:var(--green);color:#0b1408}
@@ -221,6 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <a href="#grundriss">Floor plan</a>
       <a href="#galerie">Gallery</a>
       <a href="#hardware">Hardware</a>
+      <a href="#gehaeuse">Housing</a>
       <a href="#installieren">Install</a>
       <a href="#lizenz">License</a>
       <a href="#fragen">FAQ</a>
@@ -243,6 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <a class="btn btn-g" href="#installieren">Install from your browser now</a>
         <a class="btn btn-o" href="#galerie">See pictures</a>
       </div>
+      <p class="note" style="margin:16px 0 0">For the CrowPanel Advanced 10.1" with <b>board V1.2 or V1.3</b>.</p>
       <div class="facts">
         <div><b>Loxone</b>like in the app</div>
         <div><b>UniFi</b>live cameras</div>
@@ -645,7 +683,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <p class="kicker">Hardware</p>
     <h2>What you need</h2>
-    <p class="sub">The firmware runs on exactly one device. Other displays are not supported.</p>
+    <p class="sub">The firmware runs on exactly one device, with <b>board V1.2 or V1.3</b>. Other displays and a later V2 board are not supported. The version is printed on the board.</p>
     <div class="cards" style="grid-template-columns:repeat(3,1fr)">
       <div class="card"><h3>Elecrow CrowPanel Advanced 10.1" ESP32-P4</h3><p>1024 × 600 IPS touch, Wi-Fi via the built-in ESP32-C6, microphone and speakers built in. Available directly from <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html" target="_blank" rel="noopener">Elecrow</a>.</p></div>
       <div class="card"><h3>Loxone Miniserver</h3><p>On the same network as the display, with its own user for the display (for example "Display"). Important: give this user the <b>FTP</b> right in Loxone Config so the display can load the icons from the Miniserver.</p></div>
@@ -662,8 +700,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- Gehäuse -->
+<section id="gehaeuse">
+  <div class="wrap">
+    <p class="kicker">Housing</p>
+    <h2>The matching wall frame, from your 3D printer.</h2>
+    <p class="sub">A black frame with room for everything: display, PoE adapter, Zigbee module and two speakers. It mounts on a standard wall box, and no screws are visible from the front.</p>
+    <div class="hvid"><video id="hvid" src="../img/en/gehaeuse-aufbau.mp4" poster="../img/en/gehaeuse-vorne.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animation: how the housing goes together"></video></div>
+    <div class="hchips" id="hchips"><button type="button" data-t="1.0"><b>1</b>Insert speakers</button><button type="button" data-t="2.6"><b>2</b>Insert display</button><button type="button" data-t="6.1"><b>3</b>Insert switch slider</button><button type="button" data-t="8.1"><b>4</b>Plate on the wall</button><button type="button" data-t="9.0"><b>5</b>Connect PoE</button><button type="button" data-t="11.0"><b>6</b>Hook in the frame</button><button type="button" data-t="13.2"><b>7</b>Screw it down</button><button type="button" data-t="14.5"><b>8</b>Switch on</button></div>
+
+    <h3 class="h3big">All parts at a glance</h3>
+    <p class="sub sm">Only three parts are printed: frame, wall plate and switch slider.</p>
+    <figure class="hbig"><img loading="lazy" src="../img/en/gehaeuse-explosion.jpg" alt="All parts at a glance"><figcaption hidden>All parts at a glance</figcaption></figure>
+    <ul class="legend"><li><b>1</b><span>Wall plate</span></li><li><b>2</b><span>PoE adapter with network cable</span></li><li><b>3</b><span>USB-C angle plug</span></li><li><b>4</b><span>Display</span></li><li><b>5</b><span>Speakers, left and right</span></li><li><b>6</b><span>Frame</span></li><li><b>7</b><span>Switch slider</span></li></ul>
+
+    <div class="feature" style="margin-top:96px">
+      <div class="txt"><h3>PoE adapter: lies flat below the display</h3><p>The InLine 33380J adapter sits in its holder on the wall plate, secured by two cable ties. The network cable comes out of the wall box and simply plugs in, so you can unplug it at any time. The holder is open at the top and bottom to let air reach the adapter.</p><ul class="legend"><li><b>1</b><span>PoE adapter InLine 33380J</span></li><li><b>2</b><span>USB-C cable of the adapter, runs up the left side of the display</span></li><li><b>3</b><span>Network cable with PoE from the wall box</span></li><li><b>4</b><span>Cable ties, threaded through the slots in the plate</span></li></ul></div>
+      <figure class="hbig"><img loading="lazy" src="../img/gehaeuse-poe.jpg" alt="PoE adapter: lies flat below the display"><figcaption hidden>PoE adapter: lies flat below the display</figcaption></figure>
+    </div>
+
+    <div class="must" id="winkelstecker">
+      <div><h3>Important: USB-C angle plug required</h3><p>A <b>USB-C angle plug</b> goes between the "USB 2.0" socket and the cable of the PoE adapter. A straight plug does not fit in the housing. You need a USB-C plug to USB-C socket adapter that is angled <b>sideways</b>. The cable then runs down along the display. There are 13 mm of space next to the socket.</p>
+        <div class="plugs"><div class="ok"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="46" y="27" width="25" height="19" rx="4" fill="#5fd64a"/><rect x="46" y="40" width="18" height="16" rx="3" fill="#5fd64a"/><rect x="47" y="57" width="16" height="19" rx="3" fill="#6b747a"/><path d="M55 76v16" stroke="#6b747a" stroke-width="6" stroke-linecap="round"/></svg><b>Correct</b>angled sideways, cable runs down</div><div><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="28" y="29" width="43" height="15" rx="3" fill="#6b747a"/><path d="M28 36H8" stroke="#6b747a" stroke-width="6" stroke-linecap="round"/><path d="M25 26l16 20M41 26L25 46" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/></svg><b>Does not fit</b>a straight plug hits the housing wall</div><div><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="46" y="27" width="25" height="19" rx="4" fill="#6b747a"/><circle cx="54" cy="36.500" r="7" fill="#0c0e0d" stroke="#ff9f43" stroke-width="2.500"/><circle cx="54" cy="36.500" r="2" fill="#ff9f43"/><path d="M45 58l18 18M63 58L45 76" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/></svg><b>Does not fit</b>angled to the front or back</div></div></div>
+      <div><figure class="hbig"><img loading="lazy" src="../img/gehaeuse-winkel.jpg" alt="Important: USB-C angle plug required"><figcaption hidden>Important: USB-C angle plug required</figcaption></figure><ul class="legend" style="grid-template-columns:1fr"><li><b>1</b><span>Angle plug in the "USB 2.0" socket</span></li><li><b>2</b><span>USB-C plug of the PoE adapter</span></li></ul></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt"><h3>Speakers: sound to the sides</h3><p>At the bottom left and right, one speaker each (30 × 20 × 7.5 mm) sits in its own pocket. The sound comes out through the slots in the side wall.</p><ul><li>Insert from behind, with the membrane facing outwards</li><li>Small spacers keep the membrane clear of the slots</li><li>The cable leaves at the top, in the middle, and plugs into the bottom edge of the board: one speaker at the far left, one at the far right</li><li>The wall plate closes the pocket; a piece of foam in between holds the speaker in place</li></ul><ul class="legend"><li><b>1</b><span>Speaker sockets, far left and far right</span></li><li><b>2</b><span>Speakers in their pockets</span></li><li><b>3</b><span>Socket for a battery, do <strong>not</strong> plug a speaker in here</span></li></ul></div>
+      <div class="hpair"><figure class="hbig"><img loading="lazy" src="../img/gehaeuse-lsbuchsen.jpg" alt="Speakers: sound to the sides"><figcaption hidden>Back: both speakers connected</figcaption></figure><div class="hduo"><figure class="hbig"><img loading="lazy" src="../img/gehaeuse-lautsprecher.jpg" alt="Speakers: sound to the sides"><figcaption hidden>Speaker in its pocket, plug on the board</figcaption></figure><figure class="hbig"><img loading="lazy" src="../img/gehaeuse-schlitze.jpg" alt="Speakers: sound to the sides"><figcaption hidden>Sound slots at the bottom of the side wall</figcaption></figure></div></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt"><h3>Microphone: a small hole in the front</h3><p>At the top next to the screen, a short channel leads from the microphone on the circuit board straight to the front. This keeps the microphone clear, even though the display sits inside the frame.</p><ul class="legend"><li><b>1</b><span>Sound channel, 2 mm in diameter</span></li><li><b>2</b><span>Microphone on the circuit board</span></li><li><b>3</b><span>Front of the frame</span></li></ul></div>
+      <div class="hpair"><figure class="hbig"><img loading="lazy" src="../img/en/gehaeuse-mikrofon.jpg" alt="Microphone: a small hole in the front"><figcaption hidden>Microphone hole in the front</figcaption></figure><figure class="hbig"><img loading="lazy" src="../img/gehaeuse-micschnitt.jpg" alt="Microphone: a small hole in the front"><figcaption hidden>Section through the microphone hole</figcaption></figure></div>
+    </div>
+
+    <div class="feature rev">
+      <div class="txt"><h3>On/off switch on the outside</h3><p>The slide switch of the display actually sits inside, on the circuit board. A small slider brings it out to the left side.</p><ul><li>Up is ON, down is OFF, both engraved in the housing</li><li>Grip ridges, easy to move with your thumb</li><li>Nothing has to be removed to switch the display off</li></ul></div>
+      <figure class="hbig"><img loading="lazy" src="../img/en/gehaeuse-schalter.jpg" alt="On/off switch on the outside"><figcaption hidden>On/off switch on the outside</figcaption></figure>
+    </div>
+
+    <div class="howto" style="margin-top:0">
+      <h3>How to install everything</h3>
+      <p class="sub sm">Eight steps, all you need is a screwdriver.</p>
+      <div class="shots hs"><figure><img loading="lazy" src="../img/gehaeuse-schritt1.jpg" alt=""><figcaption><b>1</b><span>Place the speakers in the two pockets from behind, membrane facing outwards.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt2.jpg" alt=""><figcaption><b>2</b><span>Plug the angle plug into the "USB 2.0" socket before the display goes into the frame. Afterwards there is no room for it.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-display.jpg" alt=""><figcaption><b>3</b><span>Plug the speakers in at the far left and far right of the bottom edge of the board, insert the display from behind and fasten it with four screws.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt4.jpg" alt=""><figcaption><b>4</b><span>Place the switch slider in the notch from behind so that it sits over the nub of the switch.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-platte.jpg" alt=""><figcaption><b>5</b><span>Screw the wall plate to the wall box. The holes fit 60 mm (Germany, China, UK) and 83.3 mm (US) boxes.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-poe.jpg" alt=""><figcaption><b>6</b><span>Put the PoE adapter in its holder, secure it with cable ties and plug in the network cable.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-einhaengen.jpg" alt=""><figcaption><b>7</b><span>Plug the adapter's USB-C cable into the angle plug. Hook in the frame at the top and swing the bottom to the wall.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt8.jpg" alt=""><figcaption><b>8</b><span>Drive in two countersunk screws at the top and two at the bottom; they sit flush. Switch to ON, done.</span></figcaption></figure></div>
+      <div class="warn"><b>Please note:</b> only use a wall box for network cables, not one with mains voltage. Connect the network cable to the PoE switch only once everything is in place.</div>
+    </div>
+
+    <div class="parts" style="margin-top:-60px">
+      <div class="card"><h3>What else you need</h3><ul><li>4 M3 × 6 screws for the display</li><li>4 countersunk screws M3 × 10 or M3 × 12 for the housing</li><li>2 cable ties, up to 4.5 mm wide</li><li>1 <a href="#winkelstecker">USB-C angle plug</a>, angled sideways</li><li>2 speakers 30 × 20 × 7.5 mm and some foam</li><li>2 screws for the wall box</li></ul></div>
+      <div class="card" id="druckdateien"><h3>Print files (STL)</h3><p style="margin-bottom:14px">The files for your 3D printer will be available here soon.</p><div class="stl"><span>Frame<i>coming soon</i></span><span>Wall plate<i>coming soon</i></span><span>Switch slider<i>coming soon</i></span></div></div>
+    </div>
+    <p class="note">Outer dimensions 282 × 190 × 28 mm. Made for boards V1.2 and V1.3; all connectors are in the same place on both. The pictures show the 3D model; display, accessories and cables are simplified.</p>
+  </div>
+</section>
+
 <!-- Installieren -->
-<section id="installieren">
+<section id="installieren" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <p class="kicker">Install</p>
     <h2>Install straight from your browser.</h2>
@@ -676,7 +769,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div class="install">
       <div>
         <h3>Mika-Lox Display 10 · Version 1.0.0</h3>
-        <p>For Elecrow CrowPanel Advanced 10.1" (ESP32-P4) · Chrome or Edge on PC or Mac</p>
+        <p>For Elecrow CrowPanel Advanced 10.1" (ESP32-P4), board V1.2 or V1.3 · Chrome or Edge on PC or Mac</p>
       </div>
       <esp-web-install-button manifest="../manifest.json">
         <button slot="activate">Install</button>
@@ -768,11 +861,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <div class="lb" id="lb"><img alt=""><p></p></div>
 <script>
 const lb=document.getElementById('lb');
-document.querySelectorAll('.gal figure, .shots figure:not(:has(.numbox))').forEach(f=>f.addEventListener('click',()=>{
+document.querySelectorAll('.gal figure, .hbig, .shots figure:not(:has(.numbox))').forEach(f=>f.addEventListener('click',()=>{
   lb.querySelector('img').src=f.querySelector('img').src;
   lb.querySelector('p').textContent=f.querySelector('figcaption').lastChild.textContent;
   lb.classList.add('on');
 }));
+const hv=document.getElementById('hvid'),hb=[...document.querySelectorAll('#hchips button')];
+hb.forEach(b=>b.addEventListener('click',()=>{hv.currentTime=+b.dataset.t;hv.play()}));
+(function tick(){let k=-1;hb.forEach((b,i)=>{if(hv.currentTime>=+b.dataset.t-.05)k=i});hb.forEach((b,i)=>b.classList.toggle('on',i===k));setTimeout(tick,150)})();
+hv.addEventListener('click',()=>hv.paused?hv.play():hv.pause());
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 

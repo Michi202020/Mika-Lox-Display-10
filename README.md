@@ -2,7 +2,7 @@
 
 🇩🇪 Deutsch · 🇬🇧 [English version](README.en.md)
 
-**Das 10,1"-Wanddisplay für Loxone.** Firmware für das Elecrow CrowPanel Advanced 10.1" (ESP32-P4): bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. 10 Tage kostenlos testen.
+**Das 10,1"-Wanddisplay für Loxone.** Firmware für das Elecrow CrowPanel Advanced 10.1" (ESP32-P4), Platine V1.2 oder V1.3: bedienen wie in der Loxone-App, direkt verbunden mit Ihrem Miniserver. 10 Tage kostenlos testen.
 
 <p align="center">
   <a href="https://michi202020.github.io/Mika-Lox-Display-10/">
@@ -64,7 +64,7 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 
 ## Was Sie brauchen
 
-- **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, Touch). Erhältlich bei [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). Andere Displays werden nicht unterstützt.
+- **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, Touch). Erhältlich bei [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). **Platine V1.2 oder V1.3**, beide sind gleich aufgebaut, die Version ist auf der Platine aufgedruckt. Andere Displays und eine spätere Platine V2 werden nicht unterstützt.
 - Ein **USB-Datenkabel** (ein reines Ladekabel funktioniert nicht).
 - Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**.
 - Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“. **Wichtig:** Geben Sie diesem Benutzer in Loxone Config unter Benutzerrechte das Recht **FTP**. Damit lädt das Display die Icons (Symbole) vom Miniserver. Ohne FTP-Recht fehlen die Symbole.
@@ -89,6 +89,16 @@ Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein Po
 > **Wichtig:** Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht. Die Buchse „UART0“ ist nur zum Aufspielen da.
 >
 > **Strom ist knapp:** PoE nach 802.3af liefert über den Adapter bis 10 W, das Display braucht bei voller Helligkeit 8 bis 10 W.
+
+### Gehäuse aus dem 3D-Drucker
+
+![Wandrahmen für das Display](docs/img/gehaeuse-explosion.jpg)
+
+Für die Wand gibt es einen passenden schwarzen Rahmen mit Platz für PoE-Adapter, Zigbee-Modul und zwei Lautsprecher. Das Mikrofon hat eine Bohrung nach vorne, der Ein- und Ausschalter ist außen an der linken Seite bedienbar. Animation, Bilder und Einbauanleitung stehen auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#gehaeuse). Die Druckdateien (STL) folgen in Kürze.
+
+> **Wichtig:** Zwischen Display und PoE-Adapter muss ein **seitlich abgewinkelter USB-C-Winkelstecker** (Stecker auf Buchse). Mit geradem Stecker passt es nicht ins Gehäuse.
+
+![Winkelstecker im Gehäuse](docs/img/gehaeuse-winkel.jpg)
 
 ---
 

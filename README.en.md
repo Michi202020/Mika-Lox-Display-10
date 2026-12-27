@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsche Fassung](README.md) · 🇬🇧 English
 
-**The 10.1" wall display for Loxone.** Firmware for the Elecrow CrowPanel Advanced 10.1" (ESP32-P4): works like the Loxone app, connected directly to your Miniserver. 10-day free trial.
+**The 10.1" wall display for Loxone.** Firmware for the Elecrow CrowPanel Advanced 10.1" (ESP32-P4), board V1.2 or V1.3: works like the Loxone app, connected directly to your Miniserver. 10-day free trial.
 
 <p align="center">
   <a href="https://michi202020.github.io/Mika-Lox-Display-10/en/">
@@ -66,7 +66,7 @@ All pictures come from the firmware itself, with a made-up model house. More pic
 
 ## What you need
 
-- **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, touch). Available from [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). Other displays are not supported.
+- **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, touch). Available from [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). **Board V1.2 or V1.3**, both have the same layout; the version is printed on the board. Other displays and a later V2 board are not supported.
 - A **USB data cable** (a charge-only cable does not work).
 - A **PC or Mac with Google Chrome or Microsoft Edge**.
 - A **Loxone Miniserver** on the same network. Tip: create a separate user for the display in Loxone Config, for example "Display". **Important:** give this user the **FTP** right under user rights in Loxone Config. The display uses it to load the icons from the Miniserver. Without the FTP right, the icons are missing.
@@ -91,6 +91,16 @@ Instead of Wi-Fi, the display can also connect by network cable. For this, a PoE
 > **Important:** the "USB 2.0" socket does not supply power itself. A simple USB network adapter without PoE therefore does not work there. The "UART0" socket is only for installing the firmware.
 >
 > **Power is tight:** PoE per 802.3af delivers up to 10 W through the adapter, and the display needs 8 to 10 W at full brightness.
+
+### 3D-printed housing
+
+![Wall frame for the display](docs/img/en/gehaeuse-explosion.jpg)
+
+There is a matching black wall frame with room for the PoE adapter, the Zigbee module and two speakers. The microphone has a hole to the front, and the on/off switch can be operated from the left side. The animation, pictures and installation guide are on the [website](https://michi202020.github.io/Mika-Lox-Display-10/en/#gehaeuse). The print files (STL) are coming soon.
+
+> **Important:** a USB-C angle plug (plug to socket), **angled sideways**, is required between the display and the PoE adapter. With a straight plug it does not fit in the housing.
+
+![Angle plug in the housing](docs/img/gehaeuse-winkel.jpg)
 
 ---
 
