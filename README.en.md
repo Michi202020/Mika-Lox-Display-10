@@ -171,9 +171,9 @@ You can go through the whole setup again later under **Menu › Open setup**. If
 
 ## Using the display
 
-- **Bar on the left:** favorites, rooms, categories, menu and floor plan.
+- **Bar on the left:** favorites, rooms, categories and floor plan at the top, the menu at the very bottom.
 - **Tapping a tile** opens the block's detail page. Switches, push buttons and roller shutters can be operated right on the tile.
-- **Pressing and holding a tile, mood or lighting circuit** creates your own favorite just for this display. Without your own favorites, the display shows the favorites from Loxone.
+- **Holding a tile for 5 seconds** opens a small menu: add to the main favorites, add to the room or category favorites, or **adjust the order**. When sorting, each row shows its position and arrows on the right to move it, **OK** applies. Moods and lighting circuits offer the main favorites entry. All of this applies to this display only. Without your own favorites, the display shows the favorites from Loxone.
 - **Menu:** in three sections.
   - *Functions:* UniFi cameras, Intercom (ringtone and volumes, if there is an Intercom), Zigbee, floor plan editor.
   - *Display:* start page (Loxone style or floor plan), language, brightness, screensaver.
@@ -212,9 +212,10 @@ With a UniFi console running **UniFi Protect** on the same network, the display 
 | ![Menu](docs/img/en/unifi-1-menue.png) | ![Console](docs/img/en/unifi-2-konsole.png) | ![API key](docs/img/en/unifi-3-schluessel.png) | ![Overview](docs/img/en/unifi-4-uebersicht.jpg) |
 
 **Setup**
-1. Tap **Menu › UniFi cameras**. The display searches the network for the console. If it doesn't find it, enter the address under "Enter address manually".
-2. On your PC, open `https://<console address>/protect/integrations` in the browser (the display shows the link), click **Create New API Key**, enter a name (e.g. Display) and copy the key. It is shown only once.
-3. On the display, tap the console, enter the key and tap **Connect**.
+Tap **Menu › UniFi cameras**. An assistant guides you through three steps:
+1. **Choose the console:** the display searches for it by itself. If there is only one, it is already selected. If it isn't found, enter the address under "Enter address manually".
+2. **Create an API key:** on your PC, open `https://<console address>/protect/integrations` in the browser (the display shows the link), click **Create New API Key**, enter a name (e.g. Display) and copy the key. It is shown only once.
+3. **Enter the key:** easiest on the PC: open `http://<display IP>/unifi` (shown on the display), paste the key, click **Send to the display** and tap **Use key** on the display. Or type the key on the display.
 
 **Picture quality, to be honest:** the display's processor cannot decode high-resolution video. The display therefore takes the camera's small video stream at **640 × 360 pixels** and up to about 20 frames per second; the picture may stutter briefly. Recordings also come in 640 × 360 (clips up to 2 minutes). That's plenty for a quick look at the door; for details, use the UniFi app. The camera must send H.264, so "Enhanced encoding" (H.265) must be off in Protect.
 
@@ -287,7 +288,6 @@ The plans above are examples of a made-up model house. Rooms light up when the l
 **On the display**
 - **Tapping** a symbol switches it directly (light, switch, push button). Blocks without a switch open their details.
 - **Details** (top right) or **press and hold** opens the detail page as a window over the floor plan.
-- **All off** turns off all lights on the floor shown.
 - Swipe left or right to change floors. Under **Menu › Display › Start page**, the floor plan can become the start page.
 
 **Editor in the browser**

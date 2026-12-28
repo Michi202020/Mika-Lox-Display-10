@@ -169,9 +169,9 @@ Die ganze Einrichtung lässt sich später unter **Menü › Einrichtung öffnen*
 
 ## Bedienung
 
-- **Leiste links:** Favoriten, Räume, Kategorien, Menü und Grundriss.
+- **Leiste links:** oben Favoriten, Räume, Kategorien und Grundriss, ganz unten das Menü.
 - **Kachel antippen** öffnet die Detailseite des Bausteins. Schalter, Taster und Rollläden lassen sich direkt auf der Kachel bedienen.
-- **Lange auf eine Kachel, Stimmung oder einen Lichtkreis drücken** legt einen eigenen Favoriten nur für dieses Display an. Ohne eigene Favoriten zeigt das Display die Favoriten aus Loxone.
+- **Eine Kachel 5 Sekunden gedrückt halten** öffnet ein kleines Menü: zu den Hauptfavoriten hinzufügen, zu den Raum- bzw. Kategoriefavoriten hinzufügen oder die **Sortierung anpassen**. Beim Sortieren hat jede Zeile eine Platznummer und rechts Pfeile zum Verschieben, **OK** übernimmt. Bei Stimmungen und Lichtkreisen gibt es den Eintrag für die Hauptfavoriten. Alles gilt nur für dieses Display. Ohne eigene Favoriten zeigt das Display die Favoriten aus Loxone.
 - **Menü:** in drei Bereichen.
   - *Funktionen:* UniFi Kameras, Intercom (Klingelton und Lautstärken, wenn eine Intercom da ist), Zigbee, Grundriss-Editor.
   - *Anzeige:* Startseite (Loxone-Stil oder Grundriss), Sprache, Helligkeit, Bildschirmschoner.
@@ -210,9 +210,10 @@ Mit einer UniFi-Konsole mit **UniFi Protect** im selben Netz zeigt das Display a
 | ![Menü](docs/img/unifi-1-menue.png) | ![Konsole](docs/img/unifi-2-konsole.png) | ![API-Schlüssel](docs/img/unifi-3-schluessel.png) | ![Übersicht](docs/img/unifi-4-uebersicht.jpg) |
 
 **Einrichten**
-1. **Menü › UniFi Kameras** antippen. Das Display sucht die Konsole im Netz. Findet es sie nicht, geben Sie die Adresse unter „Adresse selbst eingeben“ ein.
-2. Am PC im Browser `https://<Adresse der Konsole>/protect/integrations` öffnen (das Display zeigt den Link an), **Create New API Key** anklicken, einen Namen eingeben (z. B. Display) und den Schlüssel kopieren. Er wird nur einmal angezeigt.
-3. Am Display die Konsole antippen, den Schlüssel eingeben und **Verbinden**.
+**Menü › UniFi Kameras** antippen. Ein Assistent führt in drei Schritten durch die Einrichtung:
+1. **Konsole wählen:** Das Display sucht die Konsole selbst. Gibt es nur eine, ist sie schon gewählt. Findet es sie nicht, geben Sie die Adresse unter „Adresse selbst eingeben“ ein.
+2. **API-Schlüssel erzeugen:** Am PC im Browser `https://<Adresse der Konsole>/protect/integrations` öffnen (das Display zeigt den Link an), **Create New API Key** anklicken, einen Namen eingeben (z. B. Display) und den Schlüssel kopieren. Er wird nur einmal angezeigt.
+3. **Schlüssel eingeben:** Am einfachsten am PC die Seite `http://<IP des Displays>/unifi` öffnen (steht am Display), den Schlüssel einfügen, **An das Display senden** klicken und am Display **Übernehmen** tippen. Oder den Schlüssel direkt am Display eintippen.
 
 **Bildqualität, ehrlich gesagt:** Der Prozessor im Display kann keine hochauflösenden Videos entschlüsseln. Das Display nimmt deshalb den kleinen Videostrom der Kamera mit **640 × 360 Bildpunkten** und bis zu etwa 20 Bildern pro Sekunde, das Bild kann kurz stocken. Aufnahmen kommen ebenfalls in 640 × 360 (Clips bis 2 Minuten). Für den schnellen Blick zur Tür reicht das gut, für Details nehmen Sie die UniFi-App. Die Kamera muss H.264 senden, „Erweiterte Kodierung“ (H.265) in Protect also aus.
 
@@ -285,7 +286,6 @@ Die Pläne oben sind Beispiele eines ausgedachten Musterhauses. Räume leuchten,
 **Am Display**
 - **Tippen** auf ein Symbol schaltet direkt (Licht, Schalter, Taster). Bausteine ohne Schalter öffnen die Details.
 - **Details** (oben rechts) oder **lange drücken** öffnet die Detailseite als Fenster über dem Grundriss.
-- **Alles aus** schaltet alle Lichter der gezeigten Etage aus.
 - Wischen nach links oder rechts wechselt die Etage. Unter **Menü › Anzeige › Startseite** kann der Grundriss die Startseite werden.
 
 **Editor im Browser**
