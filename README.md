@@ -66,15 +66,15 @@ Alle Bilder stammen aus der Firmware selbst, mit einem ausgedachten Musterhaus. 
 
 - **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, Touch). Erhältlich bei [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). **Platine V1.2 oder V1.3**, beide sind gleich aufgebaut, die Version ist auf der Platine aufgedruckt. Andere Displays und eine spätere Platine V2 werden nicht unterstützt.
 - Ein **USB-Datenkabel** (ein reines Ladekabel funktioniert nicht).
-- Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**.
+- Einen **PC oder Mac mit Google Chrome oder Microsoft Edge**. Safari funktioniert nicht.
 - Einen **Loxone Miniserver** im selben Netz. Tipp: Legen Sie in Loxone Config einen eigenen Benutzer für das Display an, zum Beispiel „Display“. **Wichtig:** Geben Sie diesem Benutzer in Loxone Config unter Benutzerrechte das Recht **FTP**. Damit lädt das Display die Icons (Symbole) vom Miniserver. Ohne FTP-Recht fehlen die Symbole.
 - Im Betrieb ein **Netzteil mit 5 V und 2 A** (das Display braucht bis zu 10 W), oder Strom über PoE (siehe unten).
-- Nur für Zigbee: das Elecrow **Wireless Module (ESP32-H2)**.
+- Nur für Zigbee: das Elecrow **Wireless Module (ESP32-H2)**, erhältlich bei [Elecrow](https://www.elecrow.com/wireless-module-for-crowpanel-advanced-series.html). Dort die Version ESP32-H2 wählen, oder das Modul gleich beim Display als Zubehör mitbestellen.
 - Nur für Netzwerkkabel: ein **PoE-Adapter von USB-C auf RJ45** und ein Switch mit PoE.
 
 ### Netzwerkkabel mit PoE
 
-Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** auf der Rückseite des Displays. Unterstützt wird nur dieser getestete Adapter: **InLine® USB-C zu RJ45 PoE-Adapter, mit Überspannungsschutz**, Artikelnummer **33380J** (EAN 4043718341030, 10 W, 10/100 Mbit, PoE nach 802.3af, Hersteller INTOS Electronic AG). [Beim Hersteller ansehen](https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz) · [Bei Google suchen](https://www.google.com/search?q=InLine+33380J). Andere Adapter werden nicht unterstützt. Er holt den Strom aus dem Netzwerkkabel (von einem PoE-Switch oder PoE-Injektor) und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
+Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein PoE-Adapter (USB-C auf RJ45) an die Buchse **„USB 2.0“** auf der Rückseite des Displays. Unterstützt wird nur dieser getestete Adapter: **InLine® USB-C zu RJ45 PoE-Adapter, mit Überspannungsschutz**, Artikelnummer **33380J** (EAN 4043718341030, 10 W, 10/100 Mbit, PoE nach 802.3af, Hersteller INTOS Electronic AG). [Beim Hersteller ansehen](https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz) · [Bei Kaufland kaufen](https://www.kaufland.de/product/544909484/) · [Bei Google suchen](https://www.google.com/search?q=InLine+33380J). Andere Adapter werden nicht unterstützt. Er holt den Strom aus dem Netzwerkkabel (von einem PoE-Switch oder PoE-Injektor) und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig.
 
 - Einstecken genügt, auch im laufenden Betrieb. Kein Neustart, keine Einstellung: Der Router vergibt die Adresse, sie steht unter **Menü › Netzwerk**.
 - Mit Kabel ist das WLAN immer aus. Wird das Kabel abgezogen, geht das Display nach einigen Sekunden von selbst wieder ins gespeicherte WLAN.
@@ -96,7 +96,7 @@ Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein Po
 
 Für die Wand gibt es einen passenden schwarzen Rahmen mit Platz für PoE-Adapter, Zigbee-Modul und zwei Lautsprecher. Das Mikrofon hat eine Bohrung nach vorne, der Ein- und Ausschalter ist außen an der linken Seite bedienbar. Animation, Bilder und Einbauanleitung stehen auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#gehaeuse). Die Druckdateien (STL) folgen in Kürze.
 
-> **Wichtig:** Zwischen Display und PoE-Adapter muss ein **seitlich abgewinkelter USB-C-Winkelstecker** (Stecker auf Buchse). Mit geradem Stecker passt es nicht ins Gehäuse.
+> **Wichtig:** Zwischen Display und PoE-Adapter muss ein **seitlich abgewinkelter USB-C-Winkelstecker** (Stecker auf Buchse). Mit geradem Stecker passt es nicht ins Gehäuse. [Beispiel bei BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts), passende Bauform, nicht getestet, seitlich höchstens 13 mm.
 
 ![Winkelstecker im Gehäuse](docs/img/gehaeuse-winkel.jpg)
 
@@ -119,9 +119,9 @@ Das geht direkt im Browser über die [Installer-Seite](https://michi202020.githu
 
 ### 2. Installieren
 
-1. Die [Installer-Seite](https://michi202020.github.io/Mika-Lox-Display-10/#installieren) in Chrome oder Edge öffnen.
+1. Die [Installer-Seite](https://michi202020.github.io/Mika-Lox-Display-10/#installieren) in Chrome oder Edge öffnen. Am Mac nicht Safari nehmen, das funktioniert nicht.
 2. Auf **Installieren** klicken.
-3. Im Fenster den Eintrag des Displays wählen. Am Mac heißt er **„ESP32-P4“**, unter Windows eventuell „Serielles USB-Gerät“ mit einer COM-Nummer. Fehlt der Eintrag, BOOT und RST wie oben noch einmal drücken. Sind mehrere Einträge zu sehen: Display kurz abziehen, wieder anstecken, BOOT und RST wie oben drücken und den neu erschienenen Eintrag nehmen.
+3. Im Fenster den Eintrag des Displays wählen. Am Mac heißt er **„ESP32-P4“**, unter Windows steht die COM-Nummer dahinter, zum Beispiel **„ESP32-P4 (COM8)“**. Fehlt der Eintrag, BOOT und RST wie oben noch einmal drücken. Sind mehrere Einträge zu sehen: Display kurz abziehen, wieder anstecken, BOOT und RST wie oben drücken und den neu erschienenen Eintrag nehmen.
 4. Auf **Verbinden** klicken. Danach fragt der Installer, ob das Gerät gelöscht werden soll: Den Haken bei **„Erase device“** setzen und die Installation bestätigen.
 5. Warten, bis der Vorgang fertig ist (etwa 2 bis 3 Minuten). Das Kabel in dieser Zeit nicht abziehen und den Browser nicht schließen.
 6. Das Display startet danach neu und zeigt die Sprachauswahl. Falls nicht: einmal kurz **RST** drücken oder das Display kurz vom Strom trennen.
@@ -366,7 +366,7 @@ Im Bericht stehen technische Daten und die letzten Meldungen. Passwörter, Schl�
 ## Hilfe bei Problemen
 
 **Der Installer findet das Display nicht**
-1. Nur Chrome oder Edge am PC oder Mac verwenden (nicht am Handy).
+1. Nur Chrome oder Edge am PC oder Mac verwenden, nicht Safari und nicht am Handy.
 2. Ein anderes USB-Kabel testen. Viele Kabel können nur laden.
 3. Prüfen, ob das Kabel in der Buchse **„USB 2.0“** steckt, nicht in „UART0“.
 4. Einen anderen USB-Anschluss am PC nehmen und andere Programme schließen, die den Anschluss belegen.

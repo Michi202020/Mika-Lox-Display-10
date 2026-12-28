@@ -68,10 +68,10 @@ All pictures come from the firmware itself, with a made-up model house. More pic
 
 - **Elecrow CrowPanel Advanced 10.1" ESP32-P4** (1024 × 600, touch). Available from [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html). **Board V1.2 or V1.3**, both have the same layout; the version is printed on the board. Other displays and a later V2 board are not supported.
 - A **USB data cable** (a charge-only cable does not work).
-- A **PC or Mac with Google Chrome or Microsoft Edge**.
+- A **PC or Mac with Google Chrome or Microsoft Edge**. Safari does not work.
 - A **Loxone Miniserver** on the same network. Tip: create a separate user for the display in Loxone Config, for example "Display". **Important:** give this user the **FTP** right under user rights in Loxone Config. The display uses it to load the icons from the Miniserver. Without the FTP right, the icons are missing.
 - For operation, a **5 V, 2 A power supply** (the display needs up to 10 W), or power over PoE (see below).
-- Only for Zigbee: the Elecrow **Wireless Module (ESP32-H2)**.
+- Only for Zigbee: the Elecrow **Wireless Module (ESP32-H2)**, available from [Elecrow](https://www.elecrow.com/wireless-module-for-crowpanel-advanced-series.html). Select the ESP32-H2 version there, or add the module as an accessory when ordering the display.
 - Only for a network cable: a **USB-C to RJ45 PoE adapter** and a switch with PoE.
 
 ### Network cable with PoE
@@ -98,7 +98,7 @@ Instead of Wi-Fi, the display can also connect by network cable. For this, a PoE
 
 There is a matching black wall frame with room for the PoE adapter, the Zigbee module and two speakers. The microphone has a hole to the front, and the on/off switch can be operated from the left side. The animation, pictures and installation guide are on the [website](https://michi202020.github.io/Mika-Lox-Display-10/en/#gehaeuse). The print files (STL) are coming soon.
 
-> **Important:** a USB-C angle plug (plug to socket), **angled sideways**, is required between the display and the PoE adapter. With a straight plug it does not fit in the housing.
+> **Important:** a USB-C angle plug (plug to socket), **angled sideways**, is required between the display and the PoE adapter. With a straight plug it does not fit in the housing. [Example at BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts): right type, not tested, no more than 13 mm wide at the side.
 
 ![Angle plug in the housing](docs/img/gehaeuse-winkel.jpg)
 
@@ -121,9 +121,9 @@ You do this right in the browser on the [installer page](https://michi202020.git
 
 ### 2. Install
 
-1. Open the [installer page](https://michi202020.github.io/Mika-Lox-Display-10/en/#installieren) in Chrome or Edge.
+1. Open the [installer page](https://michi202020.github.io/Mika-Lox-Display-10/en/#installieren) in Chrome or Edge. On a Mac, do not use Safari; it does not work.
 2. Click **Install**.
-3. Select the display's entry in the window. On a Mac it is called **"ESP32-P4"**, on Windows possibly "USB Serial Device" with a COM number. If the entry is missing, press BOOT and RST again as described above. If you see several entries: unplug the display briefly, plug it back in, press BOOT and RST as described above and take the entry that newly appears.
+3. Select the display's entry in the window. On a Mac it is called **"ESP32-P4"**, on Windows it is followed by the COM number, for example **"ESP32-P4 (COM8)"**. If the entry is missing, press BOOT and RST again as described above. If you see several entries: unplug the display briefly, plug it back in, press BOOT and RST as described above and take the entry that newly appears.
 4. Click **Connect**. The installer then asks whether to erase the device: tick **"Erase device"** and confirm the installation.
 5. Wait until it is finished (about 2 to 3 minutes). Do not unplug the cable or close the browser during this time.
 6. The display then restarts and shows the language selection. If not: press **RST** briefly once, or disconnect the power for a moment.
@@ -368,7 +368,7 @@ The report contains technical data and the latest log messages. Passwords, keys 
 ## Troubleshooting
 
 **The installer doesn't find the display**
-1. Only use Chrome or Edge on a PC or Mac (not on a phone).
+1. Only use Chrome or Edge on a PC or Mac, not Safari and not a phone.
 2. Try another USB cable. Many cables can only charge.
 3. Check that the cable is in the **"USB 2.0"** socket, not in "UART0".
 4. Use another USB port on the PC and close other programs that use the port.

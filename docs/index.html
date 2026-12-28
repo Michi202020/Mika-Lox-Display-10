@@ -27,7 +27,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--green)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 
 /* Kopfzeile */
@@ -205,6 +205,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   section{padding:60px 0}
   .feature{margin-bottom:64px}
 }
+/* Kaufen */
+.shop .card{display:flex;flex-direction:column}
+.shop em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:4px}
+.shop p{margin-bottom:16px}
+.buy{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14.5px}
+.buy .btn{padding:10px 14px;font-size:14.5px;width:100%;justify-content:center}
+
 /* Gehäuse */
 .shots.hs img{aspect-ratio:16/10}
 .hvid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0c0e0d}
@@ -258,6 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <a href="#grundriss">Grundriss</a>
       <a href="#galerie">Galerie</a>
       <a href="#hardware">Hardware</a>
+      <a href="#kaufen">Kaufen</a>
       <a href="#gehaeuse">Gehäuse</a>
       <a href="#installieren">Installieren</a>
       <a href="#lizenz">Lizenz</a>
@@ -290,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       </div>
     </div>
     <div class="hero-dev">
-      <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik"></div>
+      <div class="device tilt"><img src="img/favoriten.png" alt="Favoriten-Seite des Displays mit Licht, Rollladen, Raumklima, Energie und Musik" width="1024" height="600"></div>
       <div class="addons">
         <a class="addon" href="#zigbee" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4M15 7V4M9 12h6l-6 4h6"/></svg><div><em>Zum Einstecken</em><b>Zigbee-Modul</b><span>ESP32-H2 in den Modul-Steckplatz, das Display wird zur Zigbee-Zentrale</span></div></a>
         <a class="addon" href="#hardware" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 20v-3h8v3M8 9V5h8v4M13 2l-2 3h3l-2 3"/></svg><div><em>Zum Einstecken</em><b>Netzwerkkabel mit PoE</b><span>PoE-Adapter an USB: Netzwerk und Strom über ein Kabel</span></div></a>
@@ -306,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <p class="kicker">Alles in einem Gerät</p>
     <h2>Eingebaut und zum Einstecken</h2>
     <p class="sub" style="margin-bottom:0">Mikrofon, Lautsprecher und WLAN sind schon im Display. Das Zigbee-Modul und der PoE-Adapter werden einfach eingesteckt.</p>
-    <img src="img/uebersicht.jpg" alt="Das Display mit Zigbee-Modul und PoE-Adapter zum Einstecken, Mikrofon, Lautsprecher und WLAN eingebaut" style="width:100%;border-radius:18px;margin-top:22px;border:1px solid #26302a">
+    <img src="img/uebersicht.jpg" alt="Das Display mit Zigbee-Modul und PoE-Adapter zum Einstecken, Mikrofon, Lautsprecher und WLAN eingebaut" style="width:100%;border-radius:18px;margin-top:22px;border:1px solid #26302a" width="3200" height="2000">
   </div>
 </section>
 
@@ -329,10 +337,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <h2>Vier Welten. Ein Display.</h2>
     <p class="sub">Loxone, UniFi-Kameras, Zigbee-Geräte und Ihr Grundriss laufen zusammen auf einem Bildschirm an der Wand. Tippen Sie auf eine Rubrik.</p>
     <div class="chapters">
-      <a class="chap" href="#loxone"><img src="img/favoriten.png" alt=""><div><span class="no">01</span><h3>Loxone</h3><p>Licht, Klima, Beschattung, Energie und Musik, wie in der Loxone-App.</p></div></a>
-      <a class="chap" href="#unifi"><img src="img/unifi-4-uebersicht.jpg" alt=""><div><span class="no">02</span><h3>UniFi Kameras</h3><p>Live-Bilder und Aufnahmen aus UniFi Protect, direkt am Display.</p></div></a>
-      <a class="chap" href="#zigbee"><img src="img/zigbee-karte.png" alt=""><div><span class="no">03</span><h3>Zigbee</h3><p>Das Display wird zur Zigbee-Zentrale und verbindet jedes Gerät mit Loxone.</p></div></a>
-      <a class="chap" href="#grundriss"><img src="img/grundriss-eg.jpg" alt=""><div><span class="no">04</span><h3>Grundriss</h3><p>Ihr Haus als lebendiger Plan, mit Licht, Werten und Heizungsschema.</p></div></a>
+      <a class="chap" href="#loxone"><img src="img/favoriten.png" alt="" width="1024" height="600"><div><span class="no">01</span><h3>Loxone</h3><p>Licht, Klima, Beschattung, Energie und Musik, wie in der Loxone-App.</p></div></a>
+      <a class="chap" href="#unifi"><img src="img/unifi-4-uebersicht.jpg" alt="" width="1024" height="600"><div><span class="no">02</span><h3>UniFi Kameras</h3><p>Live-Bilder und Aufnahmen aus UniFi Protect, direkt am Display.</p></div></a>
+      <a class="chap" href="#zigbee"><img src="img/zigbee-karte.png" alt="" width="1024" height="600"><div><span class="no">03</span><h3>Zigbee</h3><p>Das Display wird zur Zigbee-Zentrale und verbindet jedes Gerät mit Loxone.</p></div></a>
+      <a class="chap" href="#grundriss"><img src="img/grundriss-eg.jpg" alt="" width="1024" height="600"><div><span class="no">04</span><h3>Grundriss</h3><p>Ihr Haus als lebendiger Plan, mit Licht, Werten und Heizungsschema.</p></div></a>
     </div>
   </div>
 </section>
@@ -354,8 +362,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/raeume.png" alt="Räume"></div>
-        <div class="device"><img src="img/raum.png" alt="Ein Raum mit seinen Bausteinen"></div>
+        <div class="device"><img src="img/raeume.png" alt="Räume" width="1024" height="600"></div>
+        <div class="device"><img src="img/raum.png" alt="Ein Raum mit seinen Bausteinen" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -370,8 +378,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/licht.png" alt="Lichtsteuerung mit Stimmungen"></div>
-        <div class="device"><img src="img/lichtkreise.png" alt="Lichtkreise einer Stimmung"></div>
+        <div class="device"><img src="img/licht.png" alt="Lichtsteuerung mit Stimmungen" width="1024" height="600"></div>
+        <div class="device"><img src="img/lichtkreise.png" alt="Lichtkreise einer Stimmung" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -386,8 +394,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/raumklima.png" alt="Intelligente Raumregelung"></div>
-        <div class="device"><img src="img/rollladen.png" alt="Rollladen mit Automatik"></div>
+        <div class="device"><img src="img/raumklima.png" alt="Intelligente Raumregelung" width="1024" height="600"></div>
+        <div class="device"><img src="img/rollladen.png" alt="Rollladen mit Automatik" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -402,8 +410,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/energiefluss.png" alt="Energiefluss"></div>
-        <div class="device"><img src="img/wallbox.png" alt="Wallbox"></div>
+        <div class="device"><img src="img/energiefluss.png" alt="Energiefluss" width="1024" height="600"></div>
+        <div class="device"><img src="img/wallbox.png" alt="Wallbox" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -418,8 +426,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/musik.png" alt="Audiozone mit Favoriten"></div>
-        <div class="device"><img src="img/alarm.png" alt="Alarmanlage"></div>
+        <div class="device"><img src="img/musik.png" alt="Audiozone mit Favoriten" width="1024" height="600"></div>
+        <div class="device"><img src="img/alarm.png" alt="Alarmanlage" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -437,8 +445,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <p class="honest"><b>Ehrlich gesagt:</b> Das Live-Bild der Intercom kommt am Display nur mit etwa 2 Bildern pro Sekunde, es ruckelt also. Der Ton läuft dagegen flüssig. Damit es kein Echo gibt, wird das Mikrofon kurz leiser, solange draußen gesprochen wird, also abwechselnd sprechen wie am Funkgerät.</p>
       </div>
       <div class="stack">
-        <div class="device"><img src="img/intercom-sprechen.jpg" alt="Intercom: Gespräch läuft, Knöpfe Auflegen und Mikrofon"></div>
-        <div class="device"><img src="img/intercom-verlauf.jpg" alt="Intercom: letzte Aktivitäten"></div>
+        <div class="device"><img src="img/intercom-sprechen.jpg" alt="Intercom: Gespräch läuft, Knöpfe Auflegen und Mikrofon" width="1024" height="600"></div>
+        <div class="device"><img src="img/intercom-verlauf.jpg" alt="Intercom: letzte Aktivitäten" width="1024" height="600"></div>
       </div>
     </div>
 
@@ -446,10 +454,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <h3>So einfach ist die Einrichtung</h3>
       <p class="sub sm">Nach dem Aufspielen startet ein Assistent. Er fragt nur, was er wirklich braucht. Den Miniserver findet das Display von selbst.</p>
       <div class="shots">
-        <figure><img loading="lazy" src="img/setup-1-sprache.png" alt=""><figcaption><b>1</b>Sprache wählen</figcaption></figure>
-        <figure><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption><b>2</b>WLAN wählen, oder einfach per Kabel</figcaption></figure>
-        <figure><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption><b>3</b>Miniserver wird gefunden</figcaption></figure>
-        <figure><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption><b>4</b>Mit einem Loxone-Benutzer anmelden</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-1-sprache.png" alt="" width="1024" height="600"><figcaption><b>1</b>Sprache wählen</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-2-wlan.png" alt="" width="1024" height="600"><figcaption><b>2</b>WLAN wählen, oder einfach per Kabel</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-3-miniserver.png" alt="" width="1024" height="600"><figcaption><b>3</b>Miniserver wird gefunden</figcaption></figure>
+        <figure><img loading="lazy" src="img/setup-4-anmelden.png" alt="" width="1024" height="600"><figcaption><b>4</b>Mit einem Loxone-Benutzer anmelden</figcaption></figure>
       </div>
       <p class="note">Danach holt sich das Display Uhrzeit, Struktur und Icons selbst vom Miniserver. Fertig, die Favoriten erscheinen.</p>
     </div>
@@ -466,10 +474,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <h3>In vier Schritten verbunden</h3>
       <p class="sub sm">Sie brauchen nur einen API-Schlüssel aus UniFi Protect. Wo es ihn gibt, steht direkt am Display, mit dem passenden Link zu Ihrer Konsole.</p>
       <div class="shots">
-        <figure><img loading="lazy" src="img/unifi-1-menue.png" alt=""><figcaption><b>1</b>Menü › UniFi Kameras antippen</figcaption></figure>
-        <figure><img loading="lazy" src="img/unifi-2-konsole.png" alt=""><figcaption><b>2</b>Die Konsole wird im Netz gefunden</figcaption></figure>
-        <figure><img loading="lazy" src="img/unifi-3-schluessel.png" alt=""><figcaption><b>3</b>API-Schlüssel einfügen, „Verbinden“</figcaption></figure>
-        <figure><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt=""><figcaption><b>4</b>Fertig: alle Kameras auf einen Blick</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-1-menue.png" alt="" width="1024" height="600"><figcaption><b>1</b>Menü › UniFi Kameras antippen</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-2-konsole.png" alt="" width="1024" height="600"><figcaption><b>2</b>Die Konsole wird im Netz gefunden</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-3-schluessel.png" alt="" width="1024" height="600"><figcaption><b>3</b>API-Schlüssel einfügen, „Verbinden“</figcaption></figure>
+        <figure><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt="" width="1024" height="600"><figcaption><b>4</b>Fertig: alle Kameras auf einen Blick</figcaption></figure>
       </div>
     </div>
 
@@ -484,7 +492,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
         <div class="honest"><b>Ehrlich gesagt: kein 4K.</b> Der Prozessor im Display kann keine hochauflösenden Videos entschlüsseln. Das Display holt deshalb den kleinen Videostrom der Kamera: <b>640 × 360 Bildpunkte</b> mit bis zu etwa 20 Bildern pro Sekunde, dabei kann das Bild kurz stocken. Für den Blick zur Tür reicht das gut, für Details nehmen Sie die UniFi-App. Die Kamera muss H.264 senden („Erweiterte Kodierung“ in Protect aus).</div>
       </div>
-      <div class="device"><img loading="lazy" src="img/unifi-live.jpg" alt="Live-Bild einer Kamera"></div>
+      <div class="device"><img loading="lazy" src="img/unifi-live.jpg" alt="Live-Bild einer Kamera" width="1024" height="600"></div>
     </div>
 
     <div class="feature rev">
@@ -499,8 +507,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt="Aufnahmen einer Kamera"></div>
-        <div class="device"><img loading="lazy" src="img/unifi-abspielen.jpg" alt="Aufnahme abspielen"></div>
+        <div class="device"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt="Aufnahmen einer Kamera" width="1024" height="600"></div>
+        <div class="device"><img loading="lazy" src="img/unifi-abspielen.jpg" alt="Aufnahme abspielen" width="1024" height="600"></div>
       </div>
     </div>
   </div>
@@ -516,12 +524,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <h3>Gerät anlernen und mit Loxone verbinden</h3>
       <p class="sub sm">Modul einstecken, Gerät suchen, Wert antippen, Loxone-Baustein wählen. Mehr ist es nicht.</p>
       <div class="shots s3">
-        <figure><img loading="lazy" src="img/zigbee-1-modul.png" alt=""><figcaption><b>1</b>Modul <a href="#zigbee-modul">einrichten</a> und einstecken: „ESP32-H2 gefunden“</figcaption></figure>
-        <figure><img loading="lazy" src="img/zigbee-2-suchen.png" alt=""><figcaption><b>2</b>„Geräte suchen“ und am Gerät die Taste halten</figcaption></figure>
-        <figure><img loading="lazy" src="img/zigbee.png" alt=""><figcaption><b>3</b>Das Gerät steht mit allen Werten in der Liste</figcaption></figure>
-        <figure><img loading="lazy" src="img/zigbee-3-geraet.png" alt=""><figcaption><b>4</b>Gerät antippen: Art, Modell, Signal, Werte</figcaption></figure>
-        <figure><img loading="lazy" src="img/zigbee-4-baustein.png" alt=""><figcaption><b>5</b>Wert antippen und Loxone-Baustein wählen</figcaption></figure>
-        <figure><img loading="lazy" src="img/zigbee-5-verbunden.png" alt=""><figcaption><b>6</b>Verbunden, in beide Richtungen</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-1-modul.png" alt="" width="1024" height="600"><figcaption><b>1</b>Modul <a href="#zigbee-modul">einrichten</a> und einstecken: „ESP32-H2 gefunden“</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-2-suchen.png" alt="" width="1024" height="600"><figcaption><b>2</b>„Geräte suchen“ und am Gerät die Taste halten</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee.png" alt="" width="1024" height="600"><figcaption><b>3</b>Das Gerät steht mit allen Werten in der Liste</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-3-geraet.png" alt="" width="1024" height="600"><figcaption><b>4</b>Gerät antippen: Art, Modell, Signal, Werte</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-4-baustein.png" alt="" width="1024" height="600"><figcaption><b>5</b>Wert antippen und Loxone-Baustein wählen</figcaption></figure>
+        <figure><img loading="lazy" src="img/zigbee-5-verbunden.png" alt="" width="1024" height="600"><figcaption><b>6</b>Verbunden, in beide Richtungen</figcaption></figure>
       </div>
       <p class="note">In Loxone Config legen Sie dafür nur einen Schalter oder einen virtuellen Eingang an. Welcher Baustein zu welchem Wert passt, steht in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#zigbee-mit-zusatzmodul">Anleitung</a>.</p>
     </div>
@@ -536,7 +544,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
           <li>Eigene Namen mit Umlauten</li>
         </ul>
       </div>
-      <div class="device"><img loading="lazy" src="img/zigbee-karte.png" alt="Zigbee-Netzwerkübersicht"></div>
+      <div class="device"><img loading="lazy" src="img/zigbee-karte.png" alt="Zigbee-Netzwerkübersicht" width="1024" height="600"></div>
     </div>
 
     <div class="feature rev">
@@ -550,8 +558,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         </ul>
       </div>
       <div class="stack">
-        <div class="device"><img loading="lazy" src="img/zigbee-thermostat.png" alt="Heizkörperthermostat"></div>
-        <div class="device"><img loading="lazy" src="img/zigbee-werte.png" alt="Werte einer Steckdose"></div>
+        <div class="device"><img loading="lazy" src="img/zigbee-thermostat.png" alt="Heizkörperthermostat" width="1024" height="600"></div>
+        <div class="device"><img loading="lazy" src="img/zigbee-werte.png" alt="Werte einer Steckdose" width="1024" height="600"></div>
       </div>
     </div>
     <p class="note">Benötigt das Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Das Modul bekommt vorher einmalig die Zigbee-Funk-Firmware, ebenfalls mit einem Klick aus dem Browser: <a href="#zigbee-modul">Zigbee-Modul einrichten</a>.</p>
@@ -572,7 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <button data-i="3">Warmwasser</button>
         <button data-i="4">Bedienung im Plan</button>
       </div>
-      <div class="device big"><img id="pimg" src="img/grundriss-eg.jpg" alt="Grundriss am Display"></div>
+      <div class="device big"><img id="pimg" src="img/grundriss-eg.jpg" alt="Grundriss am Display" width="1024" height="600"></div>
       <p class="pcap" id="pcap">Erdgeschoss: Im Wohnzimmer brennt Licht, der Raum leuchtet. Symbole für Licht, Rollläden, Terrassentür, Steckdose, Bewegungsmelder und Lüftung, dazu die Raumtemperaturen.</p>
     </div>
 
@@ -582,7 +590,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <p>Zwei Beispiele vom Display: eine Heizung mit Gaskessel und Flamme, Mischer, Heizkreispumpe, Heizkörpern, Rückschlagventil und Ausdehnungsgefäß, und ein Warmwasserspeicher mit Wendel, Ladepumpe, Zapfstellen, Zirkulation und Kaltwasser. Das Wasser fließt sichtbar, Pumpen drehen sich, der Speicher zeigt seine Temperatur als Farbe.</p>
         <p>Zum Vorzeigen ohne echte Anlage markieren Sie eine Etage im Editor als <b>Vorführseite</b>. Dann laufen dort alle Elemente ohne Loxone-Baustein mit festen Vorführwerten.</p>
       </div>
-      <div class="device"><video src="img/grundriss-vorfuehrung.mp4" poster="img/grundriss-vorfuehrung.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vorführung: Heizung und Warmwasser im Grundriss" style="width:100%;height:auto;display:block;border-radius:inherit"></video></div>
+      <div class="device"><video src="img/grundriss-vorfuehrung.mp4" poster="img/grundriss-vorfuehrung.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vorführung: Heizung und Warmwasser im Grundriss" style="width:100%;height:auto;aspect-ratio:848/488;display:block;border-radius:inherit"></video></div>
     </div>
 
     <div class="feature">
@@ -599,7 +607,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
           <li>Simulation zum Ausprobieren, ohne etwas in Loxone zu schalten</li>
         </ul>
       </div>
-      <div class="device"><img loading="lazy" src="img/grundriss-editor.jpg" alt="Grundriss-Editor im Browser" style="aspect-ratio:auto"></div>
+      <div class="device"><img loading="lazy" src="img/grundriss-editor.jpg" alt="Grundriss-Editor im Browser" style="aspect-ratio:1600/960" width="1600" height="960"></div>
     </div>
 
     <div class="howto">
@@ -629,53 +637,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <button data-f="system">Einrichtung &amp; Menü</button>
     </div>
     <div class="gal" id="gal">
-      <figure data-k="loxone"><img loading="lazy" src="img/favoriten.png" alt=""><figcaption>Favoriten</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/raeume.png" alt=""><figcaption>Räume</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/kategorien.png" alt=""><figcaption>Kategorien</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/raum.png" alt=""><figcaption>Ein Raum mit seinen Bausteinen</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/licht.png" alt=""><figcaption>Lichtsteuerung mit Stimmungen</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/lichtkreise.png" alt=""><figcaption>Lichtkreise und Helligkeit</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/raumklima.png" alt=""><figcaption>Intelligente Raumregelung</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/rollladen.png" alt=""><figcaption>Rollladen mit Automatik</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/energiefluss.png" alt=""><figcaption>Energiefluss</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/wallbox.png" alt=""><figcaption>Wallbox</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/musik.png" alt=""><figcaption>Audiozone</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/alarm.png" alt=""><figcaption>Alarmanlage</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/intercom-klingel.jpg" alt=""><figcaption>Intercom: es klingelt</figcaption></figure>
-      <figure data-k="loxone"><img loading="lazy" src="img/intercom-sprechen.jpg" alt=""><figcaption>Intercom: Gespräch am Display</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt=""><figcaption>UniFi: alle Kameras</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-live.jpg" alt=""><figcaption>UniFi: Live-Bild</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt=""><figcaption>UniFi: Aufnahmen</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-abspielen.jpg" alt=""><figcaption>UniFi: Aufnahme abspielen</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-2-konsole.png" alt=""><figcaption>UniFi: Konsole gefunden</figcaption></figure>
-      <figure data-k="unifi"><img loading="lazy" src="img/unifi-konto.png" alt=""><figcaption>UniFi: Konto für Aufnahmen</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee.png" alt=""><figcaption>Zigbee: Geräteliste</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-karte.png" alt=""><figcaption>Zigbee: Netzwerkübersicht</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-3-geraet.png" alt=""><figcaption>Zigbee: Steckdose</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-thermostat.png" alt=""><figcaption>Zigbee: Heizkörperthermostat</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-4-baustein.png" alt=""><figcaption>Zigbee: Loxone-Baustein wählen</figcaption></figure>
-      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-5-verbunden.png" alt=""><figcaption>Zigbee: mit Loxone verbunden</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-eg.jpg" alt=""><figcaption>Grundriss: Erdgeschoss</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-og.jpg" alt=""><figcaption>Grundriss: Obergeschoss</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-heizung.jpg" alt=""><figcaption>Grundriss: Vorführung Heizung</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-warmwasser.jpg" alt=""><figcaption>Grundriss: Vorführung Warmwasser</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-details.jpg" alt=""><figcaption>Grundriss: Licht direkt im Plan bedienen</figcaption></figure>
-      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor.jpg" alt=""><figcaption>Grundriss-Editor im Browser</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/favoriten.png" alt="" width="1024" height="600"><figcaption>Favoriten</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raeume.png" alt="" width="1024" height="600"><figcaption>Räume</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/kategorien.png" alt="" width="1024" height="600"><figcaption>Kategorien</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raum.png" alt="" width="1024" height="600"><figcaption>Ein Raum mit seinen Bausteinen</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/licht.png" alt="" width="1024" height="600"><figcaption>Lichtsteuerung mit Stimmungen</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/lichtkreise.png" alt="" width="1024" height="600"><figcaption>Lichtkreise und Helligkeit</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/raumklima.png" alt="" width="1024" height="600"><figcaption>Intelligente Raumregelung</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/rollladen.png" alt="" width="1024" height="600"><figcaption>Rollladen mit Automatik</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/energiefluss.png" alt="" width="1024" height="600"><figcaption>Energiefluss</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/wallbox.png" alt="" width="1024" height="600"><figcaption>Wallbox</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/musik.png" alt="" width="1024" height="600"><figcaption>Audiozone</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/alarm.png" alt="" width="1024" height="600"><figcaption>Alarmanlage</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/intercom-klingel.jpg" alt="" width="1024" height="600"><figcaption>Intercom: es klingelt</figcaption></figure>
+      <figure data-k="loxone"><img loading="lazy" src="img/intercom-sprechen.jpg" alt="" width="1024" height="600"><figcaption>Intercom: Gespräch am Display</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-4-uebersicht.jpg" alt="" width="1024" height="600"><figcaption>UniFi: alle Kameras</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-live.jpg" alt="" width="1024" height="600"><figcaption>UniFi: Live-Bild</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-aufnahmen.jpg" alt="" width="1024" height="600"><figcaption>UniFi: Aufnahmen</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-abspielen.jpg" alt="" width="1024" height="600"><figcaption>UniFi: Aufnahme abspielen</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-2-konsole.png" alt="" width="1024" height="600"><figcaption>UniFi: Konsole gefunden</figcaption></figure>
+      <figure data-k="unifi"><img loading="lazy" src="img/unifi-konto.png" alt="" width="1024" height="600"><figcaption>UniFi: Konto für Aufnahmen</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee.png" alt="" width="1024" height="600"><figcaption>Zigbee: Geräteliste</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-karte.png" alt="" width="1024" height="600"><figcaption>Zigbee: Netzwerkübersicht</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-3-geraet.png" alt="" width="1024" height="600"><figcaption>Zigbee: Steckdose</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-thermostat.png" alt="" width="1024" height="600"><figcaption>Zigbee: Heizkörperthermostat</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-4-baustein.png" alt="" width="1024" height="600"><figcaption>Zigbee: Loxone-Baustein wählen</figcaption></figure>
+      <figure data-k="zigbee"><img loading="lazy" src="img/zigbee-5-verbunden.png" alt="" width="1024" height="600"><figcaption>Zigbee: mit Loxone verbunden</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-eg.jpg" alt="" width="1024" height="600"><figcaption>Grundriss: Erdgeschoss</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-og.jpg" alt="" width="1024" height="600"><figcaption>Grundriss: Obergeschoss</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-heizung.jpg" alt="" width="1024" height="600"><figcaption>Grundriss: Vorführung Heizung</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-vorf-warmwasser.jpg" alt="" width="1024" height="600"><figcaption>Grundriss: Vorführung Warmwasser</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-details.jpg" alt="" width="1024" height="600"><figcaption>Grundriss: Licht direkt im Plan bedienen</figcaption></figure>
+      <figure data-k="grundriss"><img loading="lazy" src="img/grundriss-editor.jpg" alt="" width="1600" height="960"><figcaption>Grundriss-Editor im Browser</figcaption></figure>
       
-      <figure data-k="system"><img loading="lazy" src="img/setup-1-sprache-en.png" alt=""><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt=""><figcaption>Einrichtung: WLAN oder Kabel</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/netzwerk.png" alt=""><figcaption>Menü › Netzwerk: per Kabel verbunden</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/ip-einstellungen.png" alt=""><figcaption>Feste IP-Adresse einstellen</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-3-miniserver.png" alt=""><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-4-anmelden.png" alt=""><figcaption>Einrichtung: Anmelden</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-6-lizenz.png" alt=""><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/setup-9-fertig.png" alt=""><figcaption>Einrichtung: Fertig</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/unifi-1-menue.png" alt=""><figcaption>Menü: Funktionen und Anzeige</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/menue.png" alt=""><figcaption>Menü: System</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/bildschirmschoner.png" alt=""><figcaption>Bildschirmschoner mit Nachtzeit</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/bildschirmschoner-tage.png" alt=""><figcaption>Nachtzeit je Wochentag</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/updates.png" alt=""><figcaption>Updates über das Netz</figcaption></figure>
-      <figure data-k="system"><img loading="lazy" src="img/lizenz.png" alt=""><figcaption>Lizenz während der Demo</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-1-sprache-en.png" alt="" width="1024" height="600"><figcaption>Einrichtung: Sprache (Englisch ist Standard)</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-2-wlan.png" alt="" width="1024" height="600"><figcaption>Einrichtung: WLAN oder Kabel</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/netzwerk.png" alt="" width="1024" height="600"><figcaption>Menü › Netzwerk: per Kabel verbunden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/ip-einstellungen.png" alt="" width="1024" height="600"><figcaption>Feste IP-Adresse einstellen</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-3-miniserver.png" alt="" width="1024" height="600"><figcaption>Einrichtung: Miniserver gefunden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-4-anmelden.png" alt="" width="1024" height="600"><figcaption>Einrichtung: Anmelden</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-6-lizenz.png" alt="" width="1024" height="600"><figcaption>Einrichtung: Lizenz oder 10 Tage testen</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/setup-9-fertig.png" alt="" width="1024" height="600"><figcaption>Einrichtung: Fertig</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/unifi-1-menue.png" alt="" width="1024" height="600"><figcaption>Menü: Funktionen und Anzeige</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/menue.png" alt="" width="1024" height="600"><figcaption>Menü: System</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/bildschirmschoner.png" alt="" width="1024" height="600"><figcaption>Bildschirmschoner mit Nachtzeit</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/bildschirmschoner-tage.png" alt="" width="1024" height="600"><figcaption>Nachtzeit je Wochentag</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/updates.png" alt="" width="1024" height="600"><figcaption>Updates über das Netz</figcaption></figure>
+      <figure data-k="system"><img loading="lazy" src="img/lizenz.png" alt="" width="1024" height="600"><figcaption>Lizenz während der Demo</figcaption></figure>
     </div>
   </div>
 </section>
@@ -690,9 +698,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <div class="card"><h3>Loxone Miniserver</h3><p>Im selben Netz wie das Display, mit einem eigenen Benutzer für das Display (zum Beispiel „Display“). Wichtig: Diesem Benutzer in Loxone Config das Recht <b>FTP</b> geben, damit das Display die Icons vom Miniserver laden kann.</p></div>
       <div class="card"><h3>Strom: Netzteil oder PoE</h3><p>Das Display braucht bis zu 10 W. Entweder ein Netzteil mit 5 V, 2 A, oder der PoE-Adapter unten, dann kommt der Strom über das Netzwerkkabel. Zum Aufspielen reicht ein USB-Anschluss am PC.</p></div>
     </div>
+    <h3 class="h3big" id="kaufen" style="margin-top:46px">Direkt kaufen</h3>
+    <p class="sub sm">Mit einem Klick zum passenden Produkt. Beim Display können Sie das Zigbee-Modul ESP32-H2 gleich als Zubehör mitbestellen.</p>
+    <div class="cards shop">
+      <div class="card"><em>Grundgerät</em><h3>CrowPanel Advanced 10.1"</h3><p>Das Display von Elecrow mit ESP32-P4.</p><div class="buy"><a class="btn btn-g" href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html" target="_blank" rel="noopener">Bei Elecrow kaufen</a></div></div>
+      <div class="card"><em>Für Zigbee</em><h3>Wireless Module ESP32-H2</h3><p>Beim Modul die Version <b>ESP32-H2</b> auswählen. Die anderen Versionen (LoRa, nRF2401) können kein Zigbee.</p><div class="buy"><a class="btn btn-g" href="https://www.elecrow.com/wireless-module-for-crowpanel-advanced-series.html" target="_blank" rel="noopener">Bei Elecrow kaufen</a></div></div>
+      <div class="card"><em>Für Netzwerkkabel</em><h3>InLine PoE-Adapter 33380J</h3><p>USB-C zu RJ45 mit Überspannungsschutz. Nur dieser wird unterstützt.</p><div class="buy"><a class="btn btn-g" href="https://www.kaufland.de/product/544909484/" target="_blank" rel="noopener">Bei Kaufland kaufen</a><a href="https://www.google.com/search?q=InLine+33380J" target="_blank" rel="noopener">Weitere Händler</a><a href="https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz" target="_blank" rel="noopener">Hersteller</a></div></div>
+      <div class="card"><em>Fürs Gehäuse mit PoE</em><h3>USB-C-Winkelstecker, seitlich</h3><p>Beispiel mit passender Bauform, von uns nicht getestet. Er darf seitlich höchstens 13 mm breit sein.</p><div class="buy"><a class="btn btn-g" href="https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts" target="_blank" rel="noopener">Bei BerryBase kaufen</a><a href="#winkelstecker">Worauf achten?</a></div></div>
+    </div>
     <h3 class="h3big" style="margin-top:46px">Zubehör zum Einstecken</h3>
     <div class="cards" style="grid-template-columns:repeat(2,1fr);align-items:start">
-      <div class="card"><h3>Zigbee-Modul</h3><p>Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz. Damit wird das Display zur Zigbee-Zentrale. Die Firmware für das Modul spielen Sie <a href="#zigbee-modul">hier im Browser</a> auf.</p></div>
+      <div class="card"><h3>Zigbee-Modul</h3><p>Elecrow „Wireless Module (ESP32-H2)“ für den Modul-Steckplatz, erhältlich bei <a href="https://www.elecrow.com/wireless-module-for-crowpanel-advanced-series.html" target="_blank" rel="noopener">Elecrow</a>. Damit wird das Display zur Zigbee-Zentrale. Die Firmware für das Modul spielen Sie <a href="#zigbee-modul">hier im Browser</a> auf.</p></div>
       <div class="card"><h3>Netzwerkkabel mit PoE</h3><p>Ein PoE-Adapter von USB-C auf RJ45 an der Buchse „USB 2.0“ auf der Rückseite. Unterstützt wird nur der getestete <b>InLine® USB-C zu RJ45 PoE-Adapter, mit Überspannungsschutz</b>, Artikelnummer <b>33380J</b> (EAN 4043718341030, 10 W, 10/100 Mbit, PoE nach 802.3af). <a href="https://www.inline-info.com/InLine-USB-C-zu-RJ45-PoE-Adapter-mit-UEberspannungsschutz" target="_blank" rel="noopener">Beim Hersteller ansehen</a> · <a href="https://www.google.com/search?q=InLine+33380J" target="_blank" rel="noopener">Bei Google suchen</a>. Andere Adapter werden nicht unterstützt. Der Adapter holt den Strom aus dem Netzwerkkabel und versorgt das Display gleich mit, ein Netzteil ist dann nicht nötig. Dafür braucht es einen PoE-Switch oder einen PoE-Injektor.</p>
       <p style="margin-top:10px">Einstecken genügt, auch im laufenden Betrieb. Mit Kabel ist das WLAN immer aus, ohne Kabel geht das Display nach einigen Sekunden von selbst wieder ins WLAN. Feste IP-Adressen lassen sich für Kabel und WLAN einstellen.</p>
       <p style="margin-top:10px"><b>Wichtig:</b> Die Buchse „USB 2.0“ gibt selbst keinen Strom ab. Ein einfacher USB-Netzwerkadapter ohne PoE funktioniert dort deshalb nicht. PoE nach 802.3af liefert bis 10 W, das Display braucht bei voller Helligkeit 8 bis 10 W. Das reicht, ist aber knapp.</p></div>
@@ -712,39 +728,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <h3 class="h3big">Alle Teile auf einen Blick</h3>
     <p class="sub sm">Gedruckt werden nur drei Teile: Rahmen, Wandplatte und Schalterschieber.</p>
-    <figure class="hbig"><img loading="lazy" src="img/gehaeuse-explosion.jpg" alt="Alle Teile auf einen Blick"><figcaption hidden>Alle Teile auf einen Blick</figcaption></figure>
+    <figure class="hbig"><img loading="lazy" src="img/gehaeuse-explosion.jpg" alt="Alle Teile auf einen Blick" width="1600" height="1000"><figcaption hidden>Alle Teile auf einen Blick</figcaption></figure>
     <ul class="legend"><li><b>1</b><span>Wandplatte</span></li><li><b>2</b><span>PoE-Adapter mit Netzwerkkabel</span></li><li><b>3</b><span>USB-C-Winkelstecker</span></li><li><b>4</b><span>Display</span></li><li><b>5</b><span>Lautsprecher, links und rechts</span></li><li><b>6</b><span>Rahmen</span></li><li><b>7</b><span>Schalterschieber</span></li></ul>
 
     <div class="feature" style="margin-top:96px">
       <div class="txt"><h3>PoE-Adapter: liegt quer unter dem Display</h3><p>Der InLine-Adapter 33380J liegt in seinem Halter auf der Wandplatte. Zwei Kabelbinder halten ihn fest. Das Netzwerkkabel kommt aus der Dose und wird einfach eingesteckt, es bleibt also jederzeit abziehbar. Der Halter ist oben und unten offen, damit Luft an den Adapter kommt.</p><ul class="legend"><li><b>1</b><span>PoE-Adapter InLine 33380J</span></li><li><b>2</b><span>USB-C-Kabel des Adapters, führt links am Display nach oben</span></li><li><b>3</b><span>Netzwerkkabel mit PoE aus der Wanddose</span></li><li><b>4</b><span>Kabelbinder, durch die Schlitze in der Platte gezogen</span></li></ul></div>
-      <figure class="hbig"><img loading="lazy" src="img/gehaeuse-poe.jpg" alt="PoE-Adapter: liegt quer unter dem Display"><figcaption hidden>PoE-Adapter: liegt quer unter dem Display</figcaption></figure>
+      <figure class="hbig"><img loading="lazy" src="img/gehaeuse-poe.jpg" alt="PoE-Adapter: liegt quer unter dem Display" width="1600" height="1000"><figcaption hidden>PoE-Adapter: liegt quer unter dem Display</figcaption></figure>
     </div>
 
     <div class="must" id="winkelstecker">
-      <div><h3>Wichtig: USB-C-Winkelstecker nötig</h3><p>Zwischen die Buchse „USB 2.0“ und das Kabel des PoE-Adapters gehört ein <b>USB-C-Winkelstecker</b>. Ein gerader Stecker passt nicht ins Gehäuse. Sie brauchen einen Adapter von USB-C-Stecker auf USB-C-Buchse, der <b>seitlich</b> abwinkelt. Das Kabel läuft dann am Display entlang nach unten. Neben der Buchse sind 13 mm Platz.</p>
+      <div><h3>Wichtig: USB-C-Winkelstecker nötig</h3><p>Zwischen die Buchse „USB 2.0“ und das Kabel des PoE-Adapters gehört ein <b>USB-C-Winkelstecker</b>. Ein gerader Stecker passt nicht ins Gehäuse. Sie brauchen einen Adapter von USB-C-Stecker auf USB-C-Buchse, der <b>seitlich</b> abwinkelt. Das Kabel läuft dann am Display entlang nach unten. Neben der Buchse sind 13 mm Platz. <a href="https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts" target="_blank" rel="noopener">Beispiel bei BerryBase</a> (nicht getestet)</p>
         <div class="plugs"><div class="ok"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="46" y="27" width="25" height="19" rx="4" fill="#5fd64a"/><rect x="46" y="40" width="18" height="16" rx="3" fill="#5fd64a"/><rect x="47" y="57" width="16" height="19" rx="3" fill="#6b747a"/><path d="M55 76v16" stroke="#6b747a" stroke-width="6" stroke-linecap="round"/></svg><b>Richtig</b>seitlich abgewinkelt, Kabel nach unten</div><div><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="28" y="29" width="43" height="15" rx="3" fill="#6b747a"/><path d="M28 36H8" stroke="#6b747a" stroke-width="6" stroke-linecap="round"/><path d="M25 26l16 20M41 26L25 46" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/></svg><b>Passt nicht</b>gerader Stecker stößt an die Gehäusewand</div><div><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="28" y="4" width="8" height="92" rx="2" fill="#4a524d"/><rect x="78" y="8" width="34" height="84" rx="4" fill="#12493a" stroke="#2c7a60"/><rect x="70" y="30" width="14" height="13" rx="2" fill="#c9ced2"/><rect x="46" y="27" width="25" height="19" rx="4" fill="#6b747a"/><circle cx="54" cy="36.500" r="7" fill="#0c0e0d" stroke="#ff9f43" stroke-width="2.500"/><circle cx="54" cy="36.500" r="2" fill="#ff9f43"/><path d="M45 58l18 18M63 58L45 76" stroke="#ff6b5e" stroke-width="4" stroke-linecap="round"/></svg><b>Passt nicht</b>nach vorne oder hinten abgewinkelt</div></div></div>
-      <div><figure class="hbig"><img loading="lazy" src="img/gehaeuse-winkel.jpg" alt="Wichtig: USB-C-Winkelstecker nötig"><figcaption hidden>Wichtig: USB-C-Winkelstecker nötig</figcaption></figure><ul class="legend" style="grid-template-columns:1fr"><li><b>1</b><span>Winkelstecker in der Buchse „USB 2.0“</span></li><li><b>2</b><span>USB-C-Stecker des PoE-Adapters</span></li></ul></div>
+      <div><figure class="hbig"><img loading="lazy" src="img/gehaeuse-winkel.jpg" alt="Wichtig: USB-C-Winkelstecker nötig" width="1600" height="1000"><figcaption hidden>Wichtig: USB-C-Winkelstecker nötig</figcaption></figure><ul class="legend" style="grid-template-columns:1fr"><li><b>1</b><span>Winkelstecker in der Buchse „USB 2.0“</span></li><li><b>2</b><span>USB-C-Stecker des PoE-Adapters</span></li></ul></div>
     </div>
 
     <div class="feature rev">
       <div class="txt"><h3>Lautsprecher: Klang zur Seite</h3><p>Unten links und rechts sitzt je ein Lautsprecher (30 × 20 × 7,5 mm) in einer eigenen Tasche. Der Ton kommt durch die Schlitze in der Seitenwand.</p><ul><li>Von hinten einlegen, die Membran zeigt nach außen</li><li>Kleine Abstandhalter halten die Membran von den Schlitzen fern</li><li>Das Kabel geht oben in der Mitte heraus und wird unten an der Platine angesteckt: ein Lautsprecher ganz links, einer ganz rechts</li><li>Die Wandplatte schließt die Tasche, ein Stück Schaumstoff dazwischen hält den Lautsprecher fest</li></ul><ul class="legend"><li><b>1</b><span>Lautsprecherbuchsen, links und rechts außen</span></li><li><b>2</b><span>Lautsprecher in ihren Taschen</span></li><li><b>3</b><span>Buchse für einen Akku, hier <strong>keinen</strong> Lautsprecher anstecken</span></li></ul></div>
-      <div class="hpair"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-lsbuchsen.jpg" alt="Lautsprecher: Klang zur Seite"><figcaption hidden>Rückseite: beide Lautsprecher angesteckt</figcaption></figure><div class="hduo"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-lautsprecher.jpg" alt="Lautsprecher: Klang zur Seite"><figcaption hidden>Lautsprecher in der Tasche, Stecker auf der Platine</figcaption></figure><figure class="hbig"><img loading="lazy" src="img/gehaeuse-schlitze.jpg" alt="Lautsprecher: Klang zur Seite"><figcaption hidden>Schallschlitze unten in der Seitenwand</figcaption></figure></div></div>
+      <div class="hpair"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-lsbuchsen.jpg" alt="Lautsprecher: Klang zur Seite" width="1600" height="1000"><figcaption hidden>Rückseite: beide Lautsprecher angesteckt</figcaption></figure><div class="hduo"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-lautsprecher.jpg" alt="Lautsprecher: Klang zur Seite" width="1600" height="1000"><figcaption hidden>Lautsprecher in der Tasche, Stecker auf der Platine</figcaption></figure><figure class="hbig"><img loading="lazy" src="img/gehaeuse-schlitze.jpg" alt="Lautsprecher: Klang zur Seite" width="1600" height="1000"><figcaption hidden>Schallschlitze unten in der Seitenwand</figcaption></figure></div></div>
     </div>
 
     <div class="feature">
       <div class="txt"><h3>Mikrofon: eine kleine Bohrung vorne</h3><p>Oben neben dem Bildschirm führt ein kurzer Kanal vom Mikrofon auf der Platine gerade nach vorne. So bleibt das Mikrofon frei, obwohl das Display im Rahmen sitzt.</p><ul class="legend"><li><b>1</b><span>Schallkanal, 2 mm Durchmesser</span></li><li><b>2</b><span>Mikrofon auf der Platine</span></li><li><b>3</b><span>Vorderseite des Rahmens</span></li></ul></div>
-      <div class="hpair"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-mikrofon.jpg" alt="Mikrofon: eine kleine Bohrung vorne"><figcaption hidden>Mikrofonbohrung in der Vorderseite</figcaption></figure><figure class="hbig"><img loading="lazy" src="img/gehaeuse-micschnitt.jpg" alt="Mikrofon: eine kleine Bohrung vorne"><figcaption hidden>Schnitt durch die Mikrofonbohrung</figcaption></figure></div>
+      <div class="hpair"><figure class="hbig"><img loading="lazy" src="img/gehaeuse-mikrofon.jpg" alt="Mikrofon: eine kleine Bohrung vorne" width="1600" height="1000"><figcaption hidden>Mikrofonbohrung in der Vorderseite</figcaption></figure><figure class="hbig"><img loading="lazy" src="img/gehaeuse-micschnitt.jpg" alt="Mikrofon: eine kleine Bohrung vorne" width="1600" height="1000"><figcaption hidden>Schnitt durch die Mikrofonbohrung</figcaption></figure></div>
     </div>
 
     <div class="feature rev">
       <div class="txt"><h3>Ein- und Ausschalter außen an der Seite</h3><p>Der Schiebeschalter des Displays sitzt eigentlich innen auf der Platine. Ein kleiner Schieber überträgt ihn nach außen an die linke Seite.</p><ul><li>Nach oben: ON, nach unten: OFF, beides im Gehäuse eingeprägt</li><li>Griffrillen, gut mit dem Daumen zu schieben</li><li>Zum Ausschalten muss nichts abgenommen werden</li></ul></div>
-      <figure class="hbig"><img loading="lazy" src="img/gehaeuse-schalter.jpg" alt="Ein- und Ausschalter außen an der Seite"><figcaption hidden>Ein- und Ausschalter außen an der Seite</figcaption></figure>
+      <figure class="hbig"><img loading="lazy" src="img/gehaeuse-schalter.jpg" alt="Ein- und Ausschalter außen an der Seite" width="1600" height="1000"><figcaption hidden>Ein- und Ausschalter außen an der Seite</figcaption></figure>
     </div>
 
     <div class="howto" style="margin-top:0">
       <h3>So bauen Sie alles ein</h3>
       <p class="sub sm">Acht Schritte, ein Schraubendreher genügt. Die <a href="#installieren">Firmware</a> am besten vorher aufspielen, denn im Gehäuse kommen Sie nicht mehr an die Tasten BOOT und RST.</p>
-      <div class="shots hs"><figure><img loading="lazy" src="img/gehaeuse-schritt1.jpg" alt=""><figcaption><b>1</b><span>Lautsprecher von hinten in die beiden Taschen legen, Membran nach außen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt2.jpg" alt=""><figcaption><b>2</b><span>Winkelstecker in die Buchse „USB 2.0“ stecken, bevor das Display in den Rahmen kommt. Danach ist dafür kein Platz mehr.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-display.jpg" alt=""><figcaption><b>3</b><span>Lautsprecher ganz links und ganz rechts unten an der Platine anstecken, das Display von hinten einlegen und mit vier Schrauben befestigen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt4.jpg" alt=""><figcaption><b>4</b><span>Schalterschieber von hinten in die Kerbe legen, sodass er über der Nase des Schalters sitzt.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-platte.jpg" alt=""><figcaption><b>5</b><span>Wandplatte auf die Unterputzdose schrauben. Die Löcher passen für 60 mm (Deutschland, China, UK) und 83,3 mm (USA).</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-poe.jpg" alt=""><figcaption><b>6</b><span>PoE-Adapter in den Halter legen, mit Kabelbindern sichern und das Netzwerkkabel einstecken.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-einhaengen.jpg" alt=""><figcaption><b>7</b><span>USB-C-Kabel des Adapters in den Winkelstecker stecken. Rahmen oben einhängen und unten an die Wand klappen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt8.jpg" alt=""><figcaption><b>8</b><span>Oben und unten je zwei Senkkopfschrauben eindrehen, sie sitzen bündig. Schalter auf ON, fertig.</span></figcaption></figure></div>
+      <div class="shots hs"><figure><img loading="lazy" src="img/gehaeuse-schritt1.jpg" alt="" width="1600" height="1000"><figcaption><b>1</b><span>Lautsprecher von hinten in die beiden Taschen legen, Membran nach außen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt2.jpg" alt="" width="1600" height="1000"><figcaption><b>2</b><span>Winkelstecker in die Buchse „USB 2.0“ stecken, bevor das Display in den Rahmen kommt. Danach ist dafür kein Platz mehr.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-display.jpg" alt="" width="1600" height="1000"><figcaption><b>3</b><span>Lautsprecher ganz links und ganz rechts unten an der Platine anstecken, das Display von hinten einlegen und mit vier Schrauben befestigen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt4.jpg" alt="" width="1600" height="1000"><figcaption><b>4</b><span>Schalterschieber von hinten in die Kerbe legen, sodass er über der Nase des Schalters sitzt.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-platte.jpg" alt="" width="1600" height="1000"><figcaption><b>5</b><span>Wandplatte auf die Unterputzdose schrauben. Die Löcher passen für 60 mm (Deutschland, China, UK) und 83,3 mm (USA).</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-poe.jpg" alt="" width="1600" height="1000"><figcaption><b>6</b><span>PoE-Adapter in den Halter legen, mit Kabelbindern sichern und das Netzwerkkabel einstecken.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-einhaengen.jpg" alt="" width="1600" height="1000"><figcaption><b>7</b><span>USB-C-Kabel des Adapters in den Winkelstecker stecken. Rahmen oben einhängen und unten an die Wand klappen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt8.jpg" alt="" width="1600" height="1000"><figcaption><b>8</b><span>Oben und unten je zwei Senkkopfschrauben eindrehen, sie sitzen bündig. Schalter auf ON, fertig.</span></figcaption></figure></div>
       <div class="warn"><b>Bitte beachten:</b> Nehmen Sie nur eine Dose für Netzwerkkabel, keine Dose mit 230 V. Das Netzwerkkabel erst am PoE-Switch anstecken, wenn alles sitzt.</div>
     </div>
 
@@ -762,15 +778,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <p class="kicker">Installieren</p>
     <h2>Direkt aus dem Browser aufspielen.</h2>
     <p class="sub">Kein Programm, kein Treiber-Gebastel: Chrome oder Edge am PC oder Mac öffnen, Display per USB anschließen, auf „Installieren“ klicken. Die richtige Datei und Adresse sind schon hinterlegt.</p>
+    <div class="warn" style="margin:-20px 0 26px"><b>Am Mac: Safari funktioniert nicht.</b> Öffnen Sie diese Seite bitte in Google Chrome oder Microsoft Edge.</div>
     <div class="steps">
       <div class="step"><h3>Anschließen</h3><p>USB-Datenkabel in die Buchse <b>„USB 2.0“</b> des Displays stecken (nicht in „UART0“) und mit dem PC oder Mac verbinden. Schalter POWER an.</p></div>
       <div class="step"><h3>BOOT und RST drücken</h3><p>Die Taste <b>BOOT</b> gedrückt halten, dabei ganz kurz <b>RST</b> (Reset) drücken und BOOT <b>erst danach</b> loslassen. Ohne das klappt das erste Aufspielen nicht.</p></div>
-      <div class="step"><h3>Verbinden</h3><p>Unten auf „Installieren“ klicken und im Fenster das Display wählen. Am Mac heißt der Eintrag <b>„ESP32-P4“</b>, unter Windows eventuell „Serielles USB-Gerät“ mit einer COM-Nummer. Dann „Verbinden“.</p></div>
+      <div class="step"><h3>Verbinden</h3><p>Unten auf „Installieren“ klicken und im Fenster das Display wählen. Am Mac heißt der Eintrag <b>„ESP32-P4“</b>, unter Windows steht die COM-Nummer dahinter, zum Beispiel <b>„ESP32-P4 (COM8)“</b>. Dann „Verbinden“.</p></div>
       <div class="step"><h3>„Erase device“ ankreuzen</h3><p>Nach dem Verbinden fragt der Installer, ob das Gerät gelöscht werden soll. Den Haken bei <b>„Erase device“</b> setzen, dann weiter.</p></div>
       <div class="step"><h3>Warten</h3><p>Das Aufspielen dauert 2 bis 3 Minuten. Kabel stecken lassen und den Browser nicht schließen.</p></div>
       <div class="step"><h3>Einrichten</h3><p>Danach startet das Display und zeigt die Sprachauswahl. Falls nicht, einmal kurz RST drücken. Der Assistent führt durch den Rest.</p></div>
     </div>
-    <figure class="hbig" style="margin:0 0 28px"><img loading="lazy" src="img/aufspielen-anschluesse.jpg" alt="Rückseite des Displays: USB 2.0, BOOT, RST und UART0"><figcaption hidden>Rückseite des Displays: USB 2.0, BOOT, RST und UART0</figcaption></figure>
+    <figure class="hbig" style="margin:0 0 28px"><img loading="lazy" src="img/aufspielen-anschluesse.jpg" alt="Rückseite des Displays: USB 2.0, BOOT, RST und UART0" width="1600" height="820"><figcaption hidden>Rückseite des Displays: USB 2.0, BOOT, RST und UART0</figcaption></figure>
     <ul class="legend" style="margin:-10px 0 30px"><li><b>1</b><span>Buchse „USB 2.0“, hier kommt das Kabel hinein</span></li><li><b>2</b><span>Taste BOOT, gedrückt halten</span></li><li><b>3</b><span>Taste RST (Reset), kurz drücken</span></li><li><b>4</b><span>Buchse „UART0“, bleibt frei</span></li></ul>
     <div class="install">
       <div>
@@ -779,7 +796,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       </div>
       <esp-web-install-button manifest="./manifest.json">
         <button slot="activate">Installieren</button>
-        <span slot="unsupported">Ihr Browser kann das leider nicht. Bitte Chrome oder Edge am PC oder Mac verwenden.</span>
+        <span slot="unsupported">Ihr Browser kann das leider nicht, auch Safari nicht. Bitte Chrome oder Edge am PC oder Mac verwenden.</span>
         <span slot="not-allowed">Diese Seite muss über HTTPS geöffnet werden.</span>
       </esp-web-install-button>
     </div>
