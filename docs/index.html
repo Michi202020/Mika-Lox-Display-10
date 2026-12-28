@@ -743,7 +743,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="howto" style="margin-top:0">
       <h3>So bauen Sie alles ein</h3>
-      <p class="sub sm">Acht Schritte, ein Schraubendreher genügt.</p>
+      <p class="sub sm">Acht Schritte, ein Schraubendreher genügt. Die <a href="#installieren">Firmware</a> am besten vorher aufspielen, denn im Gehäuse kommen Sie nicht mehr an die Tasten BOOT und RST.</p>
       <div class="shots hs"><figure><img loading="lazy" src="img/gehaeuse-schritt1.jpg" alt=""><figcaption><b>1</b><span>Lautsprecher von hinten in die beiden Taschen legen, Membran nach außen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt2.jpg" alt=""><figcaption><b>2</b><span>Winkelstecker in die Buchse „USB 2.0“ stecken, bevor das Display in den Rahmen kommt. Danach ist dafür kein Platz mehr.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-display.jpg" alt=""><figcaption><b>3</b><span>Lautsprecher ganz links und ganz rechts unten an der Platine anstecken, das Display von hinten einlegen und mit vier Schrauben befestigen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt4.jpg" alt=""><figcaption><b>4</b><span>Schalterschieber von hinten in die Kerbe legen, sodass er über der Nase des Schalters sitzt.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-platte.jpg" alt=""><figcaption><b>5</b><span>Wandplatte auf die Unterputzdose schrauben. Die Löcher passen für 60 mm (Deutschland, China, UK) und 83,3 mm (USA).</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-poe.jpg" alt=""><figcaption><b>6</b><span>PoE-Adapter in den Halter legen, mit Kabelbindern sichern und das Netzwerkkabel einstecken.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-einhaengen.jpg" alt=""><figcaption><b>7</b><span>USB-C-Kabel des Adapters in den Winkelstecker stecken. Rahmen oben einhängen und unten an die Wand klappen.</span></figcaption></figure><figure><img loading="lazy" src="img/gehaeuse-schritt8.jpg" alt=""><figcaption><b>8</b><span>Oben und unten je zwei Senkkopfschrauben eindrehen, sie sitzen bündig. Schalter auf ON, fertig.</span></figcaption></figure></div>
       <div class="warn"><b>Bitte beachten:</b> Nehmen Sie nur eine Dose für Netzwerkkabel, keine Dose mit 230 V. Das Netzwerkkabel erst am PoE-Switch anstecken, wenn alles sitzt.</div>
     </div>
@@ -761,12 +761,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <p class="kicker">Installieren</p>
     <h2>Direkt aus dem Browser aufspielen.</h2>
-    <p class="sub">Kein Programm, kein Treiber-Gebastel: Chrome oder Edge am PC öffnen, Display per USB anschließen, auf „Installieren“ klicken. Die richtige Datei und Adresse sind schon hinterlegt.</p>
+    <p class="sub">Kein Programm, kein Treiber-Gebastel: Chrome oder Edge am PC oder Mac öffnen, Display per USB anschließen, auf „Installieren“ klicken. Die richtige Datei und Adresse sind schon hinterlegt.</p>
     <div class="steps">
-      <div class="step"><h3>Anschließen</h3><p>USB-Datenkabel in den Anschluss <b>UART0</b> des Displays stecken (nicht in „USB“). Schalter POWER an.</p></div>
-      <div class="step"><h3>Installieren</h3><p>Unten auf „Installieren“ klicken, im Fenster den Eintrag „USB-SERIAL CH340/CH341“ wählen und bestätigen.</p></div>
-      <div class="step"><h3>Einrichten</h3><p>Nach 2 bis 3 Minuten startet das Display neu und zeigt die Sprachauswahl. Der Assistent führt durch den Rest.</p></div>
+      <div class="step"><h3>Anschließen</h3><p>USB-Datenkabel in die Buchse <b>„USB 2.0“</b> des Displays stecken (nicht in „UART0“) und mit dem PC oder Mac verbinden. Schalter POWER an.</p></div>
+      <div class="step"><h3>BOOT und RST drücken</h3><p>Die Taste <b>BOOT</b> gedrückt halten, dabei ganz kurz <b>RST</b> (Reset) drücken und BOOT <b>erst danach</b> loslassen. Ohne das klappt das erste Aufspielen nicht.</p></div>
+      <div class="step"><h3>Verbinden</h3><p>Unten auf „Installieren“ klicken und im Fenster das Display wählen. Am Mac heißt der Eintrag <b>„ESP32-P4“</b>, unter Windows eventuell „Serielles USB-Gerät“ mit einer COM-Nummer. Dann „Verbinden“.</p></div>
+      <div class="step"><h3>„Erase device“ ankreuzen</h3><p>Nach dem Verbinden fragt der Installer, ob das Gerät gelöscht werden soll. Den Haken bei <b>„Erase device“</b> setzen, dann weiter.</p></div>
+      <div class="step"><h3>Warten</h3><p>Das Aufspielen dauert 2 bis 3 Minuten. Kabel stecken lassen und den Browser nicht schließen.</p></div>
+      <div class="step"><h3>Einrichten</h3><p>Danach startet das Display und zeigt die Sprachauswahl. Falls nicht, einmal kurz RST drücken. Der Assistent führt durch den Rest.</p></div>
     </div>
+    <figure class="hbig" style="margin:0 0 28px"><img loading="lazy" src="img/aufspielen-anschluesse.jpg" alt="Rückseite des Displays: USB 2.0, BOOT, RST und UART0"><figcaption hidden>Rückseite des Displays: USB 2.0, BOOT, RST und UART0</figcaption></figure>
+    <ul class="legend" style="margin:-10px 0 30px"><li><b>1</b><span>Buchse „USB 2.0“, hier kommt das Kabel hinein</span></li><li><b>2</b><span>Taste BOOT, gedrückt halten</span></li><li><b>3</b><span>Taste RST (Reset), kurz drücken</span></li><li><b>4</b><span>Buchse „UART0“, bleibt frei</span></li></ul>
     <div class="install">
       <div>
         <h3>Mika-Lox Display 10 · Version 1.0.0</h3>
@@ -779,7 +784,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       </esp-web-install-button>
     </div>
     <div class="warn"><b>Wichtig:</b> Das Aufspielen per USB ist für die erste Installation gedacht. Dabei gehen WLAN, Miniserver-Anmeldung und eine schon eingegebene Lizenz verloren. Spätere Versionen installieren Sie bequem am Display unter <b>Menü › Updates</b>, dort bleibt alles erhalten.</div>
-    <p class="note">Wird das Display nicht gefunden: anderes USB-Kabel (Datenkabel) oder anderen USB-Anschluss probieren, Programme schließen, die den Anschluss belegen, und gegebenenfalls den <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH341-Treiber</a> installieren. Klappt es dann immer noch nicht: BOOT-Taste gedrückt halten, kurz RST drücken, BOOT loslassen und erneut installieren. Ausführlich in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>.</p>
+    <p class="note">Wird das Display nicht gefunden: Steckt das Kabel in „USB 2.0“? Dann BOOT gedrückt halten, kurz RST drücken, BOOT erst danach loslassen und noch einmal auf „Installieren“ klicken. Hilft das nicht, ein anderes USB-Kabel (Datenkabel) oder einen anderen USB-Anschluss probieren und Programme schließen, die den Anschluss belegen. Ausführlich in der <a href="https://github.com/Michi202020/Mika-Lox-Display-10#readme">Anleitung</a>.</p>
 
     <div class="part2" id="zigbee-modul">
       <p class="kicker">Nur für Zigbee</p>

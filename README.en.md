@@ -88,7 +88,7 @@ Instead of Wi-Fi, the display can also connect by network cable. For this, a PoE
 |---|---|
 | ![Setup by cable](docs/img/en/setup-2-wlan.png) | ![IP settings](docs/img/en/ip-einstellungen.png) |
 
-> **Important:** the "USB 2.0" socket does not supply power itself. A simple USB network adapter without PoE therefore does not work there. The "UART0" socket is only for installing the firmware.
+> **Important:** the "USB 2.0" socket does not supply power itself. A simple USB network adapter without PoE therefore does not work there. For the first installation the USB cable also goes into "USB 2.0"; the "UART0" socket stays empty.
 >
 > **Power is tight:** PoE per 802.3af delivers up to 10 W through the adapter, and the display needs 8 to 10 W at full brightness.
 
@@ -110,24 +110,29 @@ You do this right in the browser on the [installer page](https://michi202020.git
 
 ### 1. Connect the display
 
-1. Plug the USB cable into the display's **UART0** port, not into the "USB" port. The firmware is installed via UART0.
+1. Plug the USB data cable into the display's **"USB 2.0"** socket, not into "UART0", and connect it to your PC or Mac.
 2. Switch on the **POWER** switch on the display.
-3. Close other programs that are using the port (for example Arduino IDE or a serial monitor).
+3. Hold down the **BOOT** button, press **RST** (reset) very briefly while holding it, and release BOOT **only after that**. This is always required for the first installation.
+4. Close other programs that are using the port (for example Arduino IDE or a serial monitor).
+
+![Sockets and buttons on the back](docs/img/aufspielen-anschluesse.jpg)
+
+1 = "USB 2.0" socket (the cable goes in here) · 2 = BOOT button · 3 = RST button · 4 = "UART0" socket (stays empty)
 
 ### 2. Install
 
 1. Open the [installer page](https://michi202020.github.io/Mika-Lox-Display-10/en/#installieren) in Chrome or Edge.
 2. Click **Install**.
-3. Select the display's entry in the window. It is usually called **"USB-SERIAL CH340"** or similar. If you see several entries: unplug the display briefly, plug it back in and take the entry that newly appears.
-4. Click **Connect** and confirm the installation. On the very first install, the installer asks whether to erase the device: tick the box.
+3. Select the display's entry in the window. On a Mac it is called **"ESP32-P4"**, on Windows possibly "USB Serial Device" with a COM number. If the entry is missing, press BOOT and RST again as described above. If you see several entries: unplug the display briefly, plug it back in, press BOOT and RST as described above and take the entry that newly appears.
+4. Click **Connect**. The installer then asks whether to erase the device: tick **"Erase device"** and confirm the installation.
 5. Wait until it is finished (about 2 to 3 minutes). Do not unplug the cable or close the browser during this time.
-6. The display then restarts and shows the language selection. If not: disconnect the power briefly and reconnect it.
+6. The display then restarts and shows the language selection. If not: press **RST** briefly once, or disconnect the power for a moment.
 
 > **Important:** installing over USB is meant for the first installation. It erases Wi-Fi and IP settings, the Miniserver login and any license already entered. Install new versions later on the display under **Menu › Updates**, where everything is kept.
 
 ### Alternative: install by hand
 
-If you prefer your own tool (for example esptool or Espressif's Flash Download Tool): write the file `Mika-Lox-Display-10-komplett.bin` from the [Releases](https://github.com/Michi202020/Mika-Lox-Display-10/releases) to address **`0x0`**, chip **ESP32-P4**.
+If you prefer your own tool (for example esptool or Espressif's Flash Download Tool): write the file `Mika-Lox-Display-10-komplett.bin` from the [Releases](https://github.com/Michi202020/Mika-Lox-Display-10/releases) to address **`0x0`**, chip **ESP32-P4**. Here too, plug the cable into "USB 2.0" and press BOOT and RST first as described above.
 
 ```
 esptool --chip esp32p4 write-flash 0x0 Mika-Lox-Display-10-komplett.bin
@@ -365,10 +370,9 @@ The report contains technical data and the latest log messages. Passwords, keys 
 **The installer doesn't find the display**
 1. Only use Chrome or Edge on a PC or Mac (not on a phone).
 2. Try another USB cable. Many cables can only charge.
-3. Check that the cable is in the **UART0** port.
+3. Check that the cable is in the **"USB 2.0"** socket, not in "UART0".
 4. Use another USB port on the PC and close other programs that use the port.
-5. Install the [CH341 driver](https://www.wch-ic.com/downloads/CH341SER_EXE.html) (Windows) or the CH34x driver on the Mac.
-6. Download mode by hand: hold **BOOT**, press **RST** briefly, release BOOT. Then install again.
+5. Hold **BOOT**, press **RST** briefly, release BOOT only after that. Then click **Install** again.
 
 **The display goes black or keeps restarting while installing**
 The USB port on the PC doesn't supply enough power. Connect a power supply (5 V, 2 A) as well.

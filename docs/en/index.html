@@ -742,7 +742,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
     <div class="howto" style="margin-top:0">
       <h3>How to install everything</h3>
-      <p class="sub sm">Eight steps, all you need is a screwdriver.</p>
+      <p class="sub sm">Eight steps, all you need is a screwdriver. It is best to install the <a href="#installieren">firmware</a> first, because inside the housing you can no longer reach the BOOT and RST buttons.</p>
       <div class="shots hs"><figure><img loading="lazy" src="../img/gehaeuse-schritt1.jpg" alt=""><figcaption><b>1</b><span>Place the speakers in the two pockets from behind, membrane facing outwards.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt2.jpg" alt=""><figcaption><b>2</b><span>Plug the angle plug into the "USB 2.0" socket before the display goes into the frame. Afterwards there is no room for it.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-display.jpg" alt=""><figcaption><b>3</b><span>Plug the speakers in at the far left and far right of the bottom edge of the board, insert the display from behind and fasten it with four screws.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt4.jpg" alt=""><figcaption><b>4</b><span>Place the switch slider in the notch from behind so that it sits over the nub of the switch.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-platte.jpg" alt=""><figcaption><b>5</b><span>Screw the wall plate to the wall box. The holes fit 60 mm (Germany, China, UK) and 83.3 mm (US) boxes.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-poe.jpg" alt=""><figcaption><b>6</b><span>Put the PoE adapter in its holder, secure it with cable ties and plug in the network cable.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-einhaengen.jpg" alt=""><figcaption><b>7</b><span>Plug the adapter's USB-C cable into the angle plug. Hook in the frame at the top and swing the bottom to the wall.</span></figcaption></figure><figure><img loading="lazy" src="../img/gehaeuse-schritt8.jpg" alt=""><figcaption><b>8</b><span>Drive in two countersunk screws at the top and two at the bottom; they sit flush. Switch to ON, done.</span></figcaption></figure></div>
       <div class="warn"><b>Please note:</b> only use a wall box for network cables, not one with mains voltage. Connect the network cable to the PoE switch only once everything is in place.</div>
     </div>
@@ -760,12 +760,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <p class="kicker">Install</p>
     <h2>Install straight from your browser.</h2>
-    <p class="sub">No software, no driver hassle: open Chrome or Edge on your PC, connect the display via USB, click "Install". The right file and address are already set.</p>
+    <p class="sub">No software, no driver hassle: open Chrome or Edge on your PC or Mac, connect the display via USB, click "Install". The right file and address are already set.</p>
     <div class="steps">
-      <div class="step"><h3>Connect</h3><p>Plug a USB data cable into the display's <b>UART0</b> port (not "USB"). Switch POWER on.</p></div>
-      <div class="step"><h3>Install</h3><p>Click "Install" below, select "USB-SERIAL CH340/CH341" in the window and confirm.</p></div>
-      <div class="step"><h3>Set up</h3><p>After 2 to 3 minutes the display restarts and shows the language selection. The wizard guides you through the rest.</p></div>
+      <div class="step"><h3>Connect</h3><p>Plug a USB data cable into the display's <b>"USB 2.0"</b> socket (not "UART0") and connect it to your PC or Mac. Switch POWER on.</p></div>
+      <div class="step"><h3>Press BOOT and RST</h3><p>Hold down the <b>BOOT</b> button, press <b>RST</b> (reset) very briefly while holding it, and release BOOT <b>only after that</b>. The first installation does not work without this.</p></div>
+      <div class="step"><h3>Select the display</h3><p>Click "Install" below and select the display in the window. On a Mac the entry is called <b>"ESP32-P4"</b>, on Windows possibly "USB Serial Device" with a COM number. Then click "Connect".</p></div>
+      <div class="step"><h3>Tick "Erase device"</h3><p>Once connected, the installer asks whether to erase the device. Tick <b>"Erase device"</b>, then continue.</p></div>
+      <div class="step"><h3>Wait</h3><p>Installing takes 2 to 3 minutes. Leave the cable plugged in and do not close the browser.</p></div>
+      <div class="step"><h3>Set up</h3><p>The display then starts and shows the language selection. If not, press RST briefly once. The assistant guides you through the rest.</p></div>
     </div>
+    <figure class="hbig" style="margin:0 0 28px"><img loading="lazy" src="../img/aufspielen-anschluesse.jpg" alt="Back of the display: USB 2.0, BOOT, RST and UART0"><figcaption hidden>Back of the display: USB 2.0, BOOT, RST and UART0</figcaption></figure>
+    <ul class="legend" style="margin:-10px 0 30px"><li><b>1</b><span>"USB 2.0" socket, the cable goes in here</span></li><li><b>2</b><span>BOOT button, hold down</span></li><li><b>3</b><span>RST (reset) button, press briefly</span></li><li><b>4</b><span>"UART0" socket, stays empty</span></li></ul>
     <div class="install">
       <div>
         <h3>Mika-Lox Display 10 · Version 1.0.0</h3>
@@ -778,7 +783,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       </esp-web-install-button>
     </div>
     <div class="warn"><b>Important:</b> installing over USB is meant for the first installation. It erases Wi-Fi, the Miniserver login and any license already entered. Install later versions conveniently on the display under <b>Menu › Updates</b>, where everything is kept.</div>
-    <p class="note">If the display is not found: try another USB cable (a data cable) or another USB port, close programs that use the port, and install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH341 driver</a> if needed. If it still doesn't work: hold the BOOT button, press RST briefly, release BOOT and install again. More details in the <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md">guide</a>.</p>
+    <p class="note">If the display is not found: is the cable in "USB 2.0"? Then hold BOOT, press RST briefly, release BOOT only after that, and click "Install" again. If that doesn't help, try another USB cable (a data cable) or another USB port, and close programs that use the port. More details in the <a href="https://github.com/Michi202020/Mika-Lox-Display-10/blob/main/README.en.md">guide</a>.</p>
 
     <div class="part2" id="zigbee-modul">
       <p class="kicker">Only for Zigbee</p>
