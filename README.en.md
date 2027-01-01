@@ -47,7 +47,7 @@ The screenshots in this guide show the English interface; the display also runs 
 - **Energy:** Energy Flow Monitor, Energy Manager, wallbox, meters and statistics.
 - **Music:** audio zones with favorites, playlists, radio, Spotify, library, inputs, groups and announcements.
 - **Intercom with two-way talk:** Loxone Intercom (Gen. 2) with live image, chime on the display and talking through the built-in microphone and speaker.
-- **Cameras:** cameras of a UniFi Protect system.
+- **Cameras:** cameras of a UniFi Protect system, plus the picture of your Loxone Intercom as a tile and in the floor plan.
 - **Floor plan:** your own picture per floor with the Loxone blocks on it, editor as a web page inside the display.
 - **Zigbee:** with the ESP32-H2 radio module, the display becomes a Zigbee hub and connects Zigbee devices to Loxone.
 - **Network via Wi-Fi or cable:** with a PoE adapter on USB, network and power come over one cable.
@@ -178,7 +178,7 @@ You can go through the whole setup again later under **Menu › Open setup**. If
   - *Functions:* UniFi cameras, Intercom (ringtone and volumes, if there is an Intercom), Zigbee, floor plan editor.
   - *Display:* start page (Loxone style or floor plan), language, brightness, screensaver.
   - *System:* network (cable and Wi-Fi, IP settings), Miniserver, license, updates, about this device, crash report, open setup and restart.
-- **Screensaver** (Menu › Display): after 1 to 60 minutes without touch, the display shows a large clock with the date, dims, or turns the screen off. The clock moves to a different spot every minute so no image burns in. Plus a **night time** per weekday (for example Friday 23:00 to 08:00 = Friday night to Saturday morning): the screensaver then starts after just 30 seconds. The first tap only wakes the display; it doesn't operate anything yet. When the Intercom rings, the display wakes up by itself.
+- **Screensaver** (Menu › Display): after 1 to 60 minutes without touch, the display shows a large clock with the date, dims, or turns the screen off. The clock moves to a different spot every minute so no image burns in. Plus a **night time** per weekday (for example Friday 23:00 to 08:00 = Friday night to Saturday morning): the screensaver then starts after just 30 seconds. A separate slider sets the brightness of the clock and the dimmed screen, down to almost dark, just right for a bedroom. **Screen off when nobody is home:** pick an on/off value from Loxone, for example a presence detector, the alarm system or your own virtual input "someone is home". When everyone is away, the screen turns off at once, also during the day, and when someone comes home it turns on again by itself. The first tap only wakes the display; it doesn't operate anything yet. When the Intercom rings, the display wakes up by itself.
 - **No connection:** if there is neither Wi-Fi nor cable, "No network connection (Wi-Fi or cable)" appears at the top.
 
 | | |
@@ -218,6 +218,8 @@ Tap **Menu › UniFi cameras**. An assistant guides you through three steps:
 3. **Enter the key:** easiest on the PC: open `http://<display IP>/unifi` (shown on the display), paste the key, click **Send to the display** and tap **Use key** on the display. Or type the key on the display.
 
 **Picture quality, to be honest:** the display's processor cannot decode high-resolution video. The display therefore takes the camera's small video stream at **640 × 360 pixels** and up to about 20 frames per second; the picture may stutter briefly. Recordings also come in 640 × 360 (clips up to 2 minutes). That's plenty for a quick look at the door; for details, use the UniFi app. The camera must send H.264, so "Enhanced encoding" (H.265) must be off in Protect.
+
+**Loxone Intercom as a camera:** on the **Cameras** page, tap **Add** and pick the Intercoms from your Loxone structure. They appear as their own tiles next to the UniFi cameras, and this works without UniFi as well. In the floor plan editor, **Camera picture** places an Intercom picture anywhere on the plan, size up to you. You set the frame rate (as fast as possible, every second, every 5 or every 30 seconds). Tapping opens the Intercom with door opener and two-way audio. The display always keeps enough processing time free, so operation and Zigbee stay smooth.
 
 **Using it:** tap a camera to see the live image, with the volume below. **Recordings** shows the latest events with their type (person, package, vehicle, motion, animal, doorbell); tap to play.
 
