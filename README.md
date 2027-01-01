@@ -45,7 +45,7 @@
 - **Energie:** Energiefluss-Monitor, Energiemanager, Wallbox, Zähler und Statistiken.
 - **Musik:** Audiozonen mit Favoriten, Playlists, Radio, Spotify, Bibliothek, Eingängen, Gruppen und Durchsagen.
 - **Intercom mit Gegensprechen:** Loxone Intercom (Gen. 2) mit Live-Bild, Gong am Display und Sprechen über das eingebaute Mikrofon und den Lautsprecher.
-- **Kameras:** Kameras einer UniFi-Protect-Anlage.
+- **Kameras:** Kameras einer UniFi-Protect-Anlage, dazu das Bild Ihrer Loxone Intercom als Kachel und im Grundriss.
 - **Grundriss:** eigenes Bild je Etage mit den Loxone-Bausteinen darauf, Editor als Webseite im Display.
 - **Zigbee:** mit dem Funkmodul ESP32-H2 wird das Display zur Zigbee-Zentrale und verbindet Zigbee-Geräte mit Loxone.
 - **Netzwerk per WLAN oder Kabel:** mit einem PoE-Adapter an USB kommen Netzwerk und Strom über ein Kabel.
@@ -216,6 +216,8 @@ Mit einer UniFi-Konsole mit **UniFi Protect** im selben Netz zeigt das Display a
 3. **Schlüssel eingeben:** Am einfachsten am PC die Seite `http://<IP des Displays>/unifi` öffnen (steht am Display), den Schlüssel einfügen, **An das Display senden** klicken und am Display **Übernehmen** tippen. Oder den Schlüssel direkt am Display eintippen.
 
 **Bildqualität, ehrlich gesagt:** Der Prozessor im Display kann keine hochauflösenden Videos entschlüsseln. Das Display nimmt deshalb den kleinen Videostrom der Kamera mit **640 × 360 Bildpunkten** und bis zu etwa 20 Bildern pro Sekunde, das Bild kann kurz stocken. Aufnahmen kommen ebenfalls in 640 × 360 (Clips bis 2 Minuten). Für den schnellen Blick zur Tür reicht das gut, für Details nehmen Sie die UniFi-App. Die Kamera muss H.264 senden, „Erweiterte Kodierung“ (H.265) in Protect also aus.
+
+**Loxone Intercom als Kamera:** Auf der Seite **Kameras** tippen Sie auf **Hinzufügen** und wählen die Intercoms aus Ihrer Loxone-Struktur. Sie erscheinen als eigene Kacheln neben den UniFi-Kameras, das geht auch ganz ohne UniFi. Im Grundriss-Editor setzen Sie mit **Kamerabild** ein Intercom-Bild frei auf den Plan, Größe wählbar. Die Bildrate stellen Sie ein (so schnell wie möglich, jede Sekunde, alle 5 oder alle 30 Sekunden). Antippen öffnet die Intercom mit Türöffner und Gegensprechen. Das Display hält dabei immer genug Rechenzeit frei, damit Bedienung und Zigbee flüssig bleiben.
 
 **Bedienen:** Kamera antippen zeigt das Live-Bild, darunter die Lautstärke. **Aufnahmen** zeigt die letzten Ereignisse mit Art (Person, Paket, Fahrzeug, Bewegung, Tier, Klingel), Antippen spielt sie ab.
 
