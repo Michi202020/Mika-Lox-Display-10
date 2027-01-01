@@ -98,7 +98,7 @@ Instead of Wi-Fi, the display can also connect by network cable. For this, a PoE
 
 There is a matching black wall frame with room for the PoE adapter, the Zigbee module and two speakers. The microphone has a hole to the front, and the on/off switch can be operated from the left side. The animation, pictures and installation guide are on the [website](https://michi202020.github.io/Mika-Lox-Display-10/en/#gehaeuse). The print files (STL) are coming soon.
 
-> **Important:** a USB-C angle plug (plug to socket), **angled sideways**, is required between the display and the PoE adapter. With a straight plug it does not fit in the housing. [Example at BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts): right type, not tested, no more than 13 mm wide at the side.
+> **Important:** a USB-C angle plug (plug to socket), **angled sideways**, is required between the display and the PoE adapter. With a straight plug it does not fit in the housing. [Example at BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-vertikal-links-rechts) (version "vertical, left/right", item no. 14-05036): right type, not tested, no more than 13 mm wide at the side.
 
 ![Angle plug in the housing](docs/img/gehaeuse-winkel.jpg)
 

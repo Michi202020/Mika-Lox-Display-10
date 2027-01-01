@@ -96,7 +96,7 @@ Statt WLAN kann das Display auch per Netzwerkkabel ins Netz. Dafür kommt ein Po
 
 Für die Wand gibt es einen passenden schwarzen Rahmen mit Platz für PoE-Adapter, Zigbee-Modul und zwei Lautsprecher. Das Mikrofon hat eine Bohrung nach vorne, der Ein- und Ausschalter ist außen an der linken Seite bedienbar. Animation, Bilder und Einbauanleitung stehen auf der [Webseite](https://michi202020.github.io/Mika-Lox-Display-10/#gehaeuse). Die Druckdateien (STL) folgen in Kürze.
 
-> **Wichtig:** Zwischen Display und PoE-Adapter muss ein **seitlich abgewinkelter USB-C-Winkelstecker** (Stecker auf Buchse). Mit geradem Stecker passt es nicht ins Gehäuse. [Beispiel bei BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-horizontal-links-rechts), passende Bauform, nicht getestet, seitlich höchstens 13 mm.
+> **Wichtig:** Zwischen Display und PoE-Adapter muss ein **seitlich abgewinkelter USB-C-Winkelstecker** (Stecker auf Buchse). Mit geradem Stecker passt es nicht ins Gehäuse. [Beispiel bei BerryBase](https://www.berrybase.de/usb-c-900-winkeladapter-40-gbps-bidirektionale-datenuebertragung-vertikal-links-rechts) (Ausführung „vertikal, links/rechts“, Art.-Nr. 14-05036), passende Bauform, nicht getestet, seitlich höchstens 13 mm.
 
 ![Winkelstecker im Gehäuse](docs/img/gehaeuse-winkel.jpg)
 
